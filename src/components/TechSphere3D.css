@@ -1,0 +1,123 @@
+.tech-sphere-stage {
+  position: relative;
+  width: 100%;
+  height: 360px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin-bottom: 32px;
+}
+
+.tech-sphere-aura {
+  position: absolute;
+  width: 340px;
+  height: 340px;
+  border-radius: 50%;
+  background: radial-gradient(
+    circle,
+    rgba(var(--accent-rgb, 103, 232, 249), 0.2) 0%,
+    rgba(56, 189, 248, 0.06) 45%,
+    transparent 70%
+  );
+  filter: blur(28px);
+  pointer-events: none;
+}
+
+.tech-sphere-canvas-wrap {
+  width: 100%;
+  height: 100%;
+}
+
+.tech-core-center-badge {
+  width: 54px;
+  height: 54px;
+  border-radius: 14px;
+  background: rgba(10, 18, 28, 0.85);
+  border: 1.5px solid rgba(165, 243, 252, 0.65);
+  box-shadow: 0 0 24px rgba(103, 232, 249, 0.45);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-family: var(--font-display);
+  font-weight: 800;
+  font-size: 1.15rem;
+  color: #f8fafc;
+  letter-spacing: 0.04em;
+}
+
+.tech-orbit-node {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 6px 12px;
+  border-radius: 10px;
+  background: rgba(11, 19, 29, 0.84);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border: 1px solid rgba(255, 255, 255, 0.16);
+  color: #f1f5f9;
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  font-weight: 600;
+  white-space: nowrap;
+  box-shadow: 0 8px 22px rgba(0, 0, 0, 0.45);
+  transition: transform 0.2s ease, border-color 0.2s ease;
+}
+
+.tech-orbit-node:hover {
+  transform: scale(1.08);
+  border-color: var(--node-color, #67e8f9);
+}
+
+.tech-orbit-dot {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: var(--node-color, #67e8f9);
+  box-shadow: 0 0 8px var(--node-color, #67e8f9);
+}
+
+.tech-sphere-nav {
+  position: absolute;
+  top: 50%;
+  transform: translateY(-50%);
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  background: rgba(15, 25, 36, 0.72);
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  color: #e2e8f0;
+  font-size: 1.4rem;
+  line-height: 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  z-index: 5;
+  backdrop-filter: blur(12px);
+  transition: all 0.2s ease;
+}
+
+.tech-sphere-nav:hover {
+  border-color: var(--gold);
+  color: var(--gold);
+  transform: translateY(-50%) scale(1.08);
+}
+
+.tech-sphere-nav.prev {
+  left: 12px;
+}
+
+.tech-sphere-nav.next {
+  right: 12px;
+}
+
+@media (max-width: 768px) {
+  .tech-sphere-stage {
+    height: 290px;
+  }
+  .tech-orbit-node {
+    padding: 4px 8px;
+    font-size: 0.64rem;
+  }
+}
