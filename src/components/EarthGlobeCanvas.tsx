@@ -9,7 +9,6 @@ interface EarthGlobeProps {
   lowPower?: boolean;
 }
 
-// Convert lat/lon (degrees) to 3D position on sphere of radius r
 function latLonToVector3(lat: number, lon: number, r: number): THREE.Vector3 {
   const phi = (90 - lat) * (Math.PI / 180);
   const theta = (lon + 180) * (Math.PI / 180);
@@ -20,20 +19,41 @@ function latLonToVector3(lat: number, lon: number, r: number): THREE.Vector3 {
   );
 }
 
-// Simplified continent polygons (lon, lat) so the dot-matrix Earth shows real continents
+// Detailed multi-continent polygons for realistic dotted-continent globe
 const CONTINENTS: [number, number][][] = [
-  // Africa (with Horn of Africa / Ethiopia)
-  [[-17, 15], [-13, 28], [-6, 36], [10, 37], [32, 31], [43, 12], [51, 12], [41, -2], [40, -15], [33, -26], [20, -35], [14, -22], [9, 4], [2, 6], [-8, 5], [-17, 15]],
+  // Africa
+  [[-17, 15], [-16, 21], [-13, 28], [-6, 36], [5, 37], [11, 33], [24, 32], [32, 31], [35, 25], [40, 15], [43, 12], [51, 12], [49, 4], [41, -2], [40, -11], [35, -20], [33, -26], [28, -33], [20, -35], [15, -27], [12, -16], [12, -6], [9, 4], [2, 6], [-8, 5], [-14, 10], [-17, 15]],
+  // Madagascar
+  [[44, -25], [47, -25], [50, -15], [49, -12], [44, -17], [44, -25]],
   // Europe
-  [[-9, 37], [-9, 43], [-2, 44], [-5, 49], [2, 51], [8, 54], [12, 58], [20, 65], [30, 70], [42, 67], [55, 55], [44, 43], [29, 41], [23, 38], [15, 38], [8, 44], [3, 42], [-5, 36], [-9, 37]],
-  // Asia & Middle East
-  [[27, 41], [36, 36], [35, 30], [44, 13], [59, 22], [67, 25], [77, 8], [88, 22], [98, 16], [104, 2], [109, 12], [120, 24], [122, 37], [130, 42], [142, 52], [160, 60], [175, 66], [140, 73], [100, 75], [68, 70], [58, 52], [44, 42], [27, 41]],
-  // North America
-  [[-168, 65], [-150, 70], [-125, 70], [-95, 72], [-78, 62], [-60, 52], [-66, 44], [-75, 35], [-81, 25], [-90, 29], [-97, 26], [-96, 19], [-84, 10], [-78, 8], [-92, 15], [-106, 20], [-114, 30], [-124, 40], [-125, 49], [-138, 58], [-156, 56], [-168, 65]],
-  // South America
-  [[-80, 10], [-70, 12], [-52, 5], [-35, -6], [-38, -14], [-46, -24], [-54, -34], [-65, -42], [-68, -54], [-74, -50], [-72, -35], [-70, -18], [-81, -5], [-80, 10]],
+  [[-9, 37], [-9, 43], [-2, 43], [-4, 48], [2, 51], [8, 54], [9, 57], [12, 58], [5, 61], [14, 68], [26, 71], [32, 69], [42, 67], [58, 68], [60, 56], [46, 46], [39, 44], [29, 41], [24, 38], [22, 37], [18, 40], [15, 38], [12, 42], [9, 44], [3, 42], [-5, 36], [-9, 37]],
+  // UK & Ireland
+  [[-6, 50], [-5, 55], [-6, 58], [-2, 58], [1, 53], [1, 51], [-6, 50]],
+  // Arabian Peninsula & Middle East
+  [[34, 31], [36, 37], [44, 37], [49, 30], [56, 26], [59, 22], [54, 16], [44, 13], [40, 20], [34, 28], [34, 31]],
+  // Asia Mainland
+  [[45, 42], [58, 52], [62, 68], [75, 73], [105, 76], [135, 71], [168, 67], [176, 65], [160, 56], [142, 54], [136, 45], [128, 35], [122, 38], [120, 28], [114, 22], [108, 17], [109, 11], [104, 2], [98, 8], [96, 16], [90, 22], [82, 16], [77, 8], [72, 20], [67, 25], [58, 25], [50, 30], [45, 42]],
+  // Japan
+  [[130, 32], [136, 35], [141, 38], [145, 44], [140, 42], [134, 35], [130, 32]],
+  // Indonesia / Borneo / Sumatra
+  [[96, 5], [105, -6], [114, -8], [118, 1], [110, 1], [96, 5]],
   // Australia
-  [[114, -22], [128, -14], [142, -11], [153, -25], [149, -37], [138, -35], [125, -33], [115, -34], [114, -22]],
+  [[114, -22], [122, -17], [131, -12], [136, -15], [142, -11], [146, -18], [153, -25], [151, -34], [146, -38], [138, -35], [129, -32], [116, -34], [114, -22]],
+  // North America
+  [[-168, 65], [-156, 71], [-132, 70], [-100, 72], [-80, 68], [-64, 60], [-55, 52], [-66, 44], [-74, 40], [-81, 31], [-80, 25], [-88, 29], [-97, 26], [-96, 19], [-88, 21], [-84, 10], [-78, 8], [-86, 11], [-94, 15], [-105, 20], [-112, 28], [-117, 32], [-124, 40], [-125, 49], [-136, 58], [-154, 57], [-164, 55], [-168, 65]],
+  // Greenland
+  [[-52, 60], [-42, 60], [-20, 72], [-28, 82], [-58, 81], [-68, 76], [-52, 60]],
+  // South America
+  [[-78, 10], [-70, 12], [-60, 8], [-50, 1], [-35, -6], [-38, -14], [-41, -22], [-48, -26], [-54, -34], [-63, -41], [-68, -54], [-74, -52], [-73, -40], [-71, -24], [-78, -12], [-81, -4], [-78, 10]],
+];
+
+const CITY_LIGHTS: [number, number][] = [
+  [9.03, 38.74], [30.04, 31.23], [-1.29, 36.82], [6.52, 3.37], [-26.2, 28.04],
+  [51.5, -0.12], [48.85, 2.35], [52.52, 13.4], [40.41, -3.7], [41.9, 12.49],
+  [25.2, 55.27], [24.71, 46.67], [19.07, 72.87], [28.61, 77.2], [1.35, 103.82],
+  [31.23, 121.47], [39.9, 116.4], [35.67, 139.65], [-33.86, 151.2],
+  [40.71, -74.0], [37.77, -122.41], [43.65, -79.38], [19.43, -99.13],
+  [-23.55, -46.63], [-34.6, -58.38],
 ];
 
 function pointInPoly(x: number, y: number, poly: [number, number][]): boolean {
@@ -57,22 +77,19 @@ const GlobeMesh: React.FC<{ accentColor: string; lowPower: boolean }> = ({
 }) => {
   const pulseRef = useRef<THREE.Mesh>(null);
   const colorObj = useMemo(() => new THREE.Color(accentColor || "#67e8f9"), [accentColor]);
-
-  // Addis Ababa, Ethiopia: 9.03° N, 38.74° E
   const addisPos = useMemo(() => latLonToVector3(9.03, 38.74, 1.56), []);
 
-  // Dotted continent point cloud
   const landGeo = useMemo(() => {
-    const stepLat = lowPower ? 3.2 : 2.1;
-    const stepLon = lowPower ? 3.2 : 2.1;
+    const stepLat = lowPower ? 2.8 : 1.65;
+    const stepLon = lowPower ? 2.8 : 1.65;
     const pts: number[] = [];
 
-    for (let lat = -60; lat <= 75; lat += stepLat) {
+    for (let lat = -58; lat <= 80; lat += stepLat) {
       const cosLat = Math.max(0.25, Math.cos((lat * Math.PI) / 180));
       const adjStepLon = stepLon / cosLat;
       for (let lon = -180; lon < 180; lon += adjStepLon) {
         if (isLand(lat, lon)) {
-          const v = latLonToVector3(lat, lon, 1.53);
+          const v = latLonToVector3(lat, lon, 1.525);
           pts.push(v.x, v.y, v.z);
         }
       }
@@ -83,22 +100,32 @@ const GlobeMesh: React.FC<{ accentColor: string; lowPower: boolean }> = ({
     return geo;
   }, [lowPower]);
 
-  // Thin glowing connection arcs from Addis Ababa
+  const cityGeo = useMemo(() => {
+    const pts: number[] = [];
+    for (const [lat, lon] of CITY_LIGHTS) {
+      const v = latLonToVector3(lat, lon, 1.54);
+      pts.push(v.x, v.y, v.z);
+    }
+    const geo = new THREE.BufferGeometry();
+    geo.setAttribute("position", new THREE.Float32BufferAttribute(pts, 3));
+    return geo;
+  }, []);
+
   const arcs = useMemo(() => {
     const targets: [number, number][] = [
-      [51.5, -0.12], // London
-      [37.77, -122.4], // San Francisco
-      [25.2, 55.27], // Dubai
+      [51.5, -0.12],
+      [37.77, -122.4],
+      [25.2, 55.27],
+      [35.67, 139.65],
     ];
     return targets.map(([tLat, tLon]) => {
       const end = latLonToVector3(tLat, tLon, 1.54);
-      const mid = addisPos.clone().add(end).multiplyScalar(0.5).normalize().multiplyScalar(2.15);
+      const mid = addisPos.clone().add(end).multiplyScalar(0.5).normalize().multiplyScalar(2.12);
       const curve = new THREE.QuadraticBezierCurve3(addisPos, mid, end);
       return curve.getPoints(36).map((p) => [p.x, p.y, p.z] as [number, number, number]);
     });
   }, [addisPos]);
 
-  // Fresnel atmosphere shader
   const atmosphereMat = useMemo(
     () =>
       new THREE.ShaderMaterial({
@@ -116,8 +143,8 @@ const GlobeMesh: React.FC<{ accentColor: string; lowPower: boolean }> = ({
           uniform vec3 uColor;
           varying vec3 vNormal;
           void main() {
-            float intensity = pow(0.68 - dot(vNormal, vec3(0.0, 0.0, 1.0)), 3.2);
-            gl_FragColor = vec4(uColor, 1.0) * intensity * 0.85;
+            float intensity = pow(0.68 - dot(vNormal, vec3(0.0, 0.0, 1.0)), 3.0);
+            gl_FragColor = vec4(uColor, 1.0) * intensity * 0.9;
           }
         `,
         blending: THREE.AdditiveBlending,
@@ -138,54 +165,60 @@ const GlobeMesh: React.FC<{ accentColor: string; lowPower: boolean }> = ({
 
   return (
     <group rotation={[0.18, -2.25, 0]}>
-      {/* Deep dark ocean core */}
       <mesh>
-        <sphereGeometry args={[1.5, 36, 36]} />
-        <meshStandardMaterial color="#050c14" roughness={0.9} metalness={0.15} />
+        <sphereGeometry args={[1.5, 42, 42]} />
+        <meshStandardMaterial color="#040b13" roughness={0.85} metalness={0.2} />
       </mesh>
 
-      {/* Subtle lat/lon grid */}
       <mesh>
-        <sphereGeometry args={[1.505, 24, 16]} />
-        <meshBasicMaterial color={colorObj} wireframe transparent opacity={0.07} />
+        <sphereGeometry args={[1.505, 28, 18]} />
+        <meshBasicMaterial color={colorObj} wireframe transparent opacity={0.055} />
       </mesh>
 
-      {/* Dotted Continents */}
+      {/* High-density dotted continents */}
       <points geometry={landGeo}>
         <pointsMaterial
           color="#a5f3fc"
-          size={lowPower ? 0.036 : 0.028}
+          size={lowPower ? 0.032 : 0.023}
           transparent
-          opacity={0.92}
+          opacity={0.88}
           sizeAttenuation
         />
       </points>
 
-      {/* Fresnel Atmospheric Rim Glow */}
-      <mesh material={atmosphereMat} scale={[1.14, 1.14, 1.14]}>
-        <sphereGeometry args={[1.5, 32, 32]} />
+      {/* Glowing City Hubs */}
+      <points geometry={cityGeo}>
+        <pointsMaterial
+          color="#ffffff"
+          size={0.055}
+          transparent
+          opacity={0.95}
+          blending={THREE.AdditiveBlending}
+          sizeAttenuation
+        />
+      </points>
+
+      <mesh material={atmosphereMat} scale={[1.15, 1.15, 1.15]}>
+        <sphereGeometry args={[1.5, 36, 36]} />
       </mesh>
 
-      {/* Thin Orbital Ring */}
       <mesh rotation={[Math.PI / 2.4, 0.28, 0]}>
         <torusGeometry args={[1.95, 0.004, 8, 96]} />
         <meshBasicMaterial color={colorObj} transparent opacity={0.35} />
       </mesh>
 
-      {/* Global Network Arcs */}
       {arcs.map((pts, idx) => (
         <Line key={idx} points={pts} color="#67e8f9" lineWidth={1.1} transparent opacity={0.45} />
       ))}
 
-      {/* Addis Ababa, Ethiopia Beacon */}
       <group position={addisPos}>
         <mesh>
-          <sphereGeometry args={[0.042, 16, 16]} />
+          <sphereGeometry args={[0.045, 16, 16]} />
           <meshBasicMaterial color="#67e8f9" />
         </mesh>
         <mesh ref={pulseRef}>
-          <sphereGeometry args={[0.09, 16, 16]} />
-          <meshBasicMaterial color="#a5f3fc" transparent opacity={0.35} />
+          <sphereGeometry args={[0.095, 16, 16]} />
+          <meshBasicMaterial color="#a5f3fc" transparent opacity={0.38} />
         </mesh>
         <Html distanceFactor={6} position={[0.1, 0.12, 0]} style={{ pointerEvents: "none" }}>
           <div className="globe-pin-label">

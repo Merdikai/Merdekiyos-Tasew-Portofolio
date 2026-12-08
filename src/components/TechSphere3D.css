@@ -77,6 +77,19 @@
   box-shadow: 0 0 8px var(--node-color, #67e8f9);
 }
 
+.tech-glyph-box {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 2px 5px;
+  border-radius: 5px;
+  font-family: var(--font-mono);
+  font-size: 0.62rem;
+  font-weight: 800;
+  color: #ffffff;
+  line-height: 1.1;
+}
+
 .tech-sphere-nav {
   position: absolute;
   top: 50%;
