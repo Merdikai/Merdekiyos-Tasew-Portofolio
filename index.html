@@ -8,7 +8,7 @@
     <script>
       (function() {
         try {
-          var mode = localStorage.getItem('merdi_mode') || 'light';
+          var mode = localStorage.getItem('merdi_mode') || 'dark';
           document.documentElement.setAttribute('data-theme', mode);
           if (mode === 'dark') {
             document.documentElement.classList.add('dark-theme');

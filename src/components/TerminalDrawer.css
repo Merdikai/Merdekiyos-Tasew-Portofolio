@@ -266,3 +266,32 @@
   padding: 8px 0;
   font-weight: 500;
 }
+
+
+/* Futuristic Translucent CRT/Glass Aesthetic in Dark Mode */
+[data-theme="dark"] .term-window {
+  background: rgba(8, 12, 24, 0.86);
+  backdrop-filter: blur(26px);
+  -webkit-backdrop-filter: blur(26px);
+  border: 1px solid rgba(var(--accent-rgb, 79, 70, 229), 0.35);
+  box-shadow:
+    0 28px 65px rgba(0, 0, 0, 0.72),
+    0 0 40px rgba(var(--accent-rgb, 79, 70, 229), 0.16),
+    inset 0 1px 0 rgba(255, 255, 255, 0.08);
+  position: relative;
+}
+
+[data-theme="dark"] .term-window::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: repeating-linear-gradient(
+    to bottom,
+    rgba(255, 255, 255, 0.015) 0px,
+    rgba(255, 255, 255, 0.015) 1px,
+    transparent 1px,
+    transparent 3px
+  );
+  pointer-events: none;
+  z-index: 2;
+}

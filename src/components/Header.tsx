@@ -3,7 +3,7 @@ import { Link, useLocation } from "react-router-dom";
 import "./Header.css";
 import { sounds } from "../utils/soundEffects";
 import ThemeSwitcher from "./ThemeSwitcher";
-import { toggleThemeMode, type ThemeMode } from "../utils/theme";
+import { toggleThemeMode, getSavedMode, type ThemeMode } from "../utils/theme";
 
 interface HeaderProps {
   logoText?: string;
@@ -21,9 +21,7 @@ const Header: React.FC<HeaderProps> = ({
   const [activeSection, setActiveSection] = useState("home");
   const [progress, setProgress] = useState(0);
   const [isSoundOn, setIsSoundOn] = useState(sounds.isEnabled());
-  const [currentMode, setCurrentMode] = useState<ThemeMode>(() => {
-    return (localStorage.getItem("merdi_mode") as ThemeMode) || "light";
-  });
+  const [currentMode, setCurrentMode] = useState<ThemeMode>(getSavedMode);
   const location = useLocation();
 
   useEffect(() => {

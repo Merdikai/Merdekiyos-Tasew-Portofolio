@@ -71,14 +71,14 @@ export const getSavedTheme = (): string => {
 
 export const getSavedMode = (): ThemeMode => {
   const saved = localStorage.getItem("merdi_mode");
-  return saved === "dark" ? "dark" : "light";
+  return saved === "light" ? "light" : "dark";
 };
 
 export const applyTheme = (themeId: string, mode?: ThemeMode): void => {
   const currentMode: ThemeMode =
     mode ||
     (localStorage.getItem("merdi_mode") as ThemeMode) ||
-    "light";
+    "dark";
 
   const theme = themes.find((t) => t.id === themeId) || themes[0];
   const root = document.documentElement;
@@ -120,7 +120,7 @@ export const applyTheme = (themeId: string, mode?: ThemeMode): void => {
 
 export const toggleThemeMode = (): ThemeMode => {
   const currentMode =
-    (localStorage.getItem("merdi_mode") as ThemeMode) || "light";
+    (localStorage.getItem("merdi_mode") as ThemeMode) || "dark";
   const newMode: ThemeMode = currentMode === "dark" ? "light" : "dark";
   const currentTheme = localStorage.getItem("merdi_theme") || "indigo";
   applyTheme(currentTheme, newMode);
