@@ -1,4 +1,6 @@
-import React, { useEffect, useRef, useState } from "react";
+import React, { useEffect, useMemo, useRef, useState } from "react";
+import { Canvas, useFrame, useThree } from "@react-three/fiber";
+import { EffectComposer, Bloom, Vignette } from "@react-three/postprocessing";
 import * as THREE from "three";
 import "./ThreeBackground.css";
 import { sounds } from "../utils/soundEffects";
@@ -10,385 +12,411 @@ interface ThreeBackgroundProps {
   showControls?: boolean;
 }
 
+const getActiveAccentColor = (): string => {
+  if (typeof window === "undefined") return "#67e8f9";
+  const style = getComputedStyle(document.documentElement);
+  return style.getPropertyValue("--gold").trim() || "#67e8f9";
+};
+
+const getActiveMode = (): "light" | "dark" => {
+  if (typeof document === "undefined") return "dark";
+  return document.documentElement.getAttribute("data-theme") === "light" ? "light" : "dark";
+};
+
+/* Create a crisp soft-radial star sprite texture so particles look like real stars, not squares */
+function createStarTexture(): THREE.CanvasTexture {
+  const canvas = document.createElement("canvas");
+  canvas.width = 64;
+  canvas.height = 64;
+  const ctx = canvas.getContext("2d");
+  if (ctx) {
+    const grad = ctx.createRadialGradient(32, 32, 0, 32, 32, 32);
+    grad.addColorStop(0, "rgba(255,255,255,1)");
+    grad.addColorStop(0.18, "rgba(220,248,255,0.85)");
+    grad.addColorStop(0.45, "rgba(103,232,249,0.22)");
+    grad.addColorStop(1, "rgba(0,0,0,0)");
+    ctx.fillStyle = grad;
+    ctx.fillRect(0, 0, 64, 64);
+  }
+  const tex = new THREE.CanvasTexture(canvas);
+  tex.needsUpdate = true;
+  return tex;
+}
+
+/* ── Scroll-linked Camera + Pointer Parallax Rig ── */
+const CameraChoreographer: React.FC<{
+  pointerRef: React.MutableRefObject<{ x: number; y: number }>;
+  isPlaying: boolean;
+}> = ({ pointerRef, isPlaying }) => {
+  const { camera } = useThree();
+  const smoothedScroll = useRef(0);
+  const smoothedPointer = useRef({ x: 0, y: 0 });
+
+  useFrame((_, delta) => {
+    const dt = Math.min(delta, 0.05);
+    const maxScroll = Math.max(1, document.documentElement.scrollHeight - window.innerHeight);
+    const targetScroll = Math.min(1, Math.max(0, window.scrollY / maxScroll));
+    smoothedScroll.current = THREE.MathUtils.lerp(smoothedScroll.current, targetScroll, dt * 3.5);
+
+    smoothedPointer.current.x = THREE.MathUtils.lerp(
+      smoothedPointer.current.x,
+      pointerRef.current.x,
+      dt * 4
+    );
+    smoothedPointer.current.y = THREE.MathUtils.lerp(
+      smoothedPointer.current.y,
+      pointerRef.current.y,
+      dt * 4
+    );
+
+    const s = smoothedScroll.current;
+    const targetX = Math.sin(s * Math.PI * 1.5) * 1.8 + smoothedPointer.current.x * 0.9;
+    const targetY = -s * 4.5 + smoothedPointer.current.y * 0.7;
+    const targetZ = 16 - Math.sin(s * Math.PI) * 2.5;
+
+    if (isPlaying) {
+      camera.position.x = THREE.MathUtils.lerp(camera.position.x, targetX, dt * 3);
+      camera.position.y = THREE.MathUtils.lerp(camera.position.y, targetY, dt * 3);
+      camera.position.z = THREE.MathUtils.lerp(camera.position.z, targetZ, dt * 3);
+    }
+    camera.lookAt(0, -s * 3.0, -4);
+  });
+
+  return null;
+};
+
+/* ── Mode 1: Deep-Space Volumetric Nebula & Micro-Constellations ── */
+const NebulaScene: React.FC<{
+  accentColor: string;
+  isPlaying: boolean;
+  lowPower: boolean;
+  starTex: THREE.CanvasTexture;
+}> = ({ accentColor, isPlaying, lowPower, starTex }) => {
+  const farStarsRef = useRef<THREE.Points>(null);
+  const nearDustRef = useRef<THREE.Points>(null);
+
+  const farCount = lowPower ? 500 : 1800;
+  const nearCount = lowPower ? 120 : 380;
+
+  const { farPos, farCol } = useMemo(() => {
+    const pos = new Float32Array(farCount * 3);
+    const col = new Float32Array(farCount * 3);
+    const cAccent = new THREE.Color(accentColor);
+    const cIce = new THREE.Color("#a5f3fc");
+    const cSlate = new THREE.Color("#94a3b8");
+
+    for (let i = 0; i < farCount; i++) {
+      pos[i * 3] = (Math.random() - 0.5) * 52;
+      pos[i * 3 + 1] = (Math.random() - 0.5) * 38;
+      pos[i * 3 + 2] = -Math.random() * 34 - 2;
+
+      const r = Math.random();
+      const chosen = r > 0.7 ? cAccent : r > 0.35 ? cIce : cSlate;
+      col[i * 3] = chosen.r;
+      col[i * 3 + 1] = chosen.g;
+      col[i * 3 + 2] = chosen.b;
+    }
+    return { farPos: pos, farCol: col };
+  }, [farCount, accentColor]);
+
+  const nearPos = useMemo(() => {
+    const pos = new Float32Array(nearCount * 3);
+    for (let i = 0; i < nearCount; i++) {
+      pos[i * 3] = (Math.random() - 0.5) * 28;
+      pos[i * 3 + 1] = (Math.random() - 0.5) * 22;
+      pos[i * 3 + 2] = (Math.random() - 0.5) * 14 - 2;
+    }
+    return pos;
+  }, [nearCount]);
+
+  useFrame(({ clock }) => {
+    if (!isPlaying) return;
+    const t = clock.getElapsedTime();
+    if (farStarsRef.current) {
+      farStarsRef.current.rotation.y = t * 0.014;
+    }
+    if (nearDustRef.current) {
+      nearDustRef.current.rotation.y = -t * 0.028;
+      nearDustRef.current.position.y = Math.sin(t * 0.2) * 0.35;
+    }
+  });
+
+  return (
+    <group>
+      <points ref={farStarsRef}>
+        <bufferGeometry>
+          <bufferAttribute attach="attributes-position" args={[farPos, 3]} />
+          <bufferAttribute attach="attributes-color" args={[farCol, 3]} />
+        </bufferGeometry>
+        <pointsMaterial
+          size={0.22}
+          map={starTex}
+          vertexColors
+          transparent
+          opacity={0.75}
+          blending={THREE.AdditiveBlending}
+          depthWrite={false}
+          sizeAttenuation
+        />
+      </points>
+
+      <points ref={nearDustRef}>
+        <bufferGeometry>
+          <bufferAttribute attach="attributes-position" args={[nearPos, 3]} />
+        </bufferGeometry>
+        <pointsMaterial
+          color={accentColor}
+          size={0.34}
+          map={starTex}
+          transparent
+          opacity={0.45}
+          blending={THREE.AdditiveBlending}
+          depthWrite={false}
+          sizeAttenuation
+        />
+      </points>
+    </group>
+  );
+};
+
+/* ── Mode 2: Cyber Matrix Precision Wavefield ── */
+const MatrixScene: React.FC<{
+  accentColor: string;
+  isPlaying: boolean;
+  lowPower: boolean;
+  starTex: THREE.CanvasTexture;
+}> = ({ accentColor, isPlaying, lowPower, starTex }) => {
+  const pointsRef = useRef<THREE.Points>(null);
+  const cols = lowPower ? 28 : 48;
+  const rows = lowPower ? 28 : 48;
+  const count = cols * rows;
+
+  const positions = useMemo(() => {
+    const pos = new Float32Array(count * 3);
+    let idx = 0;
+    for (let ix = 0; ix < cols; ix++) {
+      for (let iy = 0; iy < rows; iy++) {
+        pos[idx * 3] = (ix - cols / 2) * 0.9;
+        pos[idx * 3 + 1] = -4.5;
+        pos[idx * 3 + 2] = (iy - rows / 2) * 0.9 - 6;
+        idx++;
+      }
+    }
+    return pos;
+  }, [cols, rows, count]);
+
+  useFrame(({ clock }) => {
+    if (!isPlaying || !pointsRef.current) return;
+    const t = clock.getElapsedTime() * 1.2;
+    const attr = pointsRef.current.geometry.attributes.position as THREE.BufferAttribute;
+    const arr = attr.array as Float32Array;
+    let idx = 0;
+    for (let ix = 0; ix < cols; ix++) {
+      for (let iy = 0; iy < rows; iy++) {
+        arr[idx * 3 + 1] =
+          -4.5 + Math.sin((ix + t) * 0.3) * 0.55 + Math.cos((iy + t) * 0.3) * 0.55;
+        idx++;
+      }
+    }
+    attr.needsUpdate = true;
+  });
+
+  return (
+    <points ref={pointsRef} rotation={[0.25, 0, 0]}>
+      <bufferGeometry>
+        <bufferAttribute attach="attributes-position" args={[positions, 3]} />
+      </bufferGeometry>
+      <pointsMaterial
+        color={accentColor}
+        size={0.22}
+        map={starTex}
+        transparent
+        opacity={0.72}
+        blending={THREE.AdditiveBlending}
+        depthWrite={false}
+        sizeAttenuation
+      />
+    </points>
+  );
+};
+
+/* ── Mode 3: Warp Drive Tunnel ── */
+const WarpScene: React.FC<{
+  accentColor: string;
+  isPlaying: boolean;
+  lowPower: boolean;
+  starTex: THREE.CanvasTexture;
+}> = ({ accentColor, isPlaying, lowPower, starTex }) => {
+  const pointsRef = useRef<THREE.Points>(null);
+  const count = lowPower ? 450 : 1400;
+
+  const { positions, velocities } = useMemo(() => {
+    const pos = new Float32Array(count * 3);
+    const vel = new Float32Array(count);
+    for (let i = 0; i < count; i++) {
+      pos[i * 3] = (Math.random() - 0.5) * 28;
+      pos[i * 3 + 1] = (Math.random() - 0.5) * 24;
+      pos[i * 3 + 2] = (Math.random() - 0.5) * 42;
+      vel[i] = Math.random() * 0.22 + 0.1;
+    }
+    return { positions: pos, velocities: vel };
+  }, [count]);
+
+  useFrame((_, delta) => {
+    if (!isPlaying || !pointsRef.current) return;
+    const dt = Math.min(delta, 0.05) * 60;
+    const attr = pointsRef.current.geometry.attributes.position as THREE.BufferAttribute;
+    const arr = attr.array as Float32Array;
+    for (let i = 0; i < count; i++) {
+      arr[i * 3 + 2] += velocities[i] * dt;
+      if (arr[i * 3 + 2] > 18) {
+        arr[i * 3 + 2] = -24;
+        arr[i * 3] = (Math.random() - 0.5) * 28;
+        arr[i * 3 + 1] = (Math.random() - 0.5) * 24;
+      }
+    }
+    attr.needsUpdate = true;
+  });
+
+  return (
+    <points ref={pointsRef}>
+      <bufferGeometry>
+        <bufferAttribute attach="attributes-position" args={[positions, 3]} />
+      </bufferGeometry>
+      <pointsMaterial
+        color={accentColor}
+        size={0.26}
+        map={starTex}
+        transparent
+        opacity={0.82}
+        blending={THREE.AdditiveBlending}
+        depthWrite={false}
+        sizeAttenuation
+      />
+    </points>
+  );
+};
+
 export const ThreeBackground: React.FC<ThreeBackgroundProps> = ({
   initialMode = "nebula",
   showControls = true,
 }) => {
-  const containerRef = useRef<HTMLDivElement>(null);
   const [mode, setMode] = useState<VisualMode>(initialMode);
-  const [isPlaying, setIsPlaying] = useState<boolean>(true);
+  const [isPlaying, setIsPlaying] = useState<boolean>(() => {
+    if (typeof window !== "undefined" && window.matchMedia?.("(prefers-reduced-motion: reduce)").matches) {
+      return false;
+    }
+    return true;
+  });
+  const [lowPower, setLowPower] = useState<boolean>(() => {
+    try {
+      const saved = localStorage.getItem("merdi_low_power");
+      if (saved !== null) return saved === "true";
+      if (typeof window !== "undefined" && window.innerWidth < 768) return true;
+    } catch {
+      // ignore
+    }
+    return false;
+  });
   const [isControlsOpen, setIsControlsOpen] = useState<boolean>(false);
-  const [themeVersion, setThemeVersion] = useState<number>(0);
+  const [accentColor, setAccentColor] = useState<string>(getActiveAccentColor);
+  const [themeMode, setThemeMode] = useState<"light" | "dark">(getActiveMode);
+  const pointerRef = useRef({ x: 0, y: 0 });
+  const starTex = useMemo(() => createStarTexture(), []);
 
-  // Listen to live theme & mode changes to re-color 3D particles
   useEffect(() => {
     const handleThemeChange = () => {
-      setThemeVersion((prev) => prev + 1);
+      setAccentColor(getActiveAccentColor());
+      setThemeMode(getActiveMode());
     };
+    handleThemeChange();
     window.addEventListener("portfolio-theme-change", handleThemeChange);
     return () => window.removeEventListener("portfolio-theme-change", handleThemeChange);
   }, []);
 
-  // References for three.js lifecycle
-  const sceneRef = useRef<THREE.Scene | null>(null);
-  const rendererRef = useRef<THREE.WebGLRenderer | null>(null);
-  const cameraRef = useRef<THREE.PerspectiveCamera | null>(null);
-  const animFrameIdRef = useRef<number>(0);
-  const mouseRef = useRef<{ x: number; y: number; targetX: number; targetY: number }>({
-    x: 0,
-    y: 0,
-    targetX: 0,
-    targetY: 0,
-  });
-
-  // Current active mode objects
-  const modeObjectsRef = useRef<THREE.Object3D[]>([]);
-
-  // Update theme colors dynamically from CSS variable
-  const getThemeColor = () => {
-    if (typeof window === "undefined") return new THREE.Color("#4f46e5");
-    const style = getComputedStyle(document.documentElement);
-    const gold = style.getPropertyValue("--gold").trim() || "#4f46e5";
-    return new THREE.Color(gold);
-  };
-
   useEffect(() => {
-    const container = containerRef.current;
-    if (!container) return;
-
-    // 1. Scene setup
-    const scene = new THREE.Scene();
-    sceneRef.current = scene;
-
-    // 2. Camera setup
-    const camera = new THREE.PerspectiveCamera(
-      60,
-      window.innerWidth / window.innerHeight,
-      1,
-      2000
-    );
-    camera.position.z = 700;
-    cameraRef.current = camera;
-
-    // 3. Renderer setup
-    const renderer = new THREE.WebGLRenderer({
-      alpha: true,
-      antialias: true,
-      powerPreference: "high-performance",
-    });
-    renderer.setSize(window.innerWidth, window.innerHeight);
-    renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
-    renderer.domElement.className = "three-canvas";
-    container.appendChild(renderer.domElement);
-    rendererRef.current = renderer;
-
-    // 4. Mouse movement tracking with damping
-    const onMouseMove = (e: MouseEvent) => {
-      mouseRef.current.targetX = (e.clientX - window.innerWidth / 2) * 0.5;
-      mouseRef.current.targetY = (e.clientY - window.innerHeight / 2) * 0.5;
+    const onPointerMove = (e: PointerEvent) => {
+      pointerRef.current.x = (e.clientX / window.innerWidth) * 2 - 1;
+      pointerRef.current.y = -((e.clientY / window.innerHeight) * 2 - 1);
     };
-    window.addEventListener("mousemove", onMouseMove);
-
-    // 5. Resize handler
-    const onResize = () => {
-      if (!cameraRef.current || !rendererRef.current) return;
-      cameraRef.current.aspect = window.innerWidth / window.innerHeight;
-      cameraRef.current.updateProjectionMatrix();
-      rendererRef.current.setSize(window.innerWidth, window.innerHeight);
-    };
-    window.addEventListener("resize", onResize);
-
-    return () => {
-      window.removeEventListener("mousemove", onMouseMove);
-      window.removeEventListener("resize", onResize);
-      if (animFrameIdRef.current) cancelAnimationFrame(animFrameIdRef.current);
-      if (rendererRef.current && rendererRef.current.domElement) {
-        container.removeChild(rendererRef.current.domElement);
-        rendererRef.current.dispose();
-      }
-    };
+    window.addEventListener("pointermove", onPointerMove, { passive: true });
+    return () => window.removeEventListener("pointermove", onPointerMove);
   }, []);
 
-  // Re-build scene whenever visual mode changes
-  useEffect(() => {
-    const scene = sceneRef.current;
-    if (!scene) return;
+  const handleModeSelect = (selected: VisualMode) => {
+    sounds.playWhoosh();
+    setMode(selected);
+  };
 
-    // Clean up previous mode objects
-    modeObjectsRef.current.forEach((obj) => {
-      scene.remove(obj);
-      if (obj instanceof THREE.Points) {
-        obj.geometry.dispose();
-        if (Array.isArray(obj.material)) obj.material.forEach((m) => m.dispose());
-        else obj.material.dispose();
-      } else if (obj instanceof THREE.Mesh) {
-        obj.geometry.dispose();
-        if (Array.isArray(obj.material)) obj.material.forEach((m) => m.dispose());
-        else obj.material.dispose();
-      }
-    });
-    modeObjectsRef.current = [];
-
-    const primaryColor = getThemeColor();
-    const secondaryColor = new THREE.Color("#0ea5e9");
-    const ambientColor = new THREE.Color("#8b5cf6");
-
-    if (mode === "nebula") {
-      // 🌟 MODE 1: Cosmic Nebula Vortex
-      const particleCount = 1800;
-      const geometry = new THREE.BufferGeometry();
-      const positions = new Float32Array(particleCount * 3);
-      const colors = new Float32Array(particleCount * 3);
-      const scales = new Float32Array(particleCount);
-
-      for (let i = 0; i < particleCount; i++) {
-        const radius = THREE.MathUtils.randFloat(80, 900);
-        const theta = THREE.MathUtils.randFloat(0, Math.PI * 2);
-        const phi = THREE.MathUtils.randFloatSpread(Math.PI * 0.8);
-
-        positions[i * 3] = radius * Math.cos(theta) * Math.cos(phi);
-        positions[i * 3 + 1] = radius * Math.sin(phi);
-        positions[i * 3 + 2] = radius * Math.sin(theta) * Math.cos(phi);
-
-        // Gradient coloring
-        const lerpFactor = Math.random();
-        const col = primaryColor.clone().lerp(lerpFactor > 0.5 ? secondaryColor : ambientColor, lerpFactor);
-        colors[i * 3] = col.r;
-        colors[i * 3 + 1] = col.g;
-        colors[i * 3 + 2] = col.b;
-
-        scales[i] = Math.random() * 3 + 1;
-      }
-
-      geometry.setAttribute("position", new THREE.BufferAttribute(positions, 3));
-      geometry.setAttribute("color", new THREE.BufferAttribute(colors, 3));
-
-      // Particle texture via canvas
-      const canvas = document.createElement("canvas");
-      canvas.width = 32;
-      canvas.height = 32;
-      const ctx = canvas.getContext("2d");
-      if (ctx) {
-        const grad = ctx.createRadialGradient(16, 16, 0, 16, 16, 16);
-        grad.addColorStop(0, "rgba(255,255,255,1)");
-        grad.addColorStop(0.3, "rgba(232,201,138,0.8)");
-        grad.addColorStop(0.7, "rgba(196,163,105,0.2)");
-        grad.addColorStop(1, "rgba(0,0,0,0)");
-        ctx.fillStyle = grad;
-        ctx.fillRect(0, 0, 32, 32);
-      }
-      const texture = new THREE.CanvasTexture(canvas);
-
-      const material = new THREE.PointsMaterial({
-        size: 5,
-        map: texture,
-        transparent: true,
-        vertexColors: true,
-        blending: THREE.AdditiveBlending,
-        depthWrite: false,
-      });
-
-      const particles = new THREE.Points(geometry, material);
-      scene.add(particles);
-      modeObjectsRef.current.push(particles);
-
-      // Inner glowing core ring
-      const ringGeo = new THREE.RingGeometry(180, 184, 64);
-      const ringMat = new THREE.MeshBasicMaterial({
-        color: primaryColor,
-        side: THREE.DoubleSide,
-        transparent: true,
-        opacity: 0.25,
-        wireframe: true,
-      });
-      const ringMesh = new THREE.Mesh(ringGeo, ringMat);
-      ringMesh.rotation.x = Math.PI / 2.5;
-      scene.add(ringMesh);
-      modeObjectsRef.current.push(ringMesh);
-
-    } else if (mode === "matrix") {
-      // ⚡ MODE 2: Undulating Cyber 3D Wavefield Grid
-      const cols = 50;
-      const rows = 50;
-      const count = cols * rows;
-      const geometry = new THREE.BufferGeometry();
-      const positions = new Float32Array(count * 3);
-      const colors = new Float32Array(count * 3);
-
-      let idx = 0;
-      for (let ix = 0; ix < cols; ix++) {
-        for (let iy = 0; iy < rows; iy++) {
-          positions[idx * 3] = (ix - cols / 2) * 35;
-          positions[idx * 3 + 1] = 0;
-          positions[idx * 3 + 2] = (iy - rows / 2) * 35 - 100;
-
-          const col = primaryColor.clone();
-          colors[idx * 3] = col.r;
-          colors[idx * 3 + 1] = col.g;
-          colors[idx * 3 + 2] = col.b;
-          idx++;
-        }
-      }
-
-      geometry.setAttribute("position", new THREE.BufferAttribute(positions, 3));
-      geometry.setAttribute("color", new THREE.BufferAttribute(colors, 3));
-
-      const material = new THREE.PointsMaterial({
-        size: 3.8,
-        vertexColors: true,
-        transparent: true,
-        opacity: 0.75,
-        blending: THREE.AdditiveBlending,
-      });
-
-      const waveGrid = new THREE.Points(geometry, material);
-      waveGrid.position.y = -220;
-      waveGrid.rotation.x = 0.55;
-      scene.add(waveGrid);
-      modeObjectsRef.current.push(waveGrid);
-
-    } else if (mode === "warp") {
-      // 🚀 MODE 3: Cinematic Warp Drive Tunnel
-      const starCount = 2000;
-      const geometry = new THREE.BufferGeometry();
-      const positions = new Float32Array(starCount * 3);
-      const velocities = new Float32Array(starCount);
-
-      for (let i = 0; i < starCount; i++) {
-        positions[i * 3] = (Math.random() - 0.5) * 1600;
-        positions[i * 3 + 1] = (Math.random() - 0.5) * 1600;
-        positions[i * 3 + 2] = Math.random() * 1600;
-        velocities[i] = Math.random() * 12 + 8;
-      }
-
-      geometry.setAttribute("position", new THREE.BufferAttribute(positions, 3));
-      (geometry as unknown as { velocities: Float32Array }).velocities = velocities;
-
-      const material = new THREE.PointsMaterial({
-        color: primaryColor,
-        size: 3.5,
-        transparent: true,
-        opacity: 0.85,
-        blending: THREE.AdditiveBlending,
-      });
-
-      const warpStars = new THREE.Points(geometry, material);
-      scene.add(warpStars);
-      modeObjectsRef.current.push(warpStars);
-    }
-  }, [mode]);
-
-  // Main animation render loop
-  useEffect(() => {
-    const clock = new THREE.Clock();
-
-    const animate = () => {
-      animFrameIdRef.current = requestAnimationFrame(animate);
-
-      if (!isPlaying) return;
-
-      const delta = clock.getDelta();
-      const elapsedTime = clock.getElapsedTime();
-
-      // Smooth mouse follow
-      mouseRef.current.x += (mouseRef.current.targetX - mouseRef.current.x) * 0.05;
-      mouseRef.current.y += (mouseRef.current.targetY - mouseRef.current.y) * 0.05;
-
-      if (cameraRef.current) {
-        cameraRef.current.position.x = mouseRef.current.x * 0.35;
-        cameraRef.current.position.y = -mouseRef.current.y * 0.35;
-        cameraRef.current.lookAt(0, 0, 0);
-      }
-
-      // Mode-specific animations
-      if (mode === "nebula") {
-        const particles = modeObjectsRef.current[0] as THREE.Points;
-        const ring = modeObjectsRef.current[1] as THREE.Mesh;
-        if (particles) {
-          particles.rotation.y = elapsedTime * 0.04;
-          particles.rotation.x = Math.sin(elapsedTime * 0.03) * 0.1;
-        }
-        if (ring) {
-          ring.rotation.z = -elapsedTime * 0.06;
-        }
-      } else if (mode === "matrix") {
-        const waveGrid = modeObjectsRef.current[0] as THREE.Points;
-        if (waveGrid) {
-          const posAttr = waveGrid.geometry.attributes.position as THREE.BufferAttribute;
-          const cols = 50;
-          const rows = 50;
-          let idx = 0;
-          for (let ix = 0; ix < cols; ix++) {
-            for (let iy = 0; iy < rows; iy++) {
-              const u = ix / cols;
-              const v = iy / rows;
-              const y =
-                Math.sin(u * 12 + elapsedTime * 2.2) * 25 +
-                Math.cos(v * 10 + elapsedTime * 1.8) * 20;
-              posAttr.setY(idx, y);
-              idx++;
-            }
-          }
-          posAttr.needsUpdate = true;
-          waveGrid.rotation.y = Math.sin(elapsedTime * 0.15) * 0.08;
-        }
-      } else if (mode === "warp") {
-        const warpStars = modeObjectsRef.current[0] as THREE.Points;
-        if (warpStars) {
-          const posAttr = warpStars.geometry.attributes.position as THREE.BufferAttribute;
-          const count = posAttr.count;
-          for (let i = 0; i < count; i++) {
-            let z = posAttr.getZ(i);
-            z += 8 + delta * 200;
-            if (z > 700) {
-              z = -900;
-              posAttr.setX(i, (Math.random() - 0.5) * 1600);
-              posAttr.setY(i, (Math.random() - 0.5) * 1600);
-            }
-            posAttr.setZ(i, z);
-          }
-          posAttr.needsUpdate = true;
-        }
-      }
-
-      if (rendererRef.current && sceneRef.current && cameraRef.current) {
-        rendererRef.current.render(sceneRef.current, cameraRef.current);
-      }
-    };
-
-    animate();
-
-    return () => {
-      if (animFrameIdRef.current) cancelAnimationFrame(animFrameIdRef.current);
-    };
-  }, [mode, isPlaying, themeVersion]);
-
-  const handleModeSelect = (newMode: VisualMode) => {
+  const togglePlay = () => {
     sounds.playClick();
-    setMode(newMode);
+    setIsPlaying((prev) => !prev);
+  };
+
+  const toggleLowPower = () => {
+    sounds.playClick();
+    setLowPower((prev) => {
+      const next = !prev;
+      try {
+        localStorage.setItem("merdi_low_power", String(next));
+      } catch {
+        // ignore
+      }
+      return next;
+    });
   };
 
   return (
-    <div className="three-bg-container" ref={containerRef}>
-      {/* ── Cinematic Video Overlays ── */}
-      <div className="video-scanlines" />
+    <div className="three-bg-container" aria-hidden="true">
+      <Canvas
+        camera={{ position: [0, 0, 16], fov: 50 }}
+        dpr={lowPower ? [1, 1] : [1, 1.75]}
+        gl={{
+          alpha: true,
+          antialias: !lowPower,
+          powerPreference: lowPower ? "low-power" : "high-performance",
+        }}
+        className="three-canvas"
+      >
+        <CameraChoreographer pointerRef={pointerRef} isPlaying={isPlaying} />
+
+        {mode === "nebula" && (
+          <NebulaScene accentColor={accentColor} isPlaying={isPlaying} lowPower={lowPower} starTex={starTex} />
+        )}
+        {mode === "matrix" && (
+          <MatrixScene accentColor={accentColor} isPlaying={isPlaying} lowPower={lowPower} starTex={starTex} />
+        )}
+        {mode === "warp" && (
+          <WarpScene accentColor={accentColor} isPlaying={isPlaying} lowPower={lowPower} starTex={starTex} />
+        )}
+
+        {!lowPower && themeMode === "dark" && (
+          <EffectComposer multisampling={0}>
+            <Bloom luminanceThreshold={0.3} mipmapBlur intensity={0.45} />
+            <Vignette eskil={false} offset={0.22} darkness={0.55} />
+          </EffectComposer>
+        )}
+      </Canvas>
+
+      {/* Architectural Coordinate Grid + Subtle Ambient Lighting (matching video) */}
+      <div className="video-arch-grid" />
       <div className="video-vignette" />
       <div className="video-ambient-glow" />
-      <div className="video-radar-sweep" />
 
-      {/* ── Visualizer Controls Floating Widget ── */}
+      {/* Interactive VFX & Performance Controller */}
       {showControls && (
-        <div className={`vfx-controller ${isControlsOpen ? "vfx-open" : ""}`}>
+        <div className="vfx-controller" aria-hidden="false">
           <button
             className="vfx-toggle-btn"
             onClick={() => {
               sounds.playClick();
               setIsControlsOpen(!isControlsOpen);
             }}
-            title="3D Visualizer Settings"
+            title="Customize 3D Visual Engine"
+            type="button"
           >
-            <span className="vfx-pulse-dot" />
-            <span className="vfx-label">3D Engine</span>
+            <span className={`vfx-pulse-dot ${!isPlaying ? "paused" : ""}`} />
+            <span>3D Engine</span>
             <svg
               viewBox="0 0 24 24"
               fill="none"
@@ -396,57 +424,80 @@ export const ThreeBackground: React.FC<ThreeBackgroundProps> = ({
               strokeWidth="2"
               width="14"
               height="14"
+              style={{
+                transform: isControlsOpen ? "rotate(180deg)" : "rotate(0deg)",
+                transition: "transform 0.2s",
+              }}
             >
-              <circle cx="12" cy="12" r="3" />
-              <path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83-2.83l.06-.06A1.65 1.65 0 0 0 4.68 15a1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 2.83-2.83l.06.06A1.65 1.65 0 0 0 9 4.68a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 2.83l-.06.06A1.65 1.65 0 0 0 19.4 9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z" />
+              <path d="M18 15l-6-6-6 6" />
             </svg>
           </button>
 
           {isControlsOpen && (
             <div className="vfx-drawer">
               <div className="vfx-drawer-header">
-                <span>3D Visual Mode</span>
+                <span>Visual Mode</span>
                 <button
+                  type="button"
+                  onClick={togglePlay}
                   className="vfx-pause-btn"
-                  onClick={() => setIsPlaying(!isPlaying)}
-                  title={isPlaying ? "Pause 3D Engine" : "Resume 3D Engine"}
+                  title={isPlaying ? "Pause 3D Animation" : "Play 3D Animation"}
                 >
-                  {isPlaying ? "⏸ Pause" : "▶ Resume"}
+                  {isPlaying ? "Pause" : "Play"}
                 </button>
               </div>
 
               <div className="vfx-mode-options">
                 <button
+                  type="button"
                   className={`vfx-mode-btn ${mode === "nebula" ? "active" : ""}`}
                   onClick={() => handleModeSelect("nebula")}
                 >
                   <span className="vfx-icon">🌌</span>
                   <div>
                     <strong>Cosmic Nebula</strong>
-                    <small>Orbital 3D particle dust</small>
+                    <small>Deep-space starfield &amp; dust</small>
                   </div>
                 </button>
 
                 <button
+                  type="button"
                   className={`vfx-mode-btn ${mode === "matrix" ? "active" : ""}`}
                   onClick={() => handleModeSelect("matrix")}
                 >
                   <span className="vfx-icon">⚡</span>
                   <div>
                     <strong>Cyber Matrix</strong>
-                    <small>Undulating wave grid</small>
+                    <small>Precision 3D wave grid</small>
                   </div>
                 </button>
 
                 <button
+                  type="button"
                   className={`vfx-mode-btn ${mode === "warp" ? "active" : ""}`}
                   onClick={() => handleModeSelect("warp")}
                 >
                   <span className="vfx-icon">🚀</span>
                   <div>
                     <strong>Warp Drive</strong>
-                    <small>Speed-of-light tunnel</small>
+                    <small>High-speed space stream</small>
                   </div>
+                </button>
+              </div>
+
+              <div className="vfx-perf-row">
+                <div>
+                  <strong>Low-Power Mode</strong>
+                  <small>60fps battery &amp; mobile saver</small>
+                </div>
+                <button
+                  type="button"
+                  role="switch"
+                  aria-checked={lowPower}
+                  onClick={toggleLowPower}
+                  className={`vfx-switch ${lowPower ? "on" : ""}`}
+                >
+                  <span className="vfx-switch-thumb" />
                 </button>
               </div>
             </div>
