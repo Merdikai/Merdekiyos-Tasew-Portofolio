@@ -169,7 +169,7 @@ const Header: React.FC<HeaderProps> = ({
       <nav className={`nav ${scrolled ? "scrolled" : ""}`}>
         <div className="nav-container">
           <Link to="/" className="nav-logo" onClick={() => sounds.playClick()}>
-            <span className="nav-logo-mark">M</span>
+            <span className="nav-logo-mark">{logoText.charAt(0)}</span>
             <span className="nav-logo-stack">
               <span className="nav-logo-top">MERDEKIYOS</span>
               <span className="nav-logo-sub">TASEW</span>

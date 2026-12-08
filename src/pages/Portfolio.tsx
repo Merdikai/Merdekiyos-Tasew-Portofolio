@@ -266,10 +266,7 @@ const Portfolio: React.FC = () => {
               animate={{ opacity: 1, y: 0 }}
               transition={{ duration: 0.6, ease: [0.22, 1, 0.36, 1] }}
             >
-              <div className="hero-badge">
-                <span className="hero-badge-dot" />
-                <span>Available for High-Impact Roles</span>
-              </div>
+              <div className="hero-eyebrow-pill">MERDEKIYOS TASEW</div>
 
               <h1 className="hero-name">
                 Merdekiyos<br />
@@ -277,8 +274,12 @@ const Portfolio: React.FC = () => {
               </h1>
 
               <div className="hero-subtitle-row">
-                <div className="hero-subtitle-line" />
                 <span className="hero-subtitle">Full-Stack &amp; Software Engineer</span>
+              </div>
+
+              <div className="hero-badge">
+                <span className="hero-badge-dot" />
+                <span>Available for High-Impact Roles</span>
               </div>
 
               <p className="hero-description">
