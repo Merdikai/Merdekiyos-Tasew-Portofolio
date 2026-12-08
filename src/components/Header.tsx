@@ -71,7 +71,7 @@ const Header: React.FC<HeaderProps> = ({
 
   const handleNavClick = (e: React.MouseEvent<HTMLAnchorElement>, id: string) => {
     sounds.playClick();
-    if (location.pathname === "/portfolio") {
+    if (location.pathname === "/" || location.pathname === "/portfolio") {
       e.preventDefault();
       document.getElementById(id)?.scrollIntoView({ behavior: "smooth" });
       setActiveSection(id);
@@ -81,14 +81,10 @@ const Header: React.FC<HeaderProps> = ({
 
   const navItems = [
     { id: "home", label: "Home", icon: "home" },
-    { id: "profile", label: "Profile", icon: "user" },
-    { id: "services", label: "Services", icon: "services" },
+    { id: "profile", label: "About", icon: "user" },
     { id: "skills", label: "Skills", icon: "skills" },
     { id: "projects", label: "Projects", icon: "projects" },
-    { id: "testimonials", label: "Reviews", icon: "star" },
     { id: "experience", label: "Experience", icon: "briefcase" },
-    { id: "education", label: "Education", icon: "education" },
-    { id: "certificates", label: "Certificates", icon: "award" },
     { id: "contact", label: "Contact", icon: "contact" },
   ];
 
@@ -173,8 +169,11 @@ const Header: React.FC<HeaderProps> = ({
       <nav className={`nav ${scrolled ? "scrolled" : ""}`}>
         <div className="nav-container">
           <Link to="/" className="nav-logo" onClick={() => sounds.playClick()}>
-            <span className="logo-text">{logoText}</span>
-            <span className="logo-dot">.</span>
+            <span className="nav-logo-mark">M</span>
+            <span className="nav-logo-stack">
+              <span className="nav-logo-top">MERDEKIYOS</span>
+              <span className="nav-logo-sub">TASEW</span>
+            </span>
           </Link>
 
           <ul className="nav-menu">
@@ -186,7 +185,6 @@ const Header: React.FC<HeaderProps> = ({
                   onClick={(e) => handleNavClick(e, item.id)}
                   onMouseEnter={() => sounds.playHover()}
                 >
-                  <span className="nav-icon">{renderNavIcon(item.icon)}</span>
                   {item.label}
                 </a>
               </li>
