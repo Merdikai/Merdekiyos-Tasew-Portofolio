@@ -293,7 +293,7 @@ const Portfolio: React.FC = () => {
               animate={{ opacity: 1, y: 0 }}
               transition={{ duration: 0.6, ease: [0.22, 1, 0.36, 1] }}
             >
-              <div className="hero-eyebrow-pill">MERDEKIYOS TASEW</div>
+              <div className="hero-eyebrow-pill">FULL-STACK ARCHITECT · PORTFOLIO</div>
 
               <h1 className="hero-name">
                 Merdekiyos<br />
@@ -435,57 +435,29 @@ const Portfolio: React.FC = () => {
             <div className="section-rule" />
           </div>
 
-          <div className="video-services-bento">
-            {/* Left 3D Isometric Node Cluster Pedestal */}
-            <div className="video-iso-pedestal-card">
-              <ServiceIso3D variant="cluster" accentColor={accentColor} lowPower={isLowPower} />
-              <span className="iso-pedestal-label">System Architecture</span>
-            </div>
-
-            {/* Service 01 (with 3D Stacked Server Pedestal) */}
-            <TiltCard maxTilt={8} scale={1.015} className="service-card-tilt service-featured-span">
-              <div className="service-card video-service-card">
-                <div className="service-number">{servicesData[0].num}.</div>
-                <h3 className="service-title">{servicesData[0].title}</h3>
-                <p className="service-desc">{servicesData[0].desc}</p>
-                <div className="service-iso-inline">
-                  <ServiceIso3D variant="server" accentColor={accentColor} lowPower={isLowPower} />
+          <div className="services-grid video-services-4col">
+            {servicesData.map((srv, idx) => (
+              <TiltCard key={idx} maxTilt={8} scale={1.015} className="service-card-tilt">
+                <div className="service-card video-service-card">
+                  <div className="service-number">{srv.num}.</div>
+                  <h3 className="service-title">{srv.title}</h3>
+                  <p className="service-desc">{srv.desc}</p>
+                  <div className="service-iso-inline">
+                    {idx === 0 && <ServiceIso3D variant="server" accentColor={accentColor} lowPower={isLowPower} />}
+                    {idx === 1 && <ServiceIso3D variant="cluster" accentColor={accentColor} lowPower={isLowPower} />}
+                    {idx === 2 && (
+                      <div className="service-shield-visual">
+                        <svg viewBox="0 0 64 64" width="64" height="64" fill="none" stroke="#67e8f9" strokeWidth="2">
+                          <path d="M32 6L10 15v17c0 14 9.5 24.5 22 28 12.5-3.5 22-14 22-28V15L32 6z" fill="rgba(103, 232, 249, 0.1)" />
+                          <path d="M23 32l6 6 12-13" stroke="#a5f3fc" strokeWidth="3" strokeLinecap="round" strokeLinejoin="round" />
+                        </svg>
+                      </div>
+                    )}
+                    {idx === 3 && <ServiceIso3D variant="devices" accentColor={accentColor} lowPower={isLowPower} />}
+                  </div>
                 </div>
-              </div>
-            </TiltCard>
-
-            {/* Service 02 */}
-            <TiltCard maxTilt={8} scale={1.015} className="service-card-tilt">
-              <div className="service-card video-service-card">
-                <div className="service-number">{servicesData[1].num}.</div>
-                <h3 className="service-title">{servicesData[1].title}</h3>
-                <p className="service-desc">{servicesData[1].desc}</p>
-              </div>
-            </TiltCard>
-
-            {/* Right 3D Isometric Mobile/Laptop Devices Pedestal */}
-            <div className="video-iso-pedestal-card">
-              <ServiceIso3D variant="devices" accentColor={accentColor} lowPower={isLowPower} />
-              <span className="iso-pedestal-label">Cross-Platform UI</span>
-            </div>
-
-            {/* Service 03 */}
-            <TiltCard maxTilt={8} scale={1.015} className="service-card-tilt">
-              <div className="service-card video-service-card">
-                <div className="service-number">{servicesData[2].num}.</div>
-                <h3 className="service-title">{servicesData[2].title}</h3>
-                <p className="service-desc">{servicesData[2].desc}</p>
-              </div>
-            </TiltCard>
-
-            {/* Service 04 */}
-            <TiltCard maxTilt={8} scale={1.015} className="service-card-tilt">
-              <div className="service-card video-service-card">
-                <div className="service-number">{servicesData[3].num}.</div>
-                <h3 className="service-title">{servicesData[3].title}</h3>
-                <p className="service-desc">{servicesData[3].desc}</p>
-              </div>
-            </TiltCard>
+              </TiltCard>
+            ))}
           </div>
         </section>
 
@@ -533,7 +505,7 @@ const Portfolio: React.FC = () => {
         {/* ── SELECTED PROJECTS SECTION (frame_05.jpg 3D Perspective Carousel + Full Grid Toggle) ── */}
         <section id="projects" className="section reveal">
           <div className="section-header">
-            <span className="section-label">Core Capabilities</span>
+            <span className="section-label">Production Systems</span>
             <h2 className="section-title">Selected <em>Projects</em></h2>
             <div className="section-rule" />
           </div>
@@ -781,6 +753,9 @@ const Portfolio: React.FC = () => {
                   <line x1="21" y1="21" x2="16.65" y2="16.65" />
                 </svg>
                 <input
+                  id="project-search"
+                  name="projectSearch"
+                  aria-label="Search projects by tech or keyword"
                   type="text"
                   placeholder="Search tech..."
                   value={searchQuery}
@@ -884,7 +859,7 @@ const Portfolio: React.FC = () => {
         <section id="certificates" className="section reveal">
           <div className="section-header">
             <span className="section-label">Verified Credentials</span>
-            <h2 className="section-title">Certifications</h2>
+            <h2 className="section-title">Verified <em>Certifications</em></h2>
             <div className="section-rule" />
           </div>
 
@@ -917,7 +892,7 @@ const Portfolio: React.FC = () => {
         <section id="education" className="section reveal">
           <div className="section-header">
             <span className="section-label">Academic Foundations</span>
-            <h2 className="section-title">Education</h2>
+            <h2 className="section-title">Academic <em>Education</em></h2>
             <div className="section-rule" />
           </div>
 
@@ -948,21 +923,25 @@ const Portfolio: React.FC = () => {
 
         {/* ── VERIFIED REVIEWS SECTION (frame_07.jpg) ── */}
         <section id="testimonials" className="section reveal">
-          <div className="video-reviews-header">
+          <div className="section-header">
+            <span className="section-label">Verified Proof</span>
             <h2 className="section-title">
-              Verified Reviews <span className="reviews-score-cyan">(5.0/5.0)</span>{" "}
+              Verified <em>Reviews</em> <span className="reviews-score-cyan">(5.0/5.0)</span>{" "}
               <span className="review-stars-gold">★★★★★</span>
             </h2>
-            <button
-              type="button"
-              className="btn-leave-review"
-              onClick={() => {
-                sounds.playClick();
-                setIsReviewModalOpen(true);
-              }}
-            >
-              <span className="btn-star-icon">★</span> Leave a Review
-            </button>
+            <div className="section-rule" />
+            <div className="video-reviews-cta-wrap">
+              <button
+                type="button"
+                className="btn-leave-review"
+                onClick={() => {
+                  sounds.playClick();
+                  setIsReviewModalOpen(true);
+                }}
+              >
+                <span className="btn-star-icon">★</span> Leave a Review
+              </button>
+            </div>
           </div>
 
           <div className="testimonials-grid">

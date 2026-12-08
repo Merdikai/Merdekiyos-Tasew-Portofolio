@@ -1,14 +1,26 @@
 .earth-globe-wrapper {
   position: relative;
   width: 100%;
-  height: 360px;
+  height: 100%;
+  min-height: 440px;
   border-radius: 22px;
   overflow: hidden;
-  background: radial-gradient(circle at 50% 45%, rgba(var(--accent-rgb, 79, 70, 229), 0.12), rgba(7, 11, 22, 0.72) 75%);
-  border: 1px solid rgba(var(--accent-rgb, 79, 70, 229), 0.25);
-  backdrop-filter: blur(16px);
-  -webkit-backdrop-filter: blur(16px);
-  box-shadow: 0 20px 50px rgba(0, 0, 0, 0.28);
+  background: radial-gradient(circle at 50% 45%, rgba(var(--accent-rgb, 103, 232, 249), 0.12), rgba(7, 13, 20, 0.72) 75%);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  backdrop-filter: blur(18px);
+  -webkit-backdrop-filter: blur(18px);
+  box-shadow: 0 22px 50px rgba(0, 0, 0, 0.45);
+}
+
+.globe-pin-projected {
+  position: absolute;
+  top: 0;
+  left: 0;
+  pointer-events: none;
+  z-index: 4;
+  transition: opacity 0.2s ease;
+  font-size: 0.64rem;
+  padding: 4px 9px;
 }
 
 .earth-globe-glow {

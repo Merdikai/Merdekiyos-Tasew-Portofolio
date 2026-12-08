@@ -202,6 +202,7 @@ export const ContactForm: React.FC = () => {
                 id="form-name"
                 name="name"
                 type="text"
+                autoComplete="name"
                 required
                 placeholder="e.g. Alex Morgan"
                 value={formData.name}
@@ -217,6 +218,7 @@ export const ContactForm: React.FC = () => {
                 id="form-email"
                 name="email"
                 type="email"
+                autoComplete="email"
                 required
                 placeholder="e.g. alex@company.com"
                 value={formData.email}

@@ -24,8 +24,34 @@
 }
 
 .tech-sphere-canvas-wrap {
+  position: relative;
   width: 100%;
   height: 100%;
+  overflow: hidden;
+}
+
+.tech-core-overlay {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  pointer-events: none;
+  z-index: 10;
+}
+
+.tech-nodes-overlay {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  overflow: hidden;
+}
+
+.tech-orbit-projected {
+  position: absolute;
+  top: 0;
+  left: 0;
+  will-change: transform, opacity;
+  pointer-events: auto;
 }
 
 .tech-core-center-badge {

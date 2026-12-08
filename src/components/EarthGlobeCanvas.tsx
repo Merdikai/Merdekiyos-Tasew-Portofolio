@@ -1,6 +1,6 @@
 import React, { useMemo, useRef } from "react";
 import { Canvas, useFrame } from "@react-three/fiber";
-import { OrbitControls, Html, Line } from "@react-three/drei";
+import { OrbitControls, Line } from "@react-three/drei";
 import * as THREE from "three";
 import "./EarthGlobeCanvas.css";
 
@@ -19,31 +19,18 @@ function latLonToVector3(lat: number, lon: number, r: number): THREE.Vector3 {
   );
 }
 
-// Detailed multi-continent polygons for realistic dotted-continent globe
 const CONTINENTS: [number, number][][] = [
-  // Africa
   [[-17, 15], [-16, 21], [-13, 28], [-6, 36], [5, 37], [11, 33], [24, 32], [32, 31], [35, 25], [40, 15], [43, 12], [51, 12], [49, 4], [41, -2], [40, -11], [35, -20], [33, -26], [28, -33], [20, -35], [15, -27], [12, -16], [12, -6], [9, 4], [2, 6], [-8, 5], [-14, 10], [-17, 15]],
-  // Madagascar
   [[44, -25], [47, -25], [50, -15], [49, -12], [44, -17], [44, -25]],
-  // Europe
   [[-9, 37], [-9, 43], [-2, 43], [-4, 48], [2, 51], [8, 54], [9, 57], [12, 58], [5, 61], [14, 68], [26, 71], [32, 69], [42, 67], [58, 68], [60, 56], [46, 46], [39, 44], [29, 41], [24, 38], [22, 37], [18, 40], [15, 38], [12, 42], [9, 44], [3, 42], [-5, 36], [-9, 37]],
-  // UK & Ireland
   [[-6, 50], [-5, 55], [-6, 58], [-2, 58], [1, 53], [1, 51], [-6, 50]],
-  // Arabian Peninsula & Middle East
   [[34, 31], [36, 37], [44, 37], [49, 30], [56, 26], [59, 22], [54, 16], [44, 13], [40, 20], [34, 28], [34, 31]],
-  // Asia Mainland
   [[45, 42], [58, 52], [62, 68], [75, 73], [105, 76], [135, 71], [168, 67], [176, 65], [160, 56], [142, 54], [136, 45], [128, 35], [122, 38], [120, 28], [114, 22], [108, 17], [109, 11], [104, 2], [98, 8], [96, 16], [90, 22], [82, 16], [77, 8], [72, 20], [67, 25], [58, 25], [50, 30], [45, 42]],
-  // Japan
   [[130, 32], [136, 35], [141, 38], [145, 44], [140, 42], [134, 35], [130, 32]],
-  // Indonesia / Borneo / Sumatra
   [[96, 5], [105, -6], [114, -8], [118, 1], [110, 1], [96, 5]],
-  // Australia
   [[114, -22], [122, -17], [131, -12], [136, -15], [142, -11], [146, -18], [153, -25], [151, -34], [146, -38], [138, -35], [129, -32], [116, -34], [114, -22]],
-  // North America
   [[-168, 65], [-156, 71], [-132, 70], [-100, 72], [-80, 68], [-64, 60], [-55, 52], [-66, 44], [-74, 40], [-81, 31], [-80, 25], [-88, 29], [-97, 26], [-96, 19], [-88, 21], [-84, 10], [-78, 8], [-86, 11], [-94, 15], [-105, 20], [-112, 28], [-117, 32], [-124, 40], [-125, 49], [-136, 58], [-154, 57], [-164, 55], [-168, 65]],
-  // Greenland
   [[-52, 60], [-42, 60], [-20, 72], [-28, 82], [-58, 81], [-68, 76], [-52, 60]],
-  // South America
   [[-78, 10], [-70, 12], [-60, 8], [-50, 1], [-35, -6], [-38, -14], [-41, -22], [-48, -26], [-54, -34], [-63, -41], [-68, -54], [-74, -52], [-73, -40], [-71, -24], [-78, -12], [-81, -4], [-78, 10]],
 ];
 
@@ -71,13 +58,16 @@ function isLand(lat: number, lon: number): boolean {
   return CONTINENTS.some((poly) => pointInPoly(lon, lat, poly));
 }
 
-const GlobeMesh: React.FC<{ accentColor: string; lowPower: boolean }> = ({
-  accentColor,
-  lowPower,
-}) => {
+const GlobeMesh: React.FC<{
+  accentColor: string;
+  lowPower: boolean;
+  pinRef: React.RefObject<HTMLDivElement | null>;
+}> = ({ accentColor, lowPower, pinRef }) => {
+  const groupRef = useRef<THREE.Group>(null);
   const pulseRef = useRef<THREE.Mesh>(null);
   const colorObj = useMemo(() => new THREE.Color(accentColor || "#67e8f9"), [accentColor]);
   const addisPos = useMemo(() => latLonToVector3(9.03, 38.74, 1.56), []);
+  const tempVec = useMemo(() => new THREE.Vector3(), []);
 
   const landGeo = useMemo(() => {
     const stepLat = lowPower ? 2.8 : 1.65;
@@ -155,16 +145,28 @@ const GlobeMesh: React.FC<{ accentColor: string; lowPower: boolean }> = ({
     [accentColor]
   );
 
-  useFrame(({ clock }) => {
+  useFrame(({ clock, camera, size }) => {
     const t = clock.getElapsedTime();
     if (pulseRef.current) {
       const s = 1 + Math.sin(t * 3.0) * 0.28;
       pulseRef.current.scale.set(s, s, s);
     }
+
+    // Project Addis Ababa beacon cleanly into 2D overlay without Drei <Html>
+    if (groupRef.current && pinRef.current) {
+      groupRef.current.updateMatrixWorld();
+      tempVec.copy(addisPos).applyMatrix4(groupRef.current.matrixWorld);
+      const isFront = tempVec.clone().sub(camera.position).dot(tempVec.clone().normalize()) < 0.25;
+      tempVec.project(camera);
+      const x = (tempVec.x * 0.5 + 0.5) * size.width;
+      const y = (-tempVec.y * 0.5 + 0.5) * size.height;
+      pinRef.current.style.transform = `translate3d(${x.toFixed(1)}px, ${y.toFixed(1)}px, 0) translate(12px, -50%)`;
+      pinRef.current.style.opacity = isFront ? "1" : "0.18";
+    }
   });
 
   return (
-    <group rotation={[0.18, -2.25, 0]}>
+    <group ref={groupRef} rotation={[0.18, -2.25, 0]}>
       <mesh>
         <sphereGeometry args={[1.5, 42, 42]} />
         <meshStandardMaterial color="#040b13" roughness={0.85} metalness={0.2} />
@@ -175,7 +177,6 @@ const GlobeMesh: React.FC<{ accentColor: string; lowPower: boolean }> = ({
         <meshBasicMaterial color={colorObj} wireframe transparent opacity={0.055} />
       </mesh>
 
-      {/* High-density dotted continents */}
       <points geometry={landGeo}>
         <pointsMaterial
           color="#a5f3fc"
@@ -186,7 +187,6 @@ const GlobeMesh: React.FC<{ accentColor: string; lowPower: boolean }> = ({
         />
       </points>
 
-      {/* Glowing City Hubs */}
       <points geometry={cityGeo}>
         <pointsMaterial
           color="#ffffff"
@@ -220,12 +220,6 @@ const GlobeMesh: React.FC<{ accentColor: string; lowPower: boolean }> = ({
           <sphereGeometry args={[0.095, 16, 16]} />
           <meshBasicMaterial color="#a5f3fc" transparent opacity={0.38} />
         </mesh>
-        <Html distanceFactor={6} position={[0.1, 0.12, 0]} style={{ pointerEvents: "none" }}>
-          <div className="globe-pin-label">
-            <span className="globe-pin-dot" />
-            <span>Addis Ababa, Ethiopia</span>
-          </div>
-        </Html>
       </group>
     </group>
   );
@@ -235,25 +229,34 @@ export const EarthGlobeCanvas: React.FC<EarthGlobeProps> = ({
   accentColor,
   lowPower = false,
 }) => {
+  const pinRef = useRef<HTMLDivElement>(null);
+
   return (
     <div className="earth-globe-wrapper" aria-label="Interactive 3D Globe centered on Addis Ababa, Ethiopia">
       <div className="earth-globe-glow" />
       <Canvas
-        camera={{ position: [0, 0.25, 4.35], fov: 42 }}
+        camera={{ position: [0, 0.25, 4.9], fov: 42 }}
         dpr={lowPower ? [1, 1] : [1, 1.75]}
         gl={{ antialias: !lowPower, alpha: true, powerPreference: "high-performance" }}
       >
         <ambientLight intensity={0.65} />
         <pointLight position={[5, 4, 5]} intensity={1.3} color={accentColor} />
-        <GlobeMesh accentColor={accentColor} lowPower={lowPower} />
+        <GlobeMesh accentColor={accentColor} lowPower={lowPower} pinRef={pinRef} />
         <OrbitControls
           enableZoom={false}
           enablePan={false}
           autoRotate
-          autoRotateSpeed={0.55}
+          autoRotateSpeed={0.5}
           rotateSpeed={0.65}
         />
       </Canvas>
+
+      {/* Projected Pin Pill (Zero Drei <Html> unmount errors, crisp sizing) */}
+      <div ref={pinRef} className="globe-pin-label globe-pin-projected">
+        <span className="globe-pin-dot" />
+        <span>Addis Ababa, Ethiopia</span>
+      </div>
+
       <div className="earth-globe-caption">
         <span>Drag to rotate · UTC+3 (EAT) · Available Worldwide Remote</span>
       </div>
