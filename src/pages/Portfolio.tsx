@@ -11,6 +11,9 @@ import ContactForm from "../components/ContactForm";
 import HoloPortraitFrame from "../components/HoloPortraitFrame";
 import EarthGlobeCanvas from "../components/EarthGlobeCanvas";
 import TechSphere3D from "../components/TechSphere3D";
+import ServiceIso3D from "../components/ServiceIso3D";
+import ExperienceChip3D from "../components/ExperienceChip3D";
+import { toggleThemeMode, getSavedMode, type ThemeMode } from "../utils/theme";
 import { sounds } from "../utils/soundEffects";
 import {
   projectsData,
@@ -31,6 +34,52 @@ const getAccentHex = (): string => {
   return getComputedStyle(document.documentElement).getPropertyValue("--gold").trim() || "#67e8f9";
 };
 
+const renderCertBadge = (idx: number) => {
+  if (idx === 0) {
+    return (
+      <svg viewBox="0 0 48 48" width="44" height="44" className="cert-3d-badge">
+        <defs>
+          <linearGradient id="cBlue" x1="0" y1="0" x2="1" y2="1">
+            <stop offset="0%" stopColor="#93c5fd" />
+            <stop offset="100%" stopColor="#2563eb" />
+          </linearGradient>
+        </defs>
+        <path d="M16 28L12 44L24 38L36 44L32 28" fill="#1d4ed8" opacity="0.85" />
+        <circle cx="24" cy="20" r="14" fill="url(#cBlue)" stroke="#dbeafe" strokeWidth="1.5" />
+        <path d="M18 20.5L22 24.5L30.5 16" fill="none" stroke="#ffffff" strokeWidth="2.8" strokeLinecap="round" strokeLinejoin="round" />
+      </svg>
+    );
+  }
+  if (idx === 1) {
+    return (
+      <svg viewBox="0 0 48 48" width="44" height="44" className="cert-3d-badge">
+        <defs>
+          <linearGradient id="cIndigo" x1="0" y1="0" x2="1" y2="1">
+            <stop offset="0%" stopColor="#a5b4fc" />
+            <stop offset="100%" stopColor="#4338ca" />
+          </linearGradient>
+        </defs>
+        <path d="M24 4L8 10.5V22.5C8 33 14.8 41.2 24 44.5C33.2 41.2 40 33 40 22.5V10.5L24 4Z" fill="url(#cIndigo)" stroke="#e0e7ff" strokeWidth="1.5" />
+        <path d="M17.5 23.5L21.8 27.8L31 18.5" fill="none" stroke="#ffffff" strokeWidth="2.8" strokeLinecap="round" strokeLinejoin="round" />
+      </svg>
+    );
+  }
+  return (
+    <svg viewBox="0 0 48 48" width="44" height="44" className="cert-3d-badge">
+      <defs>
+        <linearGradient id="cGold" x1="0" y1="0" x2="1" y2="1">
+          <stop offset="0%" stopColor="#fde68a" />
+          <stop offset="100%" stopColor="#d97706" />
+        </linearGradient>
+      </defs>
+      <path d="M24 5L9 11V23C9 33 15.5 40.8 24 44C32.5 40.8 39 33 39 23V11L24 5Z" fill="url(#cGold)" stroke="#fef3c7" strokeWidth="1.5" />
+      <rect x="17" y="17" width="14" height="11" rx="2" fill="#ffffff" opacity="0.92" />
+      <line x1="20" y1="21" x2="28" y2="21" stroke="#b45309" strokeWidth="2" />
+      <line x1="20" y1="24.5" x2="26" y2="24.5" stroke="#b45309" strokeWidth="2" />
+    </svg>
+  );
+};
+
 const Portfolio: React.FC = () => {
   const shouldReduceMotion = useReducedMotion();
   const [animateSkills, setAnimateSkills] = useState(false);
@@ -39,6 +88,7 @@ const Portfolio: React.FC = () => {
   const [selectedProject, setSelectedProject] = useState<ProjectDetail | null>(null);
   const [isReviewModalOpen, setIsReviewModalOpen] = useState(false);
   const [accentColor, setAccentColor] = useState<string>(getAccentHex);
+  const [currentMode, setCurrentMode] = useState<ThemeMode>(getSavedMode);
   const [isLowPower] = useState<boolean>(() => {
     try {
       return localStorage.getItem("merdi_low_power") === "true";
@@ -47,13 +97,20 @@ const Portfolio: React.FC = () => {
     }
   });
 
+  // Carousel & view-all state for Selected Projects (frame_05.jpg)
+  const [carouselOffset, setCarouselOffset] = useState(0);
+  const [showAllProjects, setShowAllProjects] = useState(false);
+
   useEffect(() => {
-    const onTheme = () => setAccentColor(getAccentHex());
+    const onTheme = (e: Event) => {
+      setAccentColor(getAccentHex());
+      const detail = (e as CustomEvent<{ mode?: ThemeMode }>).detail;
+      if (detail?.mode) setCurrentMode(detail.mode);
+    };
     window.addEventListener("portfolio-theme-change", onTheme);
     return () => window.removeEventListener("portfolio-theme-change", onTheme);
   }, []);
 
-  // Load reviews from localStorage + verified defaults
   const [reviews, setReviews] = useState<Testimonial[]>(() => {
     try {
       const saved = localStorage.getItem("merdekiyos_user_reviews");
@@ -106,8 +163,7 @@ const Portfolio: React.FC = () => {
   }, []);
 
   const handleNewReview = (newReview: ClientReviewSubmission) => {
-    const updated = [newReview, ...reviews];
-    setReviews(updated);
+    setReviews([newReview, ...reviews]);
     try {
       const savedRaw = localStorage.getItem("merdekiyos_user_reviews");
       const userSaved = savedRaw ? JSON.parse(savedRaw) : [];
@@ -117,21 +173,14 @@ const Portfolio: React.FC = () => {
     }
   };
 
-  // Project filtering & search states
   const [activeCategory, setActiveCategory] = useState<string>("All");
   const [searchQuery, setSearchQuery] = useState<string>("");
-
-  // Project Hover & Glass Gallery Modal states
   const [hoveredPhotoProject, setHoveredPhotoProject] = useState<string | null>(null);
   const [activeGalleryModal, setActiveGalleryModal] = useState<{ project: ProjectDetail } | null>(null);
   const [activeLightbox, setActiveLightbox] = useState<{ images: string[]; index: number; title: string } | null>(null);
 
   useEffect(() => {
-    if (activeGalleryModal) {
-      document.body.style.overflow = "hidden";
-    } else {
-      document.body.style.overflow = "";
-    }
+    document.body.style.overflow = activeGalleryModal ? "hidden" : "";
     return () => {
       document.body.style.overflow = "";
     };
@@ -216,53 +265,31 @@ const Portfolio: React.FC = () => {
     });
   }, [activeCategory, searchQuery]);
 
-  const renderServiceIcon = (key: "web" | "saas" | "security" | "mobile") => {
-    switch (key) {
-      case "web":
-        return (
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5" width="28" height="28">
-            <rect x="2" y="3" width="20" height="14" rx="2" />
-            <path d="M8 21h8M12 17v4" />
-          </svg>
-        );
-      case "saas":
-        return (
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5" width="28" height="28">
-            <rect x="2" y="7" width="20" height="14" rx="2" />
-            <path d="M16 21V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v16" />
-          </svg>
-        );
-      case "security":
-        return (
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5" width="28" height="28">
-            <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z" />
-          </svg>
-        );
-      case "mobile":
-        return (
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5" width="28" height="28">
-            <rect x="5" y="2" width="14" height="20" rx="2" />
-            <line x1="12" y1="18" x2="12.01" y2="18" />
-          </svg>
-        );
+  // 5-card carousel window for video showcase view
+  const carouselProjects = useMemo(() => {
+    if (filteredProjects.length <= 5) return filteredProjects;
+    const out: ProjectDetail[] = [];
+    for (let i = 0; i < 5; i++) {
+      out.push(filteredProjects[(carouselOffset + i) % filteredProjects.length]);
     }
-  };
+    return out;
+  }, [filteredProjects, carouselOffset]);
 
   return (
     <div className="portfolio">
       {/* ── Three.js / React Three Fiber 3D Interactive WebGL Engine Background ── */}
       <ThreeBackground initialMode="nebula" showControls={true} />
 
-      {/* ── Header with Audio & Terminal Integration ── */}
+      {/* ── Minimalist Video-Matched Header ── */}
       <Header logoText="MT" onOpenTerminal={() => setIsTerminalOpen(true)} />
 
       <main className="main-content">
-        {/* ── HERO SECTION (Split 3D Holographic Layout) ── */}
+        {/* ── HERO SECTION (frame_01.jpg) ── */}
         <section id="home" className="hero-section reveal in-view">
           <div className="hero-split-grid">
             <motion.div
               className="hero-inner"
-              initial={shouldReduceMotion ? false : { opacity: 0, y: 20 }}
+              initial={shouldReduceMotion ? false : { opacity: 0, y: 18 }}
               animate={{ opacity: 1, y: 0 }}
               transition={{ duration: 0.6, ease: [0.22, 1, 0.36, 1] }}
             >
@@ -282,27 +309,25 @@ const Portfolio: React.FC = () => {
                 <span>Available for High-Impact Roles</span>
               </div>
 
-              <p className="hero-description">
-                Architecting secure, scalable full-stack web applications, SaaS platforms, and
-                resilient backend architectures with modern technologies.
-              </p>
-
               <div className="hero-stats">
                 <div className="hero-stat-box">
                   <span className="hero-stat-num">1</span>
                   <span className="hero-stat-label">Year Exp.</span>
                 </div>
-                <div className="hero-stat-sep" />
                 <div className="hero-stat-box">
                   <span className="hero-stat-num">5+</span>
                   <span className="hero-stat-label">Production Apps</span>
                 </div>
-                <div className="hero-stat-sep" />
                 <div className="hero-stat-box">
                   <span className="hero-stat-num">3+</span>
                   <span className="hero-stat-label">Certifications</span>
                 </div>
               </div>
+
+              <p className="hero-description">
+                Architecting secure, scalable full-stack web applications, SaaS platforms, and
+                resilient backend architectures with modern technologies.
+              </p>
 
               <div className="hero-actions">
                 <a
@@ -355,15 +380,14 @@ const Portfolio: React.FC = () => {
 
             <motion.div
               className="hero-portrait-col"
-              initial={shouldReduceMotion ? false : { opacity: 0, scale: 0.94 }}
+              initial={shouldReduceMotion ? false : { opacity: 0, scale: 0.95 }}
               animate={{ opacity: 1, scale: 1 }}
-              transition={{ duration: 0.7, delay: 0.1, ease: [0.22, 1, 0.36, 1] }}
+              transition={{ duration: 0.65, delay: 0.08, ease: [0.22, 1, 0.36, 1] }}
             >
               <HoloPortraitFrame
                 src="/merdi.jpg"
                 alt="Merdekiyos Tasew — Full-Stack & Software Engineer"
                 size="lg"
-                badgeText="ONLINE · ADDIS ABABA, ETHIOPIA"
               />
             </motion.div>
           </div>
@@ -377,7 +401,7 @@ const Portfolio: React.FC = () => {
             <div className="section-rule" />
           </div>
 
-          <TiltCard maxTilt={8} scale={1.01} className="profile-tilt-wrap">
+          <TiltCard maxTilt={6} scale={1.008} className="profile-tilt-wrap">
             <div className="profile-glass">
               <span className="profile-quote-mark">"</span>
               <p className="profile-text">
@@ -403,7 +427,7 @@ const Portfolio: React.FC = () => {
           </TiltCard>
         </section>
 
-        {/* ── SERVICES SECTION ── */}
+        {/* ── SERVICES SECTION (frame_03.jpg Bento + 3D Isometric Glass Pedestals) ── */}
         <section id="services" className="section reveal">
           <div className="section-header">
             <span className="section-label">Specializations</span>
@@ -411,21 +435,61 @@ const Portfolio: React.FC = () => {
             <div className="section-rule" />
           </div>
 
-          <div className="services-grid">
-            {servicesData.map((srv, idx) => (
-              <TiltCard key={idx} maxTilt={10} scale={1.02} className="service-card-tilt">
-                <div className="service-card">
-                  <div className="service-icon-box">{renderServiceIcon(srv.iconKey)}</div>
-                  <h3 className="service-title">{srv.title}</h3>
-                  <p className="service-desc">{srv.desc}</p>
-                  <div className="service-number">{srv.num}</div>
+          <div className="video-services-bento">
+            {/* Left 3D Isometric Node Cluster Pedestal */}
+            <div className="video-iso-pedestal-card">
+              <ServiceIso3D variant="cluster" accentColor={accentColor} lowPower={isLowPower} />
+              <span className="iso-pedestal-label">System Architecture</span>
+            </div>
+
+            {/* Service 01 (with 3D Stacked Server Pedestal) */}
+            <TiltCard maxTilt={8} scale={1.015} className="service-card-tilt service-featured-span">
+              <div className="service-card video-service-card">
+                <div className="service-number">{servicesData[0].num}.</div>
+                <h3 className="service-title">{servicesData[0].title}</h3>
+                <p className="service-desc">{servicesData[0].desc}</p>
+                <div className="service-iso-inline">
+                  <ServiceIso3D variant="server" accentColor={accentColor} lowPower={isLowPower} />
                 </div>
-              </TiltCard>
-            ))}
+              </div>
+            </TiltCard>
+
+            {/* Service 02 */}
+            <TiltCard maxTilt={8} scale={1.015} className="service-card-tilt">
+              <div className="service-card video-service-card">
+                <div className="service-number">{servicesData[1].num}.</div>
+                <h3 className="service-title">{servicesData[1].title}</h3>
+                <p className="service-desc">{servicesData[1].desc}</p>
+              </div>
+            </TiltCard>
+
+            {/* Right 3D Isometric Mobile/Laptop Devices Pedestal */}
+            <div className="video-iso-pedestal-card">
+              <ServiceIso3D variant="devices" accentColor={accentColor} lowPower={isLowPower} />
+              <span className="iso-pedestal-label">Cross-Platform UI</span>
+            </div>
+
+            {/* Service 03 */}
+            <TiltCard maxTilt={8} scale={1.015} className="service-card-tilt">
+              <div className="service-card video-service-card">
+                <div className="service-number">{servicesData[2].num}.</div>
+                <h3 className="service-title">{servicesData[2].title}</h3>
+                <p className="service-desc">{servicesData[2].desc}</p>
+              </div>
+            </TiltCard>
+
+            {/* Service 04 */}
+            <TiltCard maxTilt={8} scale={1.015} className="service-card-tilt">
+              <div className="service-card video-service-card">
+                <div className="service-number">{servicesData[3].num}.</div>
+                <h3 className="service-title">{servicesData[3].title}</h3>
+                <p className="service-desc">{servicesData[3].desc}</p>
+              </div>
+            </TiltCard>
           </div>
         </section>
 
-        {/* ── TECHNICAL SKILLS SECTION ── */}
+        {/* ── TECHNICAL STACK SECTION (frame_04.jpg 3D Sphere + 4-Col Progress Row) ── */}
         <section id="skills" className="section reveal">
           <div className="section-header">
             <span className="section-label">Core Capabilities</span>
@@ -433,59 +497,266 @@ const Portfolio: React.FC = () => {
             <div className="section-rule" />
           </div>
 
-          {/* 3D Interactive Orbiting Tech Stack Sphere */}
           <TechSphere3D accentColor={accentColor} lowPower={isLowPower} />
 
-          <div className="skills-grid skills-grid-4col">
+          <div className="skills-grid-4col video-skills-row">
             {skills.map((skill, i) => (
-              <TiltCard key={i} maxTilt={8} scale={1.015} className="skill-card-tilt">
-                <div className="skill-card" style={{ "--skill-color": skill.color } as React.CSSProperties}>
-                  <div className="skill-header">
-                    <div className="skill-icon-wrap">
-                      <svg viewBox="0 0 24 24" fill="none" stroke={skill.color} strokeWidth="1.8" width="20" height="20">
-                        <polyline points="16 18 22 12 16 6" />
-                        <polyline points="8 6 2 12 8 18" />
-                      </svg>
-                    </div>
-                    <h3 className="skill-name">{skill.category}</h3>
-                  </div>
-
-                  <div className="skill-progress-row">
-                    <div className="skill-bar-bg">
-                      <div
-                        className="skill-bar-fill"
-                        style={{
-                          width: animateSkills ? `${skill.percentage}%` : "0%",
-                          background: skill.color,
-                          transitionDelay: `${i * 0.12}s`,
-                        }}
-                      />
-                    </div>
-                    <span className="skill-pct">{skill.percentage}%</span>
-                  </div>
-
-                  <div className="skill-tools">
-                    {skill.tools.map((tool, j) => (
-                      <span key={j} className="skill-tool-tag">
-                        {tool}
-                      </span>
-                    ))}
-                  </div>
+              <div
+                key={i}
+                className="video-skill-meter"
+                style={{ "--skill-color": skill.color } as React.CSSProperties}
+              >
+                <div className="video-skill-top">
+                  <h3 className="video-skill-name">{skill.category}</h3>
+                  <span className="video-skill-pct">{skill.percentage}%</span>
                 </div>
-              </TiltCard>
+                <div className="skill-bar-bg">
+                  <div
+                    className="skill-bar-fill"
+                    style={{
+                      width: animateSkills ? `${skill.percentage}%` : "0%",
+                      background: skill.color,
+                      transitionDelay: `${i * 0.12}s`,
+                    }}
+                  />
+                </div>
+                <div className="video-skill-tools">
+                  {skill.tools.slice(0, 5).map((tool, j) => (
+                    <span key={j} className="video-skill-chip">{tool}</span>
+                  ))}
+                </div>
+              </div>
             ))}
           </div>
         </section>
 
-        {/* ── PROFESSIONAL PROJECTS SECTION ── */}
+        {/* ── SELECTED PROJECTS SECTION (frame_05.jpg 3D Perspective Carousel + Full Grid Toggle) ── */}
         <section id="projects" className="section reveal">
           <div className="section-header">
-            <span className="section-label">Production Systems</span>
+            <span className="section-label">Core Capabilities</span>
             <h2 className="section-title">Selected <em>Projects</em></h2>
             <div className="section-rule" />
           </div>
 
-          <div className="projects-controls">
+          {/* 3D Perspective Carousel (Default video view) */}
+          {!showAllProjects ? (
+            <div className="projects-carousel-shell">
+              <button
+                type="button"
+                className="carousel-arrow-btn prev"
+                onClick={() => {
+                  sounds.playClick();
+                  setCarouselOffset((prev) =>
+                    (prev - 1 + Math.max(1, filteredProjects.length)) % Math.max(1, filteredProjects.length)
+                  );
+                }}
+                aria-label="Previous project"
+              >
+                ‹
+              </button>
+
+              <div className="projects-carousel-track">
+                {carouselProjects.map((proj, idx) => {
+                  const images = proj.images || [];
+                  const offsetFromCenter = idx - Math.floor(carouselProjects.length / 2);
+                  return (
+                    <div
+                      key={proj.id}
+                      className={`video-project-card ${offsetFromCenter === 0 ? "is-center" : ""}`}
+                      style={
+                        {
+                          "--tilt-y": `${offsetFromCenter * -5}deg`,
+                          "--card-scale": offsetFromCenter === 0 ? 1.04 : 1 - Math.abs(offsetFromCenter) * 0.04,
+                        } as React.CSSProperties
+                      }
+                    >
+                      {images[0] && (
+                        <img
+                          src={images[0]}
+                          alt={proj.title}
+                          className="video-project-bg"
+                          loading="lazy"
+                        />
+                      )}
+                      <div className="video-project-gradient" />
+
+                      {/* Top Hover Actions: Photos & Inspect Specs */}
+                      <div className="video-project-top-actions">
+                        <button
+                          type="button"
+                          className="video-mini-pill"
+                          onClick={() => {
+                            sounds.playWhoosh();
+                            setActiveGalleryModal({ project: proj });
+                          }}
+                          title="View Screenshots"
+                        >
+                          Photos ({images.length})
+                        </button>
+                        <button
+                          type="button"
+                          className="video-mini-pill"
+                          onClick={() => {
+                            sounds.playClick();
+                            setSelectedProject(proj);
+                          }}
+                          title="Inspect Architecture Specs"
+                        >
+                          Specs
+                        </button>
+                      </div>
+
+                      <div className="video-project-footer">
+                        <h3 className="video-project-title">{proj.title}</h3>
+                        <div className="video-project-cta-row">
+                          {proj.liveUrl ? (
+                            <a
+                              href={proj.liveUrl}
+                              target="_blank"
+                              rel="noopener noreferrer"
+                              className="video-project-cta live"
+                              onClick={() => sounds.playClick()}
+                            >
+                              Live Demo
+                            </a>
+                          ) : (
+                            <a
+                              href={proj.githubUrl}
+                              target="_blank"
+                              rel="noopener noreferrer"
+                              className="video-project-cta code"
+                              onClick={() => sounds.playClick()}
+                            >
+                              View Code
+                            </a>
+                          )}
+                        </div>
+                      </div>
+                    </div>
+                  );
+                })}
+              </div>
+
+              <button
+                type="button"
+                className="carousel-arrow-btn next"
+                onClick={() => {
+                  sounds.playClick();
+                  setCarouselOffset((prev) => (prev + 1) % Math.max(1, filteredProjects.length));
+                }}
+                aria-label="Next project"
+              >
+                ›
+              </button>
+            </div>
+          ) : (
+            /* Expanded Full Searchable 6-Card Grid */
+            <div className="projects-grid">
+              {filteredProjects.map((proj, i) => {
+                const projId = proj.id || `project-${i}`;
+                const images = proj.images || [];
+                return (
+                  <TiltCard key={projId} maxTilt={8} scale={1.015} className="project-card-tilt">
+                    <div className="project-card">
+                      {images.length > 0 && (
+                        <div
+                          className="project-thumb-banner"
+                          onClick={() => {
+                            sounds.playWhoosh();
+                            setActiveGalleryModal({ project: proj });
+                          }}
+                        >
+                          <img src={images[0]} alt={`${proj.title} preview`} loading="lazy" />
+                          <div className="project-thumb-overlay" />
+                        </div>
+                      )}
+
+                      <div className="project-card-badges">
+                        {proj.featured && <span className="project-featured-badge">⭐ Featured</span>}
+                        <div className="project-photos-btn-wrap">
+                          <button
+                            type="button"
+                            className="project-photos-btn"
+                            onMouseEnter={() => setHoveredPhotoProject(projId)}
+                            onMouseLeave={() => setHoveredPhotoProject(null)}
+                            onClick={(e) => {
+                              e.stopPropagation();
+                              sounds.playWhoosh();
+                              setActiveGalleryModal({ project: proj });
+                            }}
+                          >
+                            <span>Photos ({images.length})</span>
+                          </button>
+                          {images.length > 0 && (
+                            <div
+                              className={`project-photo-hover-card ${hoveredPhotoProject === projId ? "is-visible" : ""}`}
+                              aria-hidden={hoveredPhotoProject !== projId}
+                            >
+                              <div className="hover-card-thumb">
+                                <img src={images[0]} alt={`${proj.title} preview`} loading="lazy" />
+                              </div>
+                            </div>
+                          )}
+                        </div>
+                      </div>
+
+                      <div className="project-card-top">
+                        <span className="project-category-tag">{proj.category}</span>
+                        <h3 className="project-title">{proj.title}</h3>
+                      </div>
+
+                      <p className="project-desc">{proj.description}</p>
+
+                      <div className="project-tech">
+                        {proj.technologies.map((tech, j) => (
+                          <span key={j} className="project-tech-tag">{tech}</span>
+                        ))}
+                      </div>
+
+                      <div className="project-card-bottom">
+                        <button
+                          type="button"
+                          className="project-inspect-btn"
+                          onClick={() => {
+                            sounds.playClick();
+                            setSelectedProject(proj);
+                          }}
+                        >
+                          <span>Inspect Specs</span>
+                        </button>
+
+                        <div className="project-links">
+                          <a
+                            href={proj.githubUrl}
+                            target="_blank"
+                            rel="noopener noreferrer"
+                            className="project-link"
+                            onClick={() => sounds.playClick()}
+                          >
+                            Code
+                          </a>
+                          {proj.liveUrl && (
+                            <a
+                              href={proj.liveUrl}
+                              target="_blank"
+                              rel="noopener noreferrer"
+                              className="project-link live"
+                              onClick={() => sounds.playClick()}
+                            >
+                              Live Demo
+                            </a>
+                          )}
+                        </div>
+                      </div>
+                    </div>
+                  </TiltCard>
+                );
+              })}
+            </div>
+          )}
+
+          {/* Filter, Search & See All Strip (matching frame_05.jpg) */}
+          <div className="projects-controls video-projects-controls">
             <div className="project-category-pills">
               {["All", "Full-Stack & SaaS", "Backend & APIs", "Full-Stack"].map((cat) => (
                 <button
@@ -495,6 +766,7 @@ const Portfolio: React.FC = () => {
                   onClick={() => {
                     sounds.playClick();
                     setActiveCategory(cat);
+                    setCarouselOffset(0);
                   }}
                 >
                   {cat}
@@ -502,297 +774,49 @@ const Portfolio: React.FC = () => {
               ))}
             </div>
 
-            <div className="project-search-wrap">
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" width="16" height="16">
-                <circle cx="11" cy="11" r="8" />
-                <line x1="21" y1="21" x2="16.65" y2="16.65" />
-              </svg>
-              <input
-                type="text"
-                placeholder="Search by tech or keyword..."
-                value={searchQuery}
-                onChange={(e) => setSearchQuery(e.target.value)}
-                className="project-search-input"
-              />
-              {searchQuery && (
-                <button
-                  type="button"
-                  className="search-clear-btn"
-                  onClick={() => setSearchQuery("")}
-                  aria-label="Clear search"
-                >
-                  ✕
-                </button>
-              )}
-            </div>
-          </div>
+            <div className="projects-right-tools">
+              <div className="project-search-wrap">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" width="15" height="15">
+                  <circle cx="11" cy="11" r="8" />
+                  <line x1="21" y1="21" x2="16.65" y2="16.65" />
+                </svg>
+                <input
+                  type="text"
+                  placeholder="Search tech..."
+                  value={searchQuery}
+                  onChange={(e) => {
+                    setSearchQuery(e.target.value);
+                    setShowAllProjects(true);
+                  }}
+                  className="project-search-input"
+                />
+                {searchQuery && (
+                  <button
+                    type="button"
+                    className="search-clear-btn"
+                    onClick={() => setSearchQuery("")}
+                    aria-label="Clear search"
+                  >
+                    ✕
+                  </button>
+                )}
+              </div>
 
-          <div className="projects-grid">
-            {filteredProjects.map((proj, i) => {
-              const projId = proj.id || `project-${i}`;
-              const images = proj.images || [];
-
-              return (
-                <TiltCard key={projId} maxTilt={10} scale={1.02} className="project-card-tilt">
-                  <div className="project-card">
-                    {/* Animated Preview Thumbnail */}
-                    {images.length > 0 && (
-                      <div
-                        className="project-thumb-banner"
-                        onClick={() => {
-                          sounds.playWhoosh();
-                          setActiveGalleryModal({ project: proj });
-                        }}
-                      >
-                        <img src={images[0]} alt={`${proj.title} preview`} loading="lazy" />
-                        <div className="project-thumb-overlay" />
-                      </div>
-                    )}
-
-                    <div className="project-card-badges">
-                      {proj.featured && <span className="project-featured-badge">⭐ Featured</span>}
-
-                      <div className="project-photos-btn-wrap">
-                        <button
-                          type="button"
-                          className="project-photos-btn"
-                          onMouseEnter={() => setHoveredPhotoProject(projId)}
-                          onMouseLeave={() => setHoveredPhotoProject(null)}
-                          onClick={(e) => {
-                            e.stopPropagation();
-                            sounds.playWhoosh();
-                            setActiveGalleryModal({ project: proj });
-                          }}
-                          title="Click to view & scroll screenshots in full screen"
-                          aria-label={`View ${proj.title} screenshots`}
-                        >
-                          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" width="13" height="13">
-                            <rect x="3" y="3" width="18" height="18" rx="2" ry="2" />
-                            <circle cx="8.5" cy="8.5" r="1.5" />
-                            <polyline points="21 15 16 10 5 21" />
-                          </svg>
-                          <span>Photos ({images.length})</span>
-                        </button>
-
-                        {images.length > 0 && (
-                          <div
-                            className={`project-photo-hover-card ${hoveredPhotoProject === projId ? "is-visible" : ""}`}
-                            aria-hidden={hoveredPhotoProject !== projId}
-                          >
-                            <div className="hover-card-thumb">
-                              <img src={images[0]} alt={`${proj.title} preview`} loading="lazy" />
-                              <span className="hover-card-badge">
-                                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" width="11" height="11">
-                                  <rect x="3" y="3" width="18" height="18" rx="2" ry="2" />
-                                  <circle cx="8.5" cy="8.5" r="1.5" />
-                                  <polyline points="21 15 16 10 5 21" />
-                                </svg>
-                                {images.length} Screenshots
-                              </span>
-                            </div>
-                            <div className="hover-card-caption">
-                              <span className="hover-card-sub">Quick Preview</span>
-                              <span className="hover-card-action">Click to scroll all →</span>
-                            </div>
-                          </div>
-                        )}
-                      </div>
-                    </div>
-
-                    <span className="project-number">0{i + 1}</span>
-
-                    <div className="project-card-top">
-                      <span className="project-category-tag">{proj.category}</span>
-                      <h3 className="project-title">{proj.title}</h3>
-                    </div>
-
-                    <p className="project-desc">{proj.description}</p>
-
-                    <div className="project-tech">
-                      {proj.technologies.map((tech, j) => (
-                        <span key={j} className="project-tech-tag">
-                          {tech}
-                        </span>
-                      ))}
-                    </div>
-
-                    <div className="project-card-bottom">
-                      <button
-                        type="button"
-                        className="project-inspect-btn"
-                        onClick={() => {
-                          sounds.playClick();
-                          setSelectedProject(proj);
-                        }}
-                      >
-                        <span>Inspect Specs</span>
-                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" width="14" height="14">
-                          <circle cx="12" cy="12" r="10" />
-                          <line x1="12" y1="16" x2="12" y2="12" />
-                          <line x1="12" y1="8" x2="12.01" y2="8" />
-                        </svg>
-                      </button>
-
-                      <div className="project-links">
-                        <a
-                          href={proj.githubUrl}
-                          target="_blank"
-                          rel="noopener noreferrer"
-                          className="project-link"
-                          title="GitHub Repository"
-                          onClick={() => sounds.playClick()}
-                        >
-                          <svg viewBox="0 0 24 24" fill="currentColor" width="15" height="15">
-                            <path d="M12 2C6.477 2 2 6.477 2 12c0 4.42 2.865 8.17 6.839 9.49.5.092.682-.217.682-.482 0-.237-.008-.866-.013-1.7-2.782.604-3.369-1.34-3.369-1.34-.454-1.156-1.11-1.464-1.11-1.464-.908-.62.069-.608.069-.608 1.003.07 1.531 1.03 1.531 1.03.892 1.529 2.341 1.087 2.91.832.092-.647.35-1.088.636-1.338-2.22-.253-4.555-1.11-4.555-4.943 0-1.091.39-1.984 1.03-2.682-.103-.253-.447-1.27.098-2.646 0 0 .84-.269 2.75 1.025A9.578 9.578 0 0 1 12 6.836c.85.004 1.705.114 2.504.336 1.909-1.294 2.747-1.025 2.747-1.025.546 1.376.202 2.394.1 2.646.64.699 1.026 1.591 1.026 2.682 0 3.841-2.337 4.687-4.565 4.935.359.309.678.919.678 1.852 0 1.336-.012 2.415-.012 2.743 0 .267.18.578.688.48C19.138 20.167 22 16.418 22 12c0-5.523-4.477-10-10-10z" />
-                          </svg>
-                          Code
-                        </a>
-                        {proj.liveUrl && (
-                          <a
-                            href={proj.liveUrl}
-                            target="_blank"
-                            rel="noopener noreferrer"
-                            className="project-link live"
-                            title="Launch Live App"
-                            onClick={() => sounds.playClick()}
-                          >
-                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" width="14" height="14">
-                              <path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6M15 3h6v6M10 14L21 3" />
-                            </svg>
-                            Live Demo
-                          </a>
-                        )}
-                      </div>
-                    </div>
-                  </div>
-                </TiltCard>
-              );
-            })}
-          </div>
-        </section>
-
-        {/* ── CLIENT TESTIMONIALS SECTION ── */}
-        <section id="testimonials" className="section reveal">
-          <div className="section-header-flex">
-            <div className="section-header">
-              <span className="section-label">Verified Proof</span>
-              <h2 className="section-title">Client <em>Reviews</em></h2>
-              <div className="section-rule" />
-            </div>
-
-            <div className="reviews-header-actions">
               <button
                 type="button"
-                className="btn-leave-review"
+                className="video-see-all-btn"
                 onClick={() => {
                   sounds.playClick();
-                  setIsReviewModalOpen(true);
+                  setShowAllProjects((prev) => !prev);
                 }}
               >
-                <span className="btn-star-icon">★</span> Leave a Review
+                {showAllProjects ? "Carousel View" : "See All →"}
               </button>
             </div>
           </div>
-
-          <div className="reviews-stats-bar">
-            <div className="review-stat-item">
-              <span className="review-stat-num">5.0 / 5.0</span>
-              <div className="review-stat-meta">
-                <span className="review-stars-gold">★★★★★</span>
-                <span className="review-stat-label">Average Client Rating</span>
-              </div>
-            </div>
-            <div className="review-stat-divider" />
-            <div className="review-stat-item">
-              <span className="review-stat-num">100%</span>
-              <div className="review-stat-meta">
-                <span className="review-stat-pill">Verified Positive</span>
-                <span className="review-stat-label">Recommendation Rate</span>
-              </div>
-            </div>
-            <div className="review-stat-divider" />
-            <div className="review-stat-item">
-              <span className="review-stat-num">{reviews.length}+</span>
-              <div className="review-stat-meta">
-                <span className="review-stat-pill verified-pill">✓ Production Live</span>
-                <span className="review-stat-label">Verified Deliveries</span>
-              </div>
-            </div>
-            <div className="review-stat-divider" />
-            <div className="review-stat-item">
-              <span className="review-stat-num">0%</span>
-              <div className="review-stat-meta">
-                <span className="review-stat-pill">Zero Conflict</span>
-                <span className="review-stat-label">Dispute / Delay Rate</span>
-              </div>
-            </div>
-          </div>
-
-          <div className="testimonials-grid">
-            {reviews.map((t) => (
-              <TiltCard key={t.id} maxTilt={6} scale={1.012} className="testimonial-card-tilt">
-                <div className="testimonial-card">
-                  <div className="testimonial-card-top">
-                    <div className="testimonial-stars">
-                      {Array.from({ length: t.rating }).map((_, s) => (
-                        <span key={s} className="star-icon">★</span>
-                      ))}
-                    </div>
-                    <div className="testimonial-meta-badge">
-                      <span className="verification-check">✓</span>
-                      <span>{t.platform}</span>
-                      <span className="testimonial-date">· {t.date}</span>
-                    </div>
-                  </div>
-
-                  {t.verifiedProject && (
-                    <div className="testimonial-project-pill">
-                      <span className="project-pill-icon">📦</span>
-                      <span className="project-pill-label">Project:</span>
-                      <span className="project-pill-title">{t.verifiedProject}</span>
-                    </div>
-                  )}
-
-                  <p className="testimonial-content">"{t.content}"</p>
-
-                  {t.highlightTags && t.highlightTags.length > 0 && (
-                    <div className="testimonial-tags">
-                      {t.highlightTags.map((tag, tagIdx) => (
-                        <span key={tagIdx} className="testimonial-tag">{tag}</span>
-                      ))}
-                    </div>
-                  )}
-
-                  <div className="testimonial-author">
-                    <div className="author-avatar-wrap">
-                      <img
-                        src={t.avatar}
-                        alt={t.name}
-                        className="author-avatar-img"
-                        onError={(e) => {
-                          (e.target as HTMLElement).style.display = "none";
-                          const parent = (e.target as HTMLElement).parentElement;
-                          if (parent) {
-                            parent.classList.add("avatar-fallback");
-                            parent.innerText = t.name.charAt(0);
-                          }
-                        }}
-                      />
-                      <span className="author-verified-badge" title="Verified Client">✓</span>
-                    </div>
-                    <div className="author-details">
-                      <h4 className="author-name">{t.name}</h4>
-                      <p className="author-role">{t.role}</p>
-                      <p className="author-org">{t.organization}{t.location ? ` · ${t.location}` : ""}</p>
-                    </div>
-                  </div>
-                </div>
-              </TiltCard>
-            ))}
-          </div>
         </section>
 
-        {/* ── PROFESSIONAL EXPERIENCE TIMELINE ── */}
+        {/* ── PROFESSIONAL EXPERIENCE (frame_06.jpg Split Timeline + 3D Cyber Chip) ── */}
         <section id="experience" className="section reveal">
           <div className="section-header">
             <span className="section-label">Track Record</span>
@@ -800,61 +824,91 @@ const Portfolio: React.FC = () => {
             <div className="section-rule" />
           </div>
 
-          <div className="timeline">
-            {experiences.map((exp, i) => (
-              <div key={i} className="timeline-item">
-                <div className="timeline-marker">
-                  <div className="timeline-dot" />
-                </div>
-                <div className="timeline-body">
-                  <div className="timeline-top">
-                    <div>
-                      <h3 className="timeline-role">{exp.role}</h3>
-                      <p className="timeline-company">{exp.company} · {exp.location}</p>
+          <div className="video-exp-split">
+            <div className="video-exp-list">
+              {experiences.map((exp, i) => (
+                <div key={i} className="video-exp-card">
+                  <div className="video-exp-marker">
+                    <span className="video-exp-dot" />
+                  </div>
+                  <div className="video-exp-content">
+                    <div className="video-exp-top">
+                      <div>
+                        <h3 className="video-exp-role">{exp.role}</h3>
+                        <p className="video-exp-company">{exp.company} · {exp.location}</p>
+                      </div>
+                      <span className="video-exp-period">{exp.period}</span>
                     </div>
-                    <span className="timeline-period">{exp.period}</span>
-                  </div>
-
-                  <p className="timeline-desc">{exp.description}</p>
-
-                  <div className="timeline-tech">
-                    {exp.technologies.map((tech, j) => (
-                      <span key={j} className="tech-pill">{tech}</span>
-                    ))}
-                  </div>
-
-                  <ul className="timeline-achievements">
-                    {exp.achievements.map((ach, j) => (
-                      <li key={j}>{ach}</li>
-                    ))}
-                  </ul>
-
-                  <div className="timeline-links">
-                    {exp.github && (
-                      <a
-                        href={exp.github}
-                        target="_blank"
-                        rel="noopener noreferrer"
-                        className="timeline-link"
-                        onClick={() => sounds.playClick()}
-                      >
-                        Source Code
-                      </a>
-                    )}
-                    {exp.demo && (
-                      <a
-                        href={exp.demo}
-                        target="_blank"
-                        rel="noopener noreferrer"
-                        className="timeline-link demo"
-                        onClick={() => sounds.playClick()}
-                      >
-                        Live Demo
-                      </a>
-                    )}
+                    <p className="video-exp-desc">{exp.description}</p>
+                    <ul className="video-exp-bullets">
+                      {exp.achievements.slice(0, 2).map((ach, j) => (
+                        <li key={j}>{ach}</li>
+                      ))}
+                    </ul>
+                    <div className="video-exp-actions">
+                      {exp.demo && (
+                        <a
+                          href={exp.demo}
+                          target="_blank"
+                          rel="noopener noreferrer"
+                          className="video-project-cta live"
+                          onClick={() => sounds.playClick()}
+                        >
+                          Live Demo
+                        </a>
+                      )}
+                      {exp.github && (
+                        <a
+                          href={exp.github}
+                          target="_blank"
+                          rel="noopener noreferrer"
+                          className="video-project-cta code"
+                          onClick={() => sounds.playClick()}
+                        >
+                          View Code
+                        </a>
+                      )}
+                    </div>
                   </div>
                 </div>
-              </div>
+              ))}
+            </div>
+
+            <div className="video-exp-chip-col">
+              <ExperienceChip3D accentColor={accentColor} lowPower={isLowPower} />
+            </div>
+          </div>
+        </section>
+
+        {/* ── CERTIFICATIONS SECTION (frame_06.jpg 3-Col with 3D Medal Badges) ── */}
+        <section id="certificates" className="section reveal">
+          <div className="section-header">
+            <span className="section-label">Verified Credentials</span>
+            <h2 className="section-title">Certifications</h2>
+            <div className="section-rule" />
+          </div>
+
+          <div className="certs-grid video-certs-grid">
+            {certificates.map((cert, i) => (
+              <TiltCard key={i} maxTilt={8} scale={1.02} className="cert-card-tilt">
+                <a
+                  href={cert.verificationUrl}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="cert-card video-cert-card"
+                  onClick={() => sounds.playClick()}
+                >
+                  <div className="video-cert-top">
+                    <span className="cert-issuer-pill">{cert.issuer}</span>
+                    {renderCertBadge(i)}
+                  </div>
+                  <h3 className="cert-title">{cert.title}</h3>
+                  <div className="video-cert-foot">
+                    <span className="cert-date">{cert.date}</span>
+                    <span className="cert-verify-link">Verify Credential →</span>
+                  </div>
+                </a>
+              </TiltCard>
             ))}
           </div>
         </section>
@@ -869,7 +923,7 @@ const Portfolio: React.FC = () => {
 
           <div className="education-grid">
             {educationData.map((edu, idx) => (
-              <TiltCard key={idx} maxTilt={8} scale={1.01} className="education-card-tilt">
+              <TiltCard key={idx} maxTilt={6} scale={1.01} className="education-card-tilt">
                 <div className="education-card">
                   <div className="education-icon-box">
                     <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5" width="28" height="28">
@@ -892,57 +946,110 @@ const Portfolio: React.FC = () => {
           </div>
         </section>
 
-        {/* ── CERTIFICATES SECTION ── */}
-        <section id="certificates" className="section reveal">
-          <div className="section-header">
-            <span className="section-label">Verified Credentials</span>
-            <h2 className="section-title">Certifications</h2>
-            <div className="section-rule" />
+        {/* ── VERIFIED REVIEWS SECTION (frame_07.jpg) ── */}
+        <section id="testimonials" className="section reveal">
+          <div className="video-reviews-header">
+            <h2 className="section-title">
+              Verified Reviews <span className="reviews-score-cyan">(5.0/5.0)</span>{" "}
+              <span className="review-stars-gold">★★★★★</span>
+            </h2>
+            <button
+              type="button"
+              className="btn-leave-review"
+              onClick={() => {
+                sounds.playClick();
+                setIsReviewModalOpen(true);
+              }}
+            >
+              <span className="btn-star-icon">★</span> Leave a Review
+            </button>
           </div>
 
-          <div className="certs-grid">
-            {certificates.map((cert, i) => (
-              <TiltCard key={i} maxTilt={10} scale={1.02} className="cert-card-tilt">
-                <a
-                  href={cert.verificationUrl}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="cert-card"
-                  onClick={() => sounds.playClick()}
-                >
-                  <div className="cert-icon-box">
-                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5" width="24" height="24">
-                      <circle cx="12" cy="8" r="6" />
-                      <path d="M15.477 12.89L17 22l-5-3-5 3 1.523-9.11" />
-                    </svg>
+          <div className="testimonials-grid">
+            {reviews.map((t) => (
+              <TiltCard key={t.id} maxTilt={6} scale={1.012} className="testimonial-card-tilt">
+                <div className="testimonial-card">
+                  <div className="testimonial-author" style={{ marginBottom: 14 }}>
+                    <div className="author-avatar-wrap">
+                      <img
+                        src={t.avatar}
+                        alt={t.name}
+                        className="author-avatar-img"
+                        onError={(e) => {
+                          (e.target as HTMLElement).style.display = "none";
+                          const parent = (e.target as HTMLElement).parentElement;
+                          if (parent) {
+                            parent.classList.add("avatar-fallback");
+                            parent.innerText = t.name.charAt(0);
+                          }
+                        }}
+                      />
+                      <span className="author-verified-badge" title="Verified Client">✓</span>
+                    </div>
+                    <div className="author-details">
+                      <h4 className="author-name">{t.name}</h4>
+                      <div className="testimonial-stars" style={{ margin: "2px 0" }}>
+                        {Array.from({ length: t.rating }).map((_, s) => (
+                          <span key={s} className="star-icon">★</span>
+                        ))}
+                        <span className="verified-review-sub">5.0 Verified Review</span>
+                      </div>
+                      <p className="author-org">{t.role} · {t.organization}</p>
+                    </div>
                   </div>
-                  <div>
-                    <h3 className="cert-title">{cert.title}</h3>
-                    <p className="cert-issuer">{cert.issuer}</p>
-                    <p className="cert-date">{cert.date}</p>
-                  </div>
-                  <span className="cert-arrow">→</span>
-                </a>
+
+                  <p className="testimonial-content">"{t.content}"</p>
+
+                  {t.verifiedProject && (
+                    <div className="testimonial-project-pill" style={{ marginTop: 12 }}>
+                      <span className="project-pill-label">Project:</span>
+                      <span className="project-pill-title">{t.verifiedProject}</span>
+                    </div>
+                  )}
+                </div>
               </TiltCard>
             ))}
           </div>
         </section>
 
-        {/* ── CONTACT & DIRECT MESSAGE SECTION ── */}
+        {/* ── LET'S CONNECT SECTION (frame_09.jpg) ── */}
         <section id="contact" className="section reveal">
           <div className="section-header">
             <span className="section-label">Let's Connect</span>
-            <h2 className="section-title">Get In <em>Touch</em></h2>
+            <h2 className="section-title">Let's <em>Connect</em></h2>
             <div className="section-rule" />
           </div>
 
-          {/* 3D Interactive Earth Globe + Direct Message Form */}
           <div className="contact-hero-split">
             <EarthGlobeCanvas accentColor={accentColor} lowPower={isLowPower} />
-            <ContactForm />
+            <div className="video-contact-right">
+              <ContactForm />
+              <div className="video-hud-quick-bar">
+                <button
+                  type="button"
+                  className="video-hud-pill"
+                  onClick={() => {
+                    sounds.playClick();
+                    setIsTerminalOpen(true);
+                  }}
+                >
+                  <span>&gt;_ Toggle CLI Mode</span>
+                </button>
+                <button
+                  type="button"
+                  className="video-hud-pill"
+                  onClick={() => {
+                    sounds.playClick();
+                    const next = toggleThemeMode();
+                    setCurrentMode(next);
+                  }}
+                >
+                  <span>{currentMode === "dark" ? "☀ Light Theme" : "🌙 Dark Theme"}</span>
+                </button>
+              </div>
+            </div>
           </div>
 
-          {/* Quick Contact Channel Cards */}
           <div className="contact-grid">
             {contactItems.map((item, i) => (
               <div key={i} className="contact-card">
@@ -956,24 +1063,24 @@ const Portfolio: React.FC = () => {
                     }}
                   >
                     {item.type === "Email" && (
-                      <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
+                      <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">
                         <rect width="20" height="16" x="2" y="4" rx="2" />
                         <path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7" />
                       </svg>
                     )}
                     {item.type === "Phone" && (
-                      <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
+                      <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">
                         <path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z" />
                       </svg>
                     )}
                     {item.type === "Telegram" && (
-                      <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
+                      <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">
                         <path d="m22 2-7 20-4-9-9-4Z" />
                         <path d="M22 2 11 13" />
                       </svg>
                     )}
                     {item.type === "Location" && (
-                      <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
+                      <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">
                         <path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0Z" />
                         <circle cx="12" cy="10" r="3" />
                       </svg>
@@ -1065,14 +1172,8 @@ const Portfolio: React.FC = () => {
 
               <div className="glass-gallery-actions">
                 <span className="glass-gallery-pill">
-                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" width="14" height="14">
-                    <rect x="3" y="3" width="18" height="18" rx="2" ry="2" />
-                    <circle cx="8.5" cy="8.5" r="1.5" />
-                    <polyline points="21 15 16 10 5 21" />
-                  </svg>
                   {(activeGalleryModal.project.images || []).length} Full-Res Screenshots
                 </span>
-                <span className="glass-gallery-scroll-hint">Scroll to explore</span>
                 <button
                   type="button"
                   className="glass-gallery-close-btn"
@@ -1096,8 +1197,7 @@ const Portfolio: React.FC = () => {
                   className="glass-jump-btn"
                   onClick={() => {
                     sounds.playClick();
-                    const el = document.getElementById(`screenshot-card-${idx}`);
-                    el?.scrollIntoView({ behavior: "smooth", block: "start" });
+                    document.getElementById(`screenshot-card-${idx}`)?.scrollIntoView({ behavior: "smooth", block: "start" });
                   }}
                 >
                   Shot 0{idx + 1}
@@ -1143,7 +1243,6 @@ const Portfolio: React.FC = () => {
                           title: activeGalleryModal.project.title,
                         });
                       }}
-                      title="Click to zoom in fullscreen"
                     >
                       <img
                         src={imgUrl}
