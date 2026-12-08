@@ -98,6 +98,7 @@ section[id] {
 }
 
 [data-theme="dark"] .nav-sound-btn,
+[data-theme="dark"] .nav-mode-toggle-btn,
 [data-theme="dark"] .nav-terminal-btn,
 [data-theme="dark"] .nav-menu-toggle {
   background: rgba(255, 255, 255, 0.08) !important;
@@ -105,8 +106,10 @@ section[id] {
   color: #f1f5f9 !important;
 }
 
-[data-theme="dark"] .nav-sound-btn svg {
+[data-theme="dark"] .nav-sound-btn svg,
+[data-theme="dark"] .nav-mode-toggle-btn svg {
   stroke: #f1f5f9 !important;
+  color: #f1f5f9 !important;
 }
 
 /* ── Floating Bottom-Right Controls (No Overlap, Dark Frosted Glass) ── */
@@ -1081,4 +1084,253 @@ section[id] {
   border-color: #67e8f9 !important;
   color: #061018 !important;
   background: #a5f3fc !important;
+}
+
+
+/* ============================================================================
+   FINAL VISUAL AUDIT POLISH — ZERO OVERLAP, FULL MODAL DARK MODE, ALIGNMENT
+   ============================================================================ */
+
+/* 1. Back-to-top button vs 3D Engine pill (zero overlap!) */
+.back-to-top {
+  bottom: 78px !important;
+  right: 24px !important;
+  z-index: 98 !important;
+}
+
+[data-theme="dark"] .back-to-top {
+  background: rgba(13, 22, 32, 0.88) !important;
+  border: 1px solid rgba(103, 232, 249, 0.32) !important;
+  color: #a5f3fc !important;
+  box-shadow: 0 10px 26px rgba(0, 0, 0, 0.48) !important;
+}
+
+/* 2. Hero CTA single-row fit on desktop */
+.hero-actions {
+  flex-wrap: nowrap !important;
+}
+
+@media (max-width: 720px) {
+  .hero-actions {
+    flex-wrap: wrap !important;
+  }
+}
+
+/* 3. Center Developer Profile card cleanly */
+#profile .profile-tilt-wrap,
+#profile .profile-glass {
+  margin-left: auto !important;
+  margin-right: auto !important;
+  max-width: 920px;
+  width: 100%;
+}
+
+/* 4. Selected Projects Photos (4) single-line badge */
+.video-mini-pill {
+  white-space: nowrap !important;
+}
+
+/* 5. Professional Experience equal height & header alignment */
+.video-exp-split {
+  align-items: stretch !important;
+}
+
+.video-exp-card {
+  height: 100%;
+}
+
+.video-exp-content {
+  display: flex;
+  flex-direction: column;
+  width: 100%;
+}
+
+.video-exp-top {
+  flex-wrap: wrap;
+}
+
+.video-exp-actions {
+  margin-top: auto;
+  padding-top: 8px;
+}
+
+.video-exp-chip-col {
+  display: flex;
+  flex-direction: column;
+}
+
+.video-exp-chip-col > div {
+  height: 100% !important;
+  min-height: 360px;
+}
+
+/* 6. Verified Certifications equal heights */
+.video-certs-grid .cert-card-tilt,
+.video-certs-grid .video-cert-card {
+  height: 100% !important;
+}
+
+/* 7. Let's Connect Globe vs Form flush alignment & Contact Card overflow fix */
+.contact-hero-split {
+  align-items: stretch !important;
+}
+
+.contact-hero-split .earth-globe-wrapper {
+  height: 100% !important;
+  min-height: 460px;
+}
+
+.video-contact-right {
+  height: 100%;
+  justify-content: space-between;
+}
+
+.contact-card {
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  overflow: hidden;
+}
+
+.contact-badge-pill {
+  white-space: nowrap !important;
+  font-size: 0.68rem !important;
+}
+
+.contact-value {
+  font-size: 0.88rem !important;
+  overflow-wrap: anywhere;
+  word-break: break-word;
+}
+
+.contact-actions {
+  margin-top: auto;
+  flex-wrap: wrap !important;
+  gap: 6px !important;
+}
+
+.contact-act-link,
+.contact-copy-btn {
+  padding: 7px 11px !important;
+  font-size: 0.74rem !important;
+  white-space: nowrap;
+}
+
+/* 8. Dark Mode Modals & Terminal CLI Drawer */
+[data-theme="dark"] .proj-modal-container,
+[data-theme="dark"] .proj-modal-body {
+  background: #0b141e !important;
+  color: #e2e8f0 !important;
+}
+
+[data-theme="dark"] .proj-mockup-window {
+  background: linear-gradient(145deg, #0d1d2e, #071018) !important;
+  border-bottom: 1px solid rgba(103, 232, 249, 0.18) !important;
+}
+
+[data-theme="dark"] .proj-mockup-bar {
+  background: rgba(7, 13, 20, 0.85) !important;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.08) !important;
+}
+
+[data-theme="dark"] .mockup-title {
+  color: #f8fafc !important;
+}
+
+[data-theme="dark"] .proj-modal-desc,
+[data-theme="dark"] .proj-highlights-list li,
+[data-theme="dark"] .proj-highlights-list li span {
+  color: #cbd5e1 !important;
+}
+
+[data-theme="dark"] .proj-section-title {
+  color: #a5f3fc !important;
+}
+
+[data-theme="dark"] .proj-tech-chip {
+  background: rgba(255, 255, 255, 0.07) !important;
+  border: 1px solid rgba(255, 255, 255, 0.14) !important;
+  color: #e2e8f0 !important;
+}
+
+[data-theme="dark"] .proj-btn-secondary {
+  background: rgba(255, 255, 255, 0.08) !important;
+  border: 1px solid rgba(255, 255, 255, 0.18) !important;
+  color: #f8fafc !important;
+}
+
+[data-theme="dark"] .review-modal-card {
+  background: #0b141e !important;
+  border: 1px solid rgba(255, 255, 255, 0.12) !important;
+  color: #f8fafc !important;
+}
+
+[data-theme="dark"] .review-modal-title,
+[data-theme="dark"] .review-modal-card label {
+  color: #f8fafc !important;
+}
+
+[data-theme="dark"] .rating-selector,
+[data-theme="dark"] .review-rating-box,
+[data-theme="dark"] .review-rating-banner,
+[data-theme="dark"] .rating-selector-box {
+  background: rgba(15, 26, 38, 0.88) !important;
+  border: 1px solid rgba(103, 232, 249, 0.22) !important;
+  color: #f8fafc !important;
+}
+
+[data-theme="dark"] .rating-feedback {
+  color: #fbbf24 !important;
+}
+
+[data-theme="dark"] .review-modal-card .form-input,
+[data-theme="dark"] .review-modal-card .form-select,
+[data-theme="dark"] .review-modal-card .form-textarea {
+  background: rgba(7, 13, 20, 0.72) !important;
+  border: 1px solid rgba(255, 255, 255, 0.14) !important;
+  color: #f8fafc !important;
+}
+
+[data-theme="dark"] .review-modal-card .tag-toggle {
+  background: rgba(255, 255, 255, 0.06) !important;
+  border-color: rgba(255, 255, 255, 0.14) !important;
+  color: #cbd5e1 !important;
+}
+
+[data-theme="dark"] .review-modal-card .tag-toggle.selected {
+  background: rgba(103, 232, 249, 0.16) !important;
+  border-color: rgba(103, 232, 249, 0.45) !important;
+  color: #a5f3fc !important;
+}
+
+[data-theme="dark"] .term-titlebar {
+  background: rgba(12, 20, 30, 0.96) !important;
+  border-bottom: 1px solid rgba(103, 232, 249, 0.18) !important;
+}
+
+[data-theme="dark"] .term-title,
+[data-theme="dark"] .term-action-btn {
+  color: #cbd5e1 !important;
+}
+
+[data-theme="dark"] .term-body {
+  background: rgba(6, 11, 16, 0.94) !important;
+  color: #e2e8f0 !important;
+}
+
+[data-theme="dark"] .term-line-input {
+  color: #a5f3fc !important;
+}
+
+[data-theme="dark"] .term-line-output {
+  color: #cbd5e1 !important;
+}
+
+[data-theme="dark"] .term-input-row {
+  background: rgba(10, 18, 28, 0.95) !important;
+  border-top: 1px solid rgba(103, 232, 249, 0.16) !important;
+}
+
+[data-theme="dark"] .term-input {
+  color: #f8fafc !important;
 }

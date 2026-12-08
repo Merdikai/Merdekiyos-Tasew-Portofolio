@@ -445,14 +445,7 @@ const Portfolio: React.FC = () => {
                   <div className="service-iso-inline">
                     {idx === 0 && <ServiceIso3D variant="server" accentColor={accentColor} lowPower={isLowPower} />}
                     {idx === 1 && <ServiceIso3D variant="cluster" accentColor={accentColor} lowPower={isLowPower} />}
-                    {idx === 2 && (
-                      <div className="service-shield-visual">
-                        <svg viewBox="0 0 64 64" width="64" height="64" fill="none" stroke="#67e8f9" strokeWidth="2">
-                          <path d="M32 6L10 15v17c0 14 9.5 24.5 22 28 12.5-3.5 22-14 22-28V15L32 6z" fill="rgba(103, 232, 249, 0.1)" />
-                          <path d="M23 32l6 6 12-13" stroke="#a5f3fc" strokeWidth="3" strokeLinecap="round" strokeLinejoin="round" />
-                        </svg>
-                      </div>
-                    )}
+                    {idx === 2 && <ServiceIso3D variant="shield" accentColor={accentColor} lowPower={isLowPower} />}
                     {idx === 3 && <ServiceIso3D variant="devices" accentColor={accentColor} lowPower={isLowPower} />}
                   </div>
                 </div>

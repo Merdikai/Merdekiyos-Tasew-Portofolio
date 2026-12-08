@@ -3,7 +3,7 @@ import { Canvas, useFrame } from "@react-three/fiber";
 import { RoundedBox, Float, Line } from "@react-three/drei";
 import * as THREE from "three";
 
-export type ServiceIsoVariant = "cluster" | "server" | "devices";
+export type ServiceIsoVariant = "cluster" | "server" | "devices" | "shield";
 
 interface ServiceIso3DProps {
   variant: ServiceIsoVariant;
@@ -172,6 +172,42 @@ const DevicesMockup: React.FC<{ accentColor: string }> = ({ accentColor }) => {
   );
 };
 
+const SecurityCore: React.FC<{ accentColor: string }> = ({ accentColor }) => {
+  const ref = useRef<THREE.Group>(null);
+  useFrame(({ clock }) => {
+    if (ref.current) {
+      ref.current.rotation.y = clock.getElapsedTime() * 0.42;
+      ref.current.rotation.z = Math.sin(clock.getElapsedTime() * 0.6) * 0.08;
+    }
+  });
+
+  return (
+    <group>
+      <GlassPedestal accentColor={accentColor} />
+      <Float speed={2} rotationIntensity={0.2} floatIntensity={0.3}>
+        <group ref={ref} position={[0, 0.2, 0]}>
+          <mesh>
+            <octahedronGeometry args={[0.82, 0]} />
+            <meshStandardMaterial
+              color="#0e2a42"
+              emissive={accentColor}
+              emissiveIntensity={0.45}
+              metalness={0.7}
+              roughness={0.2}
+              transparent
+              opacity={0.86}
+            />
+          </mesh>
+          <mesh>
+            <octahedronGeometry args={[1.04, 0]} />
+            <meshBasicMaterial color="#a5f3fc" wireframe transparent opacity={0.45} />
+          </mesh>
+        </group>
+      </Float>
+    </group>
+  );
+};
+
 export const ServiceIso3D: React.FC<ServiceIso3DProps> = ({
   variant,
   accentColor,
@@ -192,6 +228,7 @@ export const ServiceIso3D: React.FC<ServiceIso3DProps> = ({
         {variant === "cluster" && <ClusterNodes accentColor={accentColor} />}
         {variant === "server" && <ServerStack accentColor={accentColor} />}
         {variant === "devices" && <DevicesMockup accentColor={accentColor} />}
+        {variant === "shield" && <SecurityCore accentColor={accentColor} />}
       </Canvas>
     </div>
   );

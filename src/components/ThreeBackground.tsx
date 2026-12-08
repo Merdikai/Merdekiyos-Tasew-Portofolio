@@ -367,45 +367,47 @@ export const ThreeBackground: React.FC<ThreeBackgroundProps> = ({
   };
 
   return (
-    <div className="three-bg-container" aria-hidden="true">
-      <Canvas
-        camera={{ position: [0, 0, 16], fov: 50 }}
-        dpr={lowPower ? [1, 1] : [1, 1.75]}
-        gl={{
-          alpha: true,
-          antialias: !lowPower,
-          powerPreference: lowPower ? "low-power" : "high-performance",
-        }}
-        className="three-canvas"
-      >
-        <CameraChoreographer pointerRef={pointerRef} isPlaying={isPlaying} />
+    <div className="three-bg-container">
+      <div aria-hidden="true" style={{ position: "absolute", inset: 0, pointerEvents: "none" }}>
+        <Canvas
+          camera={{ position: [0, 0, 16], fov: 50 }}
+          dpr={lowPower ? [1, 1] : [1, 1.75]}
+          gl={{
+            alpha: true,
+            antialias: !lowPower,
+            powerPreference: lowPower ? "low-power" : "high-performance",
+          }}
+          className="three-canvas"
+        >
+          <CameraChoreographer pointerRef={pointerRef} isPlaying={isPlaying} />
 
-        {mode === "nebula" && (
-          <NebulaScene accentColor={accentColor} isPlaying={isPlaying} lowPower={lowPower} starTex={starTex} />
-        )}
-        {mode === "matrix" && (
-          <MatrixScene accentColor={accentColor} isPlaying={isPlaying} lowPower={lowPower} starTex={starTex} />
-        )}
-        {mode === "warp" && (
-          <WarpScene accentColor={accentColor} isPlaying={isPlaying} lowPower={lowPower} starTex={starTex} />
-        )}
+          {mode === "nebula" && (
+            <NebulaScene accentColor={accentColor} isPlaying={isPlaying} lowPower={lowPower} starTex={starTex} />
+          )}
+          {mode === "matrix" && (
+            <MatrixScene accentColor={accentColor} isPlaying={isPlaying} lowPower={lowPower} starTex={starTex} />
+          )}
+          {mode === "warp" && (
+            <WarpScene accentColor={accentColor} isPlaying={isPlaying} lowPower={lowPower} starTex={starTex} />
+          )}
 
-        {!lowPower && themeMode === "dark" && (
-          <EffectComposer multisampling={0}>
-            <Bloom luminanceThreshold={0.3} mipmapBlur intensity={0.45} />
-            <Vignette eskil={false} offset={0.22} darkness={0.55} />
-          </EffectComposer>
-        )}
-      </Canvas>
+          {!lowPower && themeMode === "dark" && (
+            <EffectComposer multisampling={0}>
+              <Bloom luminanceThreshold={0.3} mipmapBlur intensity={0.45} />
+              <Vignette eskil={false} offset={0.22} darkness={0.55} />
+            </EffectComposer>
+          )}
+        </Canvas>
 
-      {/* Architectural Coordinate Grid + Subtle Ambient Lighting (matching video) */}
-      <div className="video-arch-grid" />
-      <div className="video-vignette" />
-      <div className="video-ambient-glow" />
+        {/* Architectural Coordinate Grid + Subtle Ambient Lighting (matching video) */}
+        <div className="video-arch-grid" />
+        <div className="video-vignette" />
+        <div className="video-ambient-glow" />
+      </div>
 
       {/* Interactive VFX & Performance Controller */}
       {showControls && (
-        <div className="vfx-controller" aria-hidden="false">
+        <div className="vfx-controller">
           <button
             className="vfx-toggle-btn"
             onClick={() => {

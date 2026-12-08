@@ -27,7 +27,7 @@ interface ReviewModalProps {
 }
 
 const PRESET_AVATARS = [
-  { label: "Male Executive", src: "/images/avatars/avatar_yohannes.jpg" },
+  { label: "Male Executive", src: "/images/avatars/avatar_mesfin.jpg" },
   { label: "Female Founder", src: "/images/avatars/avatar_sara.jpg" },
   { label: "Consultant", src: "/images/avatars/avatar_dawit.jpg" },
   { label: "Tech Lead", src: "/images/avatars/avatar_michael.jpg" },
