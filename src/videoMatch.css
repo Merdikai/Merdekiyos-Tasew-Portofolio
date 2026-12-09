@@ -3,116 +3,12 @@
    Clean, unified ruleset matching the reference video frames (Dark-Teal Space + Ice Cyan)
    ============================================================================ */
 
-/* ── Global Section Scroll Margin (fixes fixed navbar overlap on anchor click) ── */
+/* ── Global Section Scroll Margin (matches sticky header height) ── */
 section[id] {
-  scroll-margin-top: 96px;
+  scroll-margin-top: 84px;
 }
 
-/* ── Sleek Top Navigation Bar ── */
-[data-theme="dark"] .nav-container {
-  background: rgba(7, 13, 19, 0.78) !important;
-  backdrop-filter: blur(22px) !important;
-  -webkit-backdrop-filter: blur(22px) !important;
-  border: 1px solid rgba(255, 255, 255, 0.1) !important;
-  box-shadow: 0 10px 36px rgba(0, 0, 0, 0.48) !important;
-  padding: 10px 26px !important;
-  max-width: 1280px !important;
-  border-radius: 18px !important;
-}
-
-.nav-logo {
-  display: inline-flex;
-  align-items: center;
-  gap: 10px;
-  text-decoration: none;
-}
-
-.nav-logo-mark {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  width: 34px;
-  height: 34px;
-  border-radius: 9px;
-  background: linear-gradient(135deg, rgba(103, 232, 249, 0.25), rgba(56, 189, 248, 0.08));
-  border: 1px solid rgba(103, 232, 249, 0.45);
-  color: #a5f3fc;
-  font-family: var(--font-display);
-  font-weight: 800;
-  font-size: 1.15rem;
-}
-
-.nav-logo-stack {
-  display: flex;
-  flex-direction: column;
-  line-height: 1.05;
-}
-
-.nav-logo-top {
-  font-family: var(--font-display);
-  font-size: 0.72rem;
-  font-weight: 800;
-  letter-spacing: 0.1em;
-  color: #0f172a;
-}
-
-[data-theme="dark"] .nav-logo-top {
-  color: #f8fafc !important;
-}
-
-.nav-logo-sub {
-  font-family: var(--font-display);
-  font-size: 0.68rem;
-  font-weight: 600;
-  letter-spacing: 0.14em;
-  color: #64748b;
-}
-
-[data-theme="dark"] .nav-logo-sub {
-  color: #94a3b8 !important;
-}
-
-/* Fix nav menu responsiveness & contrast */
-@media (min-width: 960px) {
-  .nav-menu {
-    display: flex !important;
-    gap: 18px !important;
-  }
-}
-
-[data-theme="dark"] .nav-link {
-  font-size: 0.86rem !important;
-  font-weight: 500 !important;
-  color: #94a3b8 !important;
-  padding: 6px 4px !important;
-  border-radius: 0 !important;
-  background: transparent !important;
-  border-bottom: 2px solid transparent !important;
-}
-
-[data-theme="dark"] .nav-link:hover,
-[data-theme="dark"] .nav-link.active {
-  color: #f8fafc !important;
-  background: transparent !important;
-  border-bottom-color: #67e8f9 !important;
-}
-
-[data-theme="dark"] .nav-sound-btn,
-[data-theme="dark"] .nav-mode-toggle-btn,
-[data-theme="dark"] .nav-terminal-btn,
-[data-theme="dark"] .nav-menu-toggle {
-  background: rgba(255, 255, 255, 0.08) !important;
-  border: 1px solid rgba(255, 255, 255, 0.16) !important;
-  color: #f1f5f9 !important;
-}
-
-[data-theme="dark"] .nav-sound-btn svg,
-[data-theme="dark"] .nav-mode-toggle-btn svg {
-  stroke: #f1f5f9 !important;
-  color: #f1f5f9 !important;
-}
-
-/* ── Floating Bottom-Right Controls (No Overlap, Dark Frosted Glass) ── */
+/* ── Floating Bottom-Right Controls (No Overlap, Frosted Glass) ── */
 [data-theme="dark"] .vfx-toggle-btn {
   background: rgba(13, 22, 32, 0.88) !important;
   border: 1px solid rgba(103, 232, 249, 0.32) !important;
@@ -153,7 +49,7 @@ section[id] {
   box-shadow: 0 10px 26px rgba(0, 0, 0, 0.45) !important;
 }
 
-/* ── Global Dark-Space Frosted Glass Cards ── */
+/* ── Architectural Glass & Slate Surfaces ── */
 [data-theme="dark"] .landing-card,
 [data-theme="dark"] .profile-glass,
 [data-theme="dark"] .service-card,
@@ -167,14 +63,12 @@ section[id] {
 [data-theme="dark"] .contact-form-card,
 [data-theme="dark"] .contact-form-container,
 [data-theme="dark"] .reviews-stats-bar {
-  background: rgba(13, 22, 32, 0.58) !important;
-  backdrop-filter: blur(22px) !important;
-  -webkit-backdrop-filter: blur(22px) !important;
-  border: 1px solid rgba(255, 255, 255, 0.1) !important;
-  box-shadow:
-    0 22px 50px rgba(0, 0, 0, 0.45),
-    inset 0 1px 0 rgba(255, 255, 255, 0.12) !important;
-  border-radius: 22px !important;
+  background: rgba(15, 23, 36, 0.74) !important;
+  backdrop-filter: blur(18px) !important;
+  -webkit-backdrop-filter: blur(18px) !important;
+  border: 1px solid rgba(148, 163, 184, 0.15) !important;
+  box-shadow: 0 12px 32px rgba(0, 0, 0, 0.34) !important;
+  border-radius: 18px !important;
 }
 
 [data-theme="dark"] .service-card:hover,
@@ -183,83 +77,66 @@ section[id] {
 [data-theme="dark"] .testimonial-card:hover,
 [data-theme="dark"] .cert-card:hover,
 [data-theme="dark"] .contact-card:hover {
-  border-color: rgba(103, 232, 249, 0.42) !important;
-  box-shadow:
-    0 26px 60px rgba(0, 0, 0, 0.55),
-    0 0 28px rgba(103, 232, 249, 0.14),
-    inset 0 1px 0 rgba(255, 255, 255, 0.18) !important;
+  border-color: rgba(var(--accent-rgb, 99, 102, 241), 0.45) !important;
+  box-shadow: 0 18px 38px rgba(0, 0, 0, 0.44) !important;
 }
 
-/* ── Open-Space Hero Section (frame_01.jpg) ── */
+/* ── Open Hero Section ── */
 .hero-section {
-  min-height: calc(100vh - 40px);
+  min-height: calc(100vh - 80px);
   display: flex;
   align-items: center;
-  padding-top: 112px !important;
-  padding-bottom: 48px !important;
+  padding-top: 32px !important;
+  padding-bottom: 56px !important;
 }
 
 .hero-eyebrow-pill {
-  display: inline-flex;
-  align-items: center;
-  padding: 5px 14px;
-  border-radius: 999px;
-  background: rgba(15, 26, 38, 0.72);
-  border: 1px solid rgba(255, 255, 255, 0.14);
-  font-family: var(--font-mono);
-  font-size: 0.7rem;
-  font-weight: 600;
-  letter-spacing: 0.14em;
-  color: #cbd5e1;
-  margin-bottom: 16px;
+  display: none;
 }
 
 [data-theme="dark"] .hero-name {
-  font-size: clamp(2.85rem, 5vw, 4.35rem) !important;
+  font-size: clamp(2.75rem, 4.8vw, 4.2rem) !important;
   font-weight: 800 !important;
-  line-height: 1.02 !important;
+  line-height: 1.04 !important;
   letter-spacing: -0.03em !important;
-  text-transform: uppercase;
   color: #f8fafc !important;
-  margin-bottom: 12px !important;
-  text-shadow: 0 0 36px rgba(165, 243, 252, 0.14);
+  margin-bottom: 10px !important;
 }
 
 [data-theme="dark"] .hero-name-em,
 [data-theme="dark"] .name-gradient,
 [data-theme="dark"] .section-title em {
-  background: linear-gradient(120deg, #ffffff 0%, #a5f3fc 52%, #67e8f9 100%) !important;
-  -webkit-background-clip: text !important;
-  background-clip: text !important;
-  -webkit-text-fill-color: transparent !important;
+  color: var(--gold-bright, #818cf8) !important;
+  background: none !important;
+  -webkit-text-fill-color: currentColor !important;
 }
 
 [data-theme="dark"] .hero-subtitle {
-  font-size: 1.25rem !important;
+  font-size: 1.2rem !important;
   font-weight: 500 !important;
   color: #cbd5e1 !important;
 }
 
 [data-theme="dark"] .hero-badge,
 [data-theme="dark"] .landing-eyebrow {
-  background: linear-gradient(90deg, #bbf7d0 0%, #a5f3fc 52%, #c7d2fe 100%) !important;
-  color: #061018 !important;
-  border: none !important;
-  font-weight: 700 !important;
-  padding: 9px 22px !important;
-  margin-top: 14px;
-  margin-bottom: 20px;
+  background: rgba(16, 185, 129, 0.12) !important;
+  color: #6ee7b7 !important;
+  border: 1px solid rgba(16, 185, 129, 0.32) !important;
+  font-weight: 600 !important;
+  padding: 7px 14px !important;
+  margin-top: 0;
+  margin-bottom: 18px;
   border-radius: 999px !important;
-  box-shadow: 0 8px 28px rgba(103, 232, 249, 0.28) !important;
+  box-shadow: none !important;
 }
 
 [data-theme="dark"] .hero-badge-dot,
 [data-theme="dark"] .eyebrow-beacon {
-  background: #065f46 !important;
-  box-shadow: 0 0 8px #059669 !important;
+  background: #10b981 !important;
+  box-shadow: 0 0 8px #10b981 !important;
 }
 
-/* Uniform Capsule Stat Pills */
+/* Calm Capsule Stat Cards */
 [data-theme="dark"] .hero-stats,
 [data-theme="dark"] .landing-stats {
   display: flex !important;
@@ -268,7 +145,7 @@ section[id] {
   background: transparent !important;
   border: none !important;
   padding: 0 !important;
-  margin-bottom: 20px !important;
+  margin: 18px 0 20px !important;
 }
 
 [data-theme="dark"] .hero-stat-sep,
@@ -278,20 +155,20 @@ section[id] {
 
 [data-theme="dark"] .hero-stat-box,
 [data-theme="dark"] .landing-stat {
-  background: rgba(15, 26, 38, 0.72) !important;
-  border: 1px solid rgba(255, 255, 255, 0.14) !important;
-  border-radius: 999px !important;
-  padding: 12px 24px !important;
-  min-width: 152px !important;
-  text-align: center;
-  backdrop-filter: blur(14px);
-  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.08);
+  background: rgba(17, 25, 39, 0.72) !important;
+  border: 1px solid rgba(148, 163, 184, 0.18) !important;
+  border-radius: 12px !important;
+  padding: 12px 20px !important;
+  min-width: 142px !important;
+  text-align: left;
+  backdrop-filter: blur(12px);
+  box-shadow: none;
 }
 
 [data-theme="dark"] .hero-stat-num,
 [data-theme="dark"] .landing-stat-num {
   color: #f8fafc !important;
-  font-size: 1.4rem !important;
+  font-size: 1.35rem !important;
   font-weight: 800 !important;
   display: block;
   line-height: 1.1;
@@ -303,7 +180,7 @@ section[id] {
   font-size: 0.72rem !important;
 }
 
-/* Single-Row Compact CTA Buttons */
+/* Clean Primary & Secondary Buttons Synced to Active Accent Theme */
 .hero-actions {
   display: flex;
   flex-wrap: wrap;
@@ -313,58 +190,59 @@ section[id] {
 .hero-actions .hero-btn-primary,
 .hero-actions .hero-btn-outline,
 .hero-actions .hero-btn-terminal {
-  padding: 11px 18px !important;
+  padding: 10px 18px !important;
   font-size: 0.85rem !important;
   white-space: nowrap;
+  border-radius: 10px !important;
 }
 
 [data-theme="dark"] .hero-btn-primary,
 [data-theme="dark"] .btn-gold,
 [data-theme="dark"] .contact-submit-btn {
-  background: linear-gradient(90deg, #bbf7d0 0%, #a5f3fc 52%, #bfdbfe 100%) !important;
-  color: #061018 !important;
+  background: var(--gold, #6366f1) !important;
+  color: #ffffff !important;
   border: none !important;
-  font-weight: 700 !important;
-  border-radius: 999px !important;
-  box-shadow: 0 10px 30px rgba(103, 232, 249, 0.25) !important;
+  font-weight: 600 !important;
+  border-radius: 10px !important;
+  box-shadow: 0 8px 22px rgba(var(--accent-rgb, 99, 102, 241), 0.28) !important;
 }
 
 [data-theme="dark"] .hero-btn-outline,
 [data-theme="dark"] .hero-btn-terminal,
 [data-theme="dark"] .btn-ghost {
-  background: rgba(15, 25, 36, 0.7) !important;
-  border: 1px solid rgba(255, 255, 255, 0.16) !important;
+  background: rgba(17, 25, 39, 0.72) !important;
+  border: 1px solid rgba(148, 163, 184, 0.2) !important;
   color: #e2e8f0 !important;
-  border-radius: 999px !important;
+  border-radius: 10px !important;
   backdrop-filter: blur(12px);
 }
 
 [data-theme="dark"] .hero-btn-outline:hover,
 [data-theme="dark"] .hero-btn-terminal:hover,
 [data-theme="dark"] .btn-ghost:hover {
-  border-color: #67e8f9 !important;
-  color: #a5f3fc !important;
+  border-color: var(--gold, #6366f1) !important;
+  color: #ffffff !important;
 }
 
-/* ── Section Headers & Centered Profile Card ── */
+/* ── Section Headers & Full-Width Profile Alignment ── */
 .section-header {
-  text-align: center;
-  margin-bottom: 42px;
+  text-align: left;
+  margin-bottom: 32px;
 }
 
 .section-rule {
-  margin-left: auto;
-  margin-right: auto;
+  display: none;
 }
 
-.profile-tilt-wrap {
-  max-width: 920px;
+.profile-tilt-wrap,
+.clean-profile-card {
+  max-width: 100%;
   width: 100%;
-  margin: 0 auto !important;
+  margin: 0 !important;
 }
 
 [data-theme="dark"] .profile-quote-mark {
-  color: rgba(103, 232, 249, 0.45) !important;
+  display: none !important;
 }
 
 /* ── Services 4-Column Glass Cards + Isometric 3D Visuals ── */
