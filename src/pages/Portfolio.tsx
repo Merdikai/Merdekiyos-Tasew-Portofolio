@@ -389,17 +389,15 @@ const Portfolio: React.FC = () => {
           </div>
         </section>
 
-        {/* ── TECHNICAL STACK SECTION (Video Frame 00:03) ── */}
+        {/* ── TECHNICAL STACK SECTION ── */}
         <section id="skills" className="section reveal">
-          <div className="section-header-row">
+          <div className="section-header-row clean-header">
             <div>
-              <span className="section-label">Core Capabilities</span>
               <h2 className="section-title">Technical <em>Stack</em></h2>
             </div>
-            <span className="section-index-tag">[02] Core Capabilities</span>
           </div>
 
-          <TechSphere3D accentColor={accentColor} lowPower={isLowPower} />
+          <TechSphere3D />
 
           <div className="skills-grid-4col video-skills-row">
             {skills.map((skill, i) => (
@@ -427,14 +425,12 @@ const Portfolio: React.FC = () => {
           </div>
         </section>
 
-        {/* ── SELECTED PROJECTS SECTION (Video Frame 00:04 — Clean 3x2 Showcase Grid) ── */}
+        {/* ── SELECTED PROJECTS SECTION ── */}
         <section id="projects" className="section reveal">
-          <div className="section-header-row">
+          <div className="section-header-row clean-header">
             <div>
-              <span className="section-label">Featured Work</span>
               <h2 className="section-title">Selected <em>Projects</em></h2>
             </div>
-            <span className="section-index-tag">[03] Featured Work</span>
           </div>
 
           {/* Filter & Search Bar */}
