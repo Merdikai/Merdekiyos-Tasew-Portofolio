@@ -651,23 +651,51 @@ const Portfolio: React.FC = () => {
           </div>
         </section>
 
-        {/* ── TECHNICAL & CODING CERTIFICATIONS (3 Verified + 2 New Bootcamp/Hackathon) ── */}
+        {/* ── VERIFIED CERTIFICATIONS (5 Ordered CS Credentials) ── */}
         <section id="certificates" className="section reveal">
-          <div className="section-header-row">
+          <div className="section-header-row clean-header">
             <div>
-              <span className="section-label">Computer Science &amp; Engineering</span>
               <h2 className="section-title">Verified <em>Certifications</em></h2>
             </div>
-            <span className="section-index-tag">[05] CS Credentials (5)</span>
+            <Link
+              to="/credentials"
+              className="creds-header-link"
+              onClick={() => sounds.playClick()}
+            >
+              View All Credentials ({certificates.length + externalNonCodingCertificates.length}) &rarr;
+            </Link>
           </div>
 
-          {/* Group 1: 3 Core Online Verified Certifications with Real Images */}
-          <div className="certs-grid video-certs-grid">
+          <div className="certs-grid clean-certs-grid">
             {certificates.map((cert, i) => (
-              <TiltCard key={i} maxTilt={6} scale={1.015} className="cert-card-tilt">
-                <div className="cert-card video-cert-card cert-with-image">
-                  <div
-                    className="cert-thumb-box"
+              <div key={i} className="cert-card clean-cert-card">
+                <button
+                  type="button"
+                  className="cert-thumb-box clean-cert-thumb"
+                  onClick={() => {
+                    sounds.playClick();
+                    setActiveLightbox({
+                      images: [cert.image],
+                      index: 0,
+                      title: `${cert.title} — ${cert.issuer}`,
+                    });
+                  }}
+                  aria-label={`View ${cert.title}`}
+                >
+                  <img src={cert.image} alt={cert.title} width="640" height="450" loading="lazy" />
+                </button>
+
+                <div className="clean-cert-meta">
+                  <span className="cert-issuer-text">{cert.issuer}</span>
+                  <span className="cert-date">{cert.date}</span>
+                </div>
+
+                <h3 className="cert-title">{cert.title}</h3>
+
+                <div className="clean-cert-actions">
+                  <button
+                    type="button"
+                    className="cert-preview-btn"
                     onClick={() => {
                       sounds.playClick();
                       setActiveLightbox({
@@ -676,169 +704,41 @@ const Portfolio: React.FC = () => {
                         title: `${cert.title} — ${cert.issuer}`,
                       });
                     }}
-                    title="Click to inspect full certificate"
                   >
-                    <img src={cert.image} alt={cert.title} width="640" height="450" loading="lazy" />
-                    <span className="cert-zoom-badge">🔍 View Certificate</span>
-                  </div>
-
-                  <div className="video-cert-top">
-                    <span className="cert-issuer-pill">{cert.issuer}</span>
-                    {renderCertBadge(i)}
-                  </div>
-
-                  <h3 className="cert-title">{cert.title}</h3>
-                  {cert.description && <p className="cert-desc-text">{cert.description}</p>}
-
-                  <div className="video-cert-foot">
-                    <span className="cert-date">{cert.date}</span>
-                    <div className="cert-foot-actions">
-                      <button
-                        type="button"
-                        className="cert-preview-btn"
-                        onClick={() => {
-                          sounds.playClick();
-                          setActiveLightbox({
-                            images: [cert.image],
-                            index: 0,
-                            title: `${cert.title} — ${cert.issuer}`,
-                          });
-                        }}
-                      >
-                        Image
-                      </button>
-                      {cert.verificationUrl && (
-                        <a
-                          href={cert.verificationUrl}
-                          target="_blank"
-                          rel="noopener noreferrer"
-                          className="cert-verify-link"
-                          onClick={() => sounds.playClick()}
-                        >
-                          Verify →
-                        </a>
-                      )}
-                    </div>
-                  </div>
+                    Preview
+                  </button>
+                  {cert.verificationUrl && (
+                    <a
+                      href={cert.verificationUrl}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="cert-verify-link"
+                      onClick={() => sounds.playClick()}
+                    >
+                      Verify Credential &rarr;
+                    </a>
+                  )}
                 </div>
-              </TiltCard>
+              </div>
             ))}
           </div>
 
-          {/* Group 2: Companion Section for the 2 New CS Bootcamp & Hackathon Certificates */}
-          <div className="certs-sub-divider">
-            <span className="certs-sub-label">Bootcamp &amp; Hackathon Credentials (Addis Ababa University · World Bank · EDI)</span>
-          </div>
-
-          <div className="certs-grid certs-grid-2col">
-            {additionalCodingCertificates.map((cert, i) => (
-              <TiltCard key={i} maxTilt={6} scale={1.015} className="cert-card-tilt">
-                <div className="cert-card video-cert-card cert-with-image cert-landscape-card">
-                  <div
-                    className="cert-thumb-box cert-thumb-tall"
-                    onClick={() => {
-                      sounds.playClick();
-                      setActiveLightbox({
-                        images: [cert.image],
-                        index: 0,
-                        title: `${cert.title} — ${cert.issuer}`,
-                      });
-                    }}
-                    title="Click to inspect full certificate"
-                  >
-                    <img src={cert.image} alt={cert.title} width="720" height="510" loading="lazy" />
-                    <span className="cert-zoom-badge">🔍 View Full Certificate</span>
-                  </div>
-
-                  <div className="cert-card-meta-col">
-                    <div className="video-cert-top">
-                      <span className="cert-issuer-pill">{cert.issuer}</span>
-                      {cert.badgeLabel && <span className="cert-tag-chip">{cert.badgeLabel}</span>}
-                    </div>
-                    <h3 className="cert-title">{cert.title}</h3>
-                    {cert.description && <p className="cert-desc-text">{cert.description}</p>}
-                    <div className="video-cert-foot">
-                      <span className="cert-date">{cert.date}</span>
-                      <button
-                        type="button"
-                        className="cert-verify-link cert-btn-link"
-                        onClick={() => {
-                          sounds.playClick();
-                          setActiveLightbox({
-                            images: [cert.image],
-                            index: 0,
-                            title: `${cert.title} — ${cert.issuer}`,
-                          });
-                        }}
-                      >
-                        Inspect Certificate →
-                      </button>
-                    </div>
-                  </div>
-                </div>
-              </TiltCard>
-            ))}
-          </div>
-        </section>
-
-        {/* ── SEPARATE SECTION: EXTERNAL & NON-CODING CERTIFICATES ── */}
-        <section id="external-certificates" className="section reveal">
-          <div className="section-header-row">
-            <div>
-              <span className="section-label">Humanitarian &amp; Ministry Leadership</span>
-              <h2 className="section-title">External &amp; Non-Coding <em>Credentials</em></h2>
+          {/* Dedicated Entry Button to External & Non-Coding Credentials Page (opens /credentials with all 5 CS + 2 External) */}
+          <div className="external-creds-banner">
+            <div className="external-creds-copy">
+              <h3>External &amp; Non-Coding Credentials</h3>
+              <p>
+                Community service &amp; humanitarian recognition ({externalNonCodingCertificates.length} awards —
+                Mulu Feker Organization &amp; Kingdom Sound Ministry) alongside all {certificates.length} CS certificates.
+              </p>
             </div>
-            <span className="section-index-tag">[06] External Certificates (2)</span>
-          </div>
-
-          <div className="certs-grid certs-grid-2col">
-            {externalNonCodingCertificates.map((cert, i) => (
-              <TiltCard key={i} maxTilt={6} scale={1.015} className="cert-card-tilt">
-                <div className="cert-card video-cert-card cert-with-image cert-landscape-card">
-                  <div
-                    className="cert-thumb-box cert-thumb-tall"
-                    onClick={() => {
-                      sounds.playClick();
-                      setActiveLightbox({
-                        images: [cert.image],
-                        index: 0,
-                        title: `${cert.title} — ${cert.issuer}`,
-                      });
-                    }}
-                    title="Click to inspect full certificate"
-                  >
-                    <img src={cert.image} alt={cert.title} width="720" height="510" loading="lazy" />
-                    <span className="cert-zoom-badge">🔍 View Full Certificate</span>
-                  </div>
-
-                  <div className="cert-card-meta-col">
-                    <div className="video-cert-top">
-                      <span className="cert-issuer-pill external-pill">{cert.issuer}</span>
-                      {cert.badgeLabel && <span className="cert-tag-chip">{cert.badgeLabel}</span>}
-                    </div>
-                    <h3 className="cert-title">{cert.title}</h3>
-                    {cert.description && <p className="cert-desc-text">{cert.description}</p>}
-                    <div className="video-cert-foot">
-                      <span className="cert-date">{cert.date}</span>
-                      <button
-                        type="button"
-                        className="cert-verify-link cert-btn-link"
-                        onClick={() => {
-                          sounds.playClick();
-                          setActiveLightbox({
-                            images: [cert.image],
-                            index: 0,
-                            title: `${cert.title} — ${cert.issuer}`,
-                          });
-                        }}
-                      >
-                        Inspect Certificate →
-                      </button>
-                    </div>
-                  </div>
-                </div>
-              </TiltCard>
-            ))}
+            <Link
+              to="/credentials"
+              className="btn-external-creds"
+              onClick={() => sounds.playClick()}
+            >
+              Open Full Credentials Page ({certificates.length + externalNonCodingCertificates.length}) &rarr;
+            </Link>
           </div>
         </section>
 
