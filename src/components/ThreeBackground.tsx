@@ -367,8 +367,8 @@ export const ThreeBackground: React.FC<ThreeBackgroundProps> = ({
   };
 
   return (
-    <div className="three-bg-container">
-      <div aria-hidden="true" style={{ position: "absolute", inset: 0, pointerEvents: "none" }}>
+    <>
+      <div className="three-bg-container" aria-hidden="true">
         <Canvas
           camera={{ position: [0, 0, 16], fov: 50 }}
           dpr={lowPower ? [1, 1] : [1, 1.75]}
@@ -405,7 +405,7 @@ export const ThreeBackground: React.FC<ThreeBackgroundProps> = ({
         <div className="video-ambient-glow" />
       </div>
 
-      {/* Interactive VFX & Performance Controller */}
+      {/* Interactive VFX & Performance Controller (Outside z-index:0 stacking context) */}
       {showControls && (
         <div className="vfx-controller">
           <button
@@ -506,7 +506,7 @@ export const ThreeBackground: React.FC<ThreeBackgroundProps> = ({
           )}
         </div>
       )}
-    </div>
+    </>
   );
 };
 

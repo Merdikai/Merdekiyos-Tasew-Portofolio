@@ -158,10 +158,12 @@ const GlobeMesh: React.FC<{
       tempVec.copy(addisPos).applyMatrix4(groupRef.current.matrixWorld);
       const isFront = tempVec.clone().sub(camera.position).dot(tempVec.clone().normalize()) < 0.25;
       tempVec.project(camera);
-      const x = (tempVec.x * 0.5 + 0.5) * size.width;
-      const y = (-tempVec.y * 0.5 + 0.5) * size.height;
-      pinRef.current.style.transform = `translate3d(${x.toFixed(1)}px, ${y.toFixed(1)}px, 0) translate(12px, -50%)`;
-      pinRef.current.style.opacity = isFront ? "1" : "0.18";
+      const rawX = (tempVec.x * 0.5 + 0.5) * size.width;
+      const rawY = (-tempVec.y * 0.5 + 0.5) * size.height;
+      const clampedX = THREE.MathUtils.clamp(rawX, 92, Math.max(92, size.width - 92));
+      const clampedY = THREE.MathUtils.clamp(rawY, 28, Math.max(28, size.height - 56));
+      pinRef.current.style.transform = `translate3d(${clampedX.toFixed(1)}px, ${clampedY.toFixed(1)}px, 0) translate(-50%, -135%)`;
+      pinRef.current.style.opacity = isFront ? "1" : "0.22";
     }
   });
 
@@ -235,7 +237,7 @@ export const EarthGlobeCanvas: React.FC<EarthGlobeProps> = ({
     <div className="earth-globe-wrapper" aria-label="Interactive 3D Globe centered on Addis Ababa, Ethiopia">
       <div className="earth-globe-glow" />
       <Canvas
-        camera={{ position: [0, 0.25, 4.9], fov: 42 }}
+        camera={{ position: [0, 0.25, 5.55], fov: 42 }}
         dpr={lowPower ? [1, 1] : [1, 1.75]}
         gl={{ antialias: !lowPower, alpha: true, powerPreference: "high-performance" }}
       >

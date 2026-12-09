@@ -539,6 +539,8 @@ const Portfolio: React.FC = () => {
                         <img
                           src={images[0]}
                           alt={proj.title}
+                          width="360"
+                          height="480"
                           className="video-project-bg"
                           loading="lazy"
                         />
@@ -623,19 +625,6 @@ const Portfolio: React.FC = () => {
                 return (
                   <TiltCard key={projId} maxTilt={8} scale={1.015} className="project-card-tilt">
                     <div className="project-card">
-                      {images.length > 0 && (
-                        <div
-                          className="project-thumb-banner"
-                          onClick={() => {
-                            sounds.playWhoosh();
-                            setActiveGalleryModal({ project: proj });
-                          }}
-                        >
-                          <img src={images[0]} alt={`${proj.title} preview`} loading="lazy" />
-                          <div className="project-thumb-overlay" />
-                        </div>
-                      )}
-
                       <div className="project-card-badges">
                         {proj.featured && <span className="project-featured-badge">⭐ Featured</span>}
                         <div className="project-photos-btn-wrap">
@@ -658,12 +647,25 @@ const Portfolio: React.FC = () => {
                               aria-hidden={hoveredPhotoProject !== projId}
                             >
                               <div className="hover-card-thumb">
-                                <img src={images[0]} alt={`${proj.title} preview`} loading="lazy" />
+                                <img src={images[0]} alt={`${proj.title} preview`} width="320" height="180" loading="lazy" />
                               </div>
                             </div>
                           )}
                         </div>
                       </div>
+
+                      {images.length > 0 && (
+                        <div
+                          className="project-thumb-banner"
+                          onClick={() => {
+                            sounds.playWhoosh();
+                            setActiveGalleryModal({ project: proj });
+                          }}
+                        >
+                          <img src={images[0]} alt={`${proj.title} preview`} width="640" height="360" loading="lazy" />
+                          <div className="project-thumb-overlay" />
+                        </div>
+                      )}
 
                       <div className="project-card-top">
                         <span className="project-category-tag">{proj.category}</span>
