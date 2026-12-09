@@ -255,13 +255,12 @@ const Landing: React.FC = () => {
               </div>
             </div>
 
-            {/* Right Column: Futuristic 3D Holographic Portrait Frame */}
+            {/* Right Column: Clean Open-Edge Portrait */}
             <div className="landing-right">
               <HoloPortraitFrame
                 src="/merdi.jpg"
                 alt="Merdekiyos Tasew"
                 size="lg"
-                badgeText="ONLINE · ADDIS ABABA, ETHIOPIA"
               />
             </div>
           </motion.div>
