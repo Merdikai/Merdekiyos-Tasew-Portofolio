@@ -65,10 +65,11 @@ const Footer: React.FC<FooterProps> = ({ copyrightText }) => {
 
   const navLinks = [
     { label: "Home",     id: "home"     },
-    { label: "Profile",  id: "profile"  },
     { label: "Services", id: "services" },
-    { label: "Projects", id: "projects" },
     { label: "Skills",   id: "skills"   },
+    { label: "Projects", id: "projects" },
+    { label: "Certs",    id: "certificates" },
+    { label: "External", id: "external-certificates" },
     { label: "Contact",  id: "contact"  },
   ];
 
