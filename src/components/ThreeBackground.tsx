@@ -1,9 +1,15 @@
 import React, { useEffect, useMemo, useRef, useState } from "react";
-import { Canvas, useFrame, useThree } from "@react-three/fiber";
+import { Canvas, useFrame } from "@react-three/fiber";
 import { EffectComposer, Bloom, Vignette } from "@react-three/postprocessing";
 import * as THREE from "three";
 import "./ThreeBackground.css";
 import { sounds } from "../utils/soundEffects";
+
+/** Deterministic [0, 1) hash for pure WebGL geometry generation inside useMemo. */
+const seeded01 = (seed: number): number => {
+  const x = Math.sin(seed * 127.1 + 311.7) * 43758.5453123;
+  return x - Math.floor(x);
+};
 
 export type VisualMode = "nebula" | "matrix" | "warp";
 
@@ -48,11 +54,10 @@ const CameraChoreographer: React.FC<{
   pointerRef: React.MutableRefObject<{ x: number; y: number }>;
   isPlaying: boolean;
 }> = ({ pointerRef, isPlaying }) => {
-  const { camera } = useThree();
   const smoothedScroll = useRef(0);
   const smoothedPointer = useRef({ x: 0, y: 0 });
 
-  useFrame((_, delta) => {
+  useFrame((state, delta) => {
     const dt = Math.min(delta, 0.05);
     const maxScroll = Math.max(1, document.documentElement.scrollHeight - window.innerHeight);
     const targetScroll = Math.min(1, Math.max(0, window.scrollY / maxScroll));
@@ -74,12 +79,15 @@ const CameraChoreographer: React.FC<{
     const targetY = -s * 4.5 + smoothedPointer.current.y * 0.7;
     const targetZ = 16 - Math.sin(s * Math.PI) * 2.5;
 
+    const cam = state.camera;
     if (isPlaying) {
-      camera.position.x = THREE.MathUtils.lerp(camera.position.x, targetX, dt * 3);
-      camera.position.y = THREE.MathUtils.lerp(camera.position.y, targetY, dt * 3);
-      camera.position.z = THREE.MathUtils.lerp(camera.position.z, targetZ, dt * 3);
+      cam.position.set(
+        THREE.MathUtils.lerp(cam.position.x, targetX, dt * 3),
+        THREE.MathUtils.lerp(cam.position.y, targetY, dt * 3),
+        THREE.MathUtils.lerp(cam.position.z, targetZ, dt * 3)
+      );
     }
-    camera.lookAt(0, -s * 3.0, -4);
+    cam.lookAt(0, -s * 3.0, -4);
   });
 
   return null;
@@ -106,11 +114,11 @@ const NebulaScene: React.FC<{
     const cSlate = new THREE.Color("#94a3b8");
 
     for (let i = 0; i < farCount; i++) {
-      pos[i * 3] = (Math.random() - 0.5) * 52;
-      pos[i * 3 + 1] = (Math.random() - 0.5) * 38;
-      pos[i * 3 + 2] = -Math.random() * 34 - 2;
+      pos[i * 3] = (seeded01(i * 4 + 1) - 0.5) * 52;
+      pos[i * 3 + 1] = (seeded01(i * 4 + 2) - 0.5) * 38;
+      pos[i * 3 + 2] = -seeded01(i * 4 + 3) * 34 - 2;
 
-      const r = Math.random();
+      const r = seeded01(i * 4 + 4);
       const chosen = r > 0.7 ? cAccent : r > 0.35 ? cIce : cSlate;
       col[i * 3] = chosen.r;
       col[i * 3 + 1] = chosen.g;
@@ -122,9 +130,9 @@ const NebulaScene: React.FC<{
   const nearPos = useMemo(() => {
     const pos = new Float32Array(nearCount * 3);
     for (let i = 0; i < nearCount; i++) {
-      pos[i * 3] = (Math.random() - 0.5) * 28;
-      pos[i * 3 + 1] = (Math.random() - 0.5) * 22;
-      pos[i * 3 + 2] = (Math.random() - 0.5) * 14 - 2;
+      pos[i * 3] = (seeded01(i * 3 + 10001) - 0.5) * 28;
+      pos[i * 3 + 1] = (seeded01(i * 3 + 10002) - 0.5) * 22;
+      pos[i * 3 + 2] = (seeded01(i * 3 + 10003) - 0.5) * 14 - 2;
     }
     return pos;
   }, [nearCount]);
@@ -254,10 +262,10 @@ const WarpScene: React.FC<{
     const pos = new Float32Array(count * 3);
     const vel = new Float32Array(count);
     for (let i = 0; i < count; i++) {
-      pos[i * 3] = (Math.random() - 0.5) * 28;
-      pos[i * 3 + 1] = (Math.random() - 0.5) * 24;
-      pos[i * 3 + 2] = (Math.random() - 0.5) * 42;
-      vel[i] = Math.random() * 0.22 + 0.1;
+      pos[i * 3] = (seeded01(i * 4 + 20001) - 0.5) * 28;
+      pos[i * 3 + 1] = (seeded01(i * 4 + 20002) - 0.5) * 24;
+      pos[i * 3 + 2] = (seeded01(i * 4 + 20003) - 0.5) * 42;
+      vel[i] = seeded01(i * 4 + 20004) * 0.22 + 0.1;
     }
     return { positions: pos, velocities: vel };
   }, [count]);
