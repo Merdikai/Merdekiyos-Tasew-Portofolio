@@ -575,74 +575,79 @@ const Portfolio: React.FC = () => {
           </div>
         </section>
 
-        {/* ── PROFESSIONAL EXPERIENCE (Video Frame 00:05 — Vertical Spine + 3D Cyber Chip) ── */}
+        {/* ── PROFESSIONAL EXPERIENCE (Clean Full-Width Timeline with Org Logos) ── */}
         <section id="experience" className="section reveal">
-          <div className="section-header-row">
+          <div className="section-header-row clean-header">
             <div>
-              <span className="section-label">Track Record</span>
               <h2 className="section-title">Professional <em>Experience</em></h2>
             </div>
-            <span className="section-index-tag">[04] Timeline</span>
           </div>
 
-          <div className="video-exp-split">
-            <div className="video-exp-timeline">
-              {experiences.map((exp, i) => (
-                <div key={i} className="video-exp-card">
-                  <div className="video-exp-marker">
-                    <span className="video-exp-dot" />
-                  </div>
-                  <div className="video-exp-content">
-                    <div className="video-exp-top">
+          <div className="video-exp-timeline exp-timeline-full">
+            {experiences.map((exp, i) => (
+              <div key={i} className="video-exp-card">
+                <div className="video-exp-marker">
+                  <span className="video-exp-dot" />
+                </div>
+                <div className="video-exp-content">
+                  <div className="video-exp-top">
+                    <div className="exp-org-header-row">
+                      {exp.logo && (
+                        <div className="exp-org-logo-wrap">
+                          <img
+                            src={exp.logo}
+                            alt={`${exp.company} logo`}
+                            width="40"
+                            height="40"
+                            loading="lazy"
+                          />
+                        </div>
+                      )}
                       <div>
                         <h3 className="video-exp-role">{exp.role}</h3>
                         <p className="video-exp-company">{exp.company} · {exp.location}</p>
                       </div>
-                      <span className="video-exp-period">{exp.period}</span>
                     </div>
-                    <p className="video-exp-desc">{exp.description}</p>
-                    <div className="v2-project-tech-row" style={{ marginBottom: 10 }}>
-                      {exp.technologies.slice(0, 5).map((tech, j) => (
-                        <span key={j} className="v2-tech-pill">{tech}</span>
-                      ))}
-                    </div>
-                    <ul className="video-exp-bullets">
-                      {exp.achievements.slice(0, 2).map((ach, j) => (
-                        <li key={j}>{ach}</li>
-                      ))}
-                    </ul>
-                    <div className="video-exp-actions">
-                      {exp.demo && (
-                        <a
-                          href={exp.demo}
-                          target="_blank"
-                          rel="noopener noreferrer"
-                          className="v2-btn-live"
-                          onClick={() => sounds.playClick()}
-                        >
-                          Live Demo
-                        </a>
-                      )}
-                      {exp.github && (
-                        <a
-                          href={exp.github}
-                          target="_blank"
-                          rel="noopener noreferrer"
-                          className="v2-btn-code"
-                          onClick={() => sounds.playClick()}
-                        >
-                          View Code
-                        </a>
-                      )}
-                    </div>
+                    <span className="video-exp-period">{exp.period}</span>
+                  </div>
+                  <p className="video-exp-desc">{exp.description}</p>
+                  <div className="v2-project-tech-row" style={{ marginBottom: 10 }}>
+                    {exp.technologies.slice(0, 5).map((tech, j) => (
+                      <span key={j} className="v2-tech-pill">{tech}</span>
+                    ))}
+                  </div>
+                  <ul className="video-exp-bullets">
+                    {exp.achievements.slice(0, 2).map((ach, j) => (
+                      <li key={j}>{ach}</li>
+                    ))}
+                  </ul>
+                  <div className="video-exp-actions">
+                    {exp.demo && (
+                      <a
+                        href={exp.demo}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className="v2-btn-live"
+                        onClick={() => sounds.playClick()}
+                      >
+                        Live Demo
+                      </a>
+                    )}
+                    {exp.github && (
+                      <a
+                        href={exp.github}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className="v2-btn-code"
+                        onClick={() => sounds.playClick()}
+                      >
+                        View Code
+                      </a>
+                    )}
                   </div>
                 </div>
-              ))}
-            </div>
-
-            <div className="video-exp-chip-col">
-              <ExperienceChip3D accentColor={accentColor} lowPower={isLowPower} />
-            </div>
+              </div>
+            ))}
           </div>
         </section>
 
