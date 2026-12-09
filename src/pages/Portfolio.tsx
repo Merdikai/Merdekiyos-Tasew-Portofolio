@@ -18,6 +18,8 @@ import { sounds } from "../utils/soundEffects";
 import {
   projectsData,
   certificates,
+  additionalCodingCertificates,
+  externalNonCodingCertificates,
   experiences,
   educationData,
   servicesData,
@@ -96,10 +98,6 @@ const Portfolio: React.FC = () => {
       return false;
     }
   });
-
-  // Carousel & view-all state for Selected Projects (frame_05.jpg)
-  const [carouselOffset, setCarouselOffset] = useState(0);
-  const [showAllProjects, setShowAllProjects] = useState(false);
 
   useEffect(() => {
     const onTheme = (e: Event) => {
@@ -265,16 +263,6 @@ const Portfolio: React.FC = () => {
     });
   }, [activeCategory, searchQuery]);
 
-  // 5-card carousel window for video showcase view
-  const carouselProjects = useMemo(() => {
-    if (filteredProjects.length <= 5) return filteredProjects;
-    const out: ProjectDetail[] = [];
-    for (let i = 0; i < 5; i++) {
-      out.push(filteredProjects[(carouselOffset + i) % filteredProjects.length]);
-    }
-    return out;
-  }, [filteredProjects, carouselOffset]);
-
   return (
     <div className="portfolio">
       {/* ── Three.js / React Three Fiber 3D Interactive WebGL Engine Background ── */}
@@ -319,7 +307,7 @@ const Portfolio: React.FC = () => {
                   <span className="hero-stat-label">Production Apps</span>
                 </div>
                 <div className="hero-stat-box">
-                  <span className="hero-stat-num">3+</span>
+                  <span className="hero-stat-num">5+</span>
                   <span className="hero-stat-label">Certifications</span>
                 </div>
               </div>
@@ -495,235 +483,18 @@ const Portfolio: React.FC = () => {
           </div>
         </section>
 
-        {/* ── SELECTED PROJECTS SECTION (frame_05.jpg 3D Perspective Carousel + Full Grid Toggle) ── */}
+        {/* ── SELECTED PROJECTS SECTION (Video Frame 00:04 — Clean 3x2 Showcase Grid) ── */}
         <section id="projects" className="section reveal">
-          <div className="section-header">
-            <span className="section-label">Production Systems</span>
-            <h2 className="section-title">Selected <em>Projects</em></h2>
-            <div className="section-rule" />
+          <div className="section-header-row">
+            <div>
+              <span className="section-label">Featured Work</span>
+              <h2 className="section-title">Selected <em>Projects</em></h2>
+            </div>
+            <span className="section-index-tag">[03] Featured Work</span>
           </div>
 
-          {/* 3D Perspective Carousel (Default video view) */}
-          {!showAllProjects ? (
-            <div className="projects-carousel-shell">
-              <button
-                type="button"
-                className="carousel-arrow-btn prev"
-                onClick={() => {
-                  sounds.playClick();
-                  setCarouselOffset((prev) =>
-                    (prev - 1 + Math.max(1, filteredProjects.length)) % Math.max(1, filteredProjects.length)
-                  );
-                }}
-                aria-label="Previous project"
-              >
-                ‹
-              </button>
-
-              <div className="projects-carousel-track">
-                {carouselProjects.map((proj, idx) => {
-                  const images = proj.images || [];
-                  const offsetFromCenter = idx - Math.floor(carouselProjects.length / 2);
-                  return (
-                    <div
-                      key={proj.id}
-                      className={`video-project-card ${offsetFromCenter === 0 ? "is-center" : ""}`}
-                      style={
-                        {
-                          "--tilt-y": `${offsetFromCenter * -5}deg`,
-                          "--card-scale": offsetFromCenter === 0 ? 1.04 : 1 - Math.abs(offsetFromCenter) * 0.04,
-                        } as React.CSSProperties
-                      }
-                    >
-                      {images[0] && (
-                        <img
-                          src={images[0]}
-                          alt={proj.title}
-                          width="360"
-                          height="480"
-                          className="video-project-bg"
-                          loading="lazy"
-                        />
-                      )}
-                      <div className="video-project-gradient" />
-
-                      {/* Top Hover Actions: Photos & Inspect Specs */}
-                      <div className="video-project-top-actions">
-                        <button
-                          type="button"
-                          className="video-mini-pill"
-                          onClick={() => {
-                            sounds.playWhoosh();
-                            setActiveGalleryModal({ project: proj });
-                          }}
-                          title="View Screenshots"
-                        >
-                          Photos ({images.length})
-                        </button>
-                        <button
-                          type="button"
-                          className="video-mini-pill"
-                          onClick={() => {
-                            sounds.playClick();
-                            setSelectedProject(proj);
-                          }}
-                          title="Inspect Architecture Specs"
-                        >
-                          Specs
-                        </button>
-                      </div>
-
-                      <div className="video-project-footer">
-                        <h3 className="video-project-title">{proj.title}</h3>
-                        <div className="video-project-cta-row">
-                          {proj.liveUrl ? (
-                            <a
-                              href={proj.liveUrl}
-                              target="_blank"
-                              rel="noopener noreferrer"
-                              className="video-project-cta live"
-                              onClick={() => sounds.playClick()}
-                            >
-                              Live Demo
-                            </a>
-                          ) : (
-                            <a
-                              href={proj.githubUrl}
-                              target="_blank"
-                              rel="noopener noreferrer"
-                              className="video-project-cta code"
-                              onClick={() => sounds.playClick()}
-                            >
-                              View Code
-                            </a>
-                          )}
-                        </div>
-                      </div>
-                    </div>
-                  );
-                })}
-              </div>
-
-              <button
-                type="button"
-                className="carousel-arrow-btn next"
-                onClick={() => {
-                  sounds.playClick();
-                  setCarouselOffset((prev) => (prev + 1) % Math.max(1, filteredProjects.length));
-                }}
-                aria-label="Next project"
-              >
-                ›
-              </button>
-            </div>
-          ) : (
-            /* Expanded Full Searchable 6-Card Grid */
-            <div className="projects-grid">
-              {filteredProjects.map((proj, i) => {
-                const projId = proj.id || `project-${i}`;
-                const images = proj.images || [];
-                return (
-                  <TiltCard key={projId} maxTilt={8} scale={1.015} className="project-card-tilt">
-                    <div className="project-card">
-                      <div className="project-card-badges">
-                        {proj.featured && <span className="project-featured-badge">⭐ Featured</span>}
-                        <div className="project-photos-btn-wrap">
-                          <button
-                            type="button"
-                            className="project-photos-btn"
-                            onMouseEnter={() => setHoveredPhotoProject(projId)}
-                            onMouseLeave={() => setHoveredPhotoProject(null)}
-                            onClick={(e) => {
-                              e.stopPropagation();
-                              sounds.playWhoosh();
-                              setActiveGalleryModal({ project: proj });
-                            }}
-                          >
-                            <span>Photos ({images.length})</span>
-                          </button>
-                          {images.length > 0 && (
-                            <div
-                              className={`project-photo-hover-card ${hoveredPhotoProject === projId ? "is-visible" : ""}`}
-                              aria-hidden={hoveredPhotoProject !== projId}
-                            >
-                              <div className="hover-card-thumb">
-                                <img src={images[0]} alt={`${proj.title} preview`} width="320" height="180" loading="lazy" />
-                              </div>
-                            </div>
-                          )}
-                        </div>
-                      </div>
-
-                      {images.length > 0 && (
-                        <div
-                          className="project-thumb-banner"
-                          onClick={() => {
-                            sounds.playWhoosh();
-                            setActiveGalleryModal({ project: proj });
-                          }}
-                        >
-                          <img src={images[0]} alt={`${proj.title} preview`} width="640" height="360" loading="lazy" />
-                          <div className="project-thumb-overlay" />
-                        </div>
-                      )}
-
-                      <div className="project-card-top">
-                        <span className="project-category-tag">{proj.category}</span>
-                        <h3 className="project-title">{proj.title}</h3>
-                      </div>
-
-                      <p className="project-desc">{proj.description}</p>
-
-                      <div className="project-tech">
-                        {proj.technologies.map((tech, j) => (
-                          <span key={j} className="project-tech-tag">{tech}</span>
-                        ))}
-                      </div>
-
-                      <div className="project-card-bottom">
-                        <button
-                          type="button"
-                          className="project-inspect-btn"
-                          onClick={() => {
-                            sounds.playClick();
-                            setSelectedProject(proj);
-                          }}
-                        >
-                          <span>Inspect Specs</span>
-                        </button>
-
-                        <div className="project-links">
-                          <a
-                            href={proj.githubUrl}
-                            target="_blank"
-                            rel="noopener noreferrer"
-                            className="project-link"
-                            onClick={() => sounds.playClick()}
-                          >
-                            Code
-                          </a>
-                          {proj.liveUrl && (
-                            <a
-                              href={proj.liveUrl}
-                              target="_blank"
-                              rel="noopener noreferrer"
-                              className="project-link live"
-                              onClick={() => sounds.playClick()}
-                            >
-                              Live Demo
-                            </a>
-                          )}
-                        </div>
-                      </div>
-                    </div>
-                  </TiltCard>
-                );
-              })}
-            </div>
-          )}
-
-          {/* Filter, Search & See All Strip (matching frame_05.jpg) */}
-          <div className="projects-controls video-projects-controls">
+          {/* Filter & Search Bar */}
+          <div className="projects-controls video-projects-controls" style={{ marginBottom: 26 }}>
             <div className="project-category-pills">
               {["All", "Full-Stack & SaaS", "Backend & APIs", "Full-Stack"].map((cat) => (
                 <button
@@ -733,7 +504,6 @@ const Portfolio: React.FC = () => {
                   onClick={() => {
                     sounds.playClick();
                     setActiveCategory(cat);
-                    setCarouselOffset(0);
                   }}
                 >
                   {cat}
@@ -741,48 +511,127 @@ const Portfolio: React.FC = () => {
               ))}
             </div>
 
-            <div className="projects-right-tools">
-              <div className="project-search-wrap">
-                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" width="15" height="15">
-                  <circle cx="11" cy="11" r="8" />
-                  <line x1="21" y1="21" x2="16.65" y2="16.65" />
-                </svg>
-                <input
-                  id="project-search"
-                  name="projectSearch"
-                  aria-label="Search projects by tech or keyword"
-                  type="text"
-                  placeholder="Search tech..."
-                  value={searchQuery}
-                  onChange={(e) => {
-                    setSearchQuery(e.target.value);
-                    setShowAllProjects(true);
-                  }}
-                  className="project-search-input"
-                />
-                {searchQuery && (
-                  <button
-                    type="button"
-                    className="search-clear-btn"
-                    onClick={() => setSearchQuery("")}
-                    aria-label="Clear search"
-                  >
-                    ✕
-                  </button>
-                )}
-              </div>
-
-              <button
-                type="button"
-                className="video-see-all-btn"
-                onClick={() => {
-                  sounds.playClick();
-                  setShowAllProjects((prev) => !prev);
-                }}
-              >
-                {showAllProjects ? "Carousel View" : "See All →"}
-              </button>
+            <div className="project-search-wrap">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" width="15" height="15">
+                <circle cx="11" cy="11" r="8" />
+                <line x1="21" y1="21" x2="16.65" y2="16.65" />
+              </svg>
+              <input
+                id="project-search"
+                name="projectSearch"
+                aria-label="Search projects by tech or keyword"
+                type="text"
+                placeholder="Search tech..."
+                value={searchQuery}
+                onChange={(e) => setSearchQuery(e.target.value)}
+                className="project-search-input"
+              />
+              {searchQuery && (
+                <button
+                  type="button"
+                  className="search-clear-btn"
+                  onClick={() => setSearchQuery("")}
+                  aria-label="Clear search"
+                >
+                  ✕
+                </button>
+              )}
             </div>
+          </div>
+
+          <div className="video-projects-grid-3x2">
+            {filteredProjects.map((proj, i) => {
+              const projId = proj.id || `project-${i}`;
+              const images = proj.images || [];
+              return (
+                <TiltCard key={projId} maxTilt={6} scale={1.012} className="project-card-tilt">
+                  <div className="project-card v2-project-card">
+                    {/* Clean 16:9 Preview Banner */}
+                    {images.length > 0 && (
+                      <div
+                        className="v2-project-thumb"
+                        onClick={() => {
+                          sounds.playWhoosh();
+                          setActiveGalleryModal({ project: proj });
+                        }}
+                        onMouseEnter={() => setHoveredPhotoProject(projId)}
+                        onMouseLeave={() => setHoveredPhotoProject(null)}
+                      >
+                        <img src={images[0]} alt={`${proj.title} preview`} width="640" height="360" loading="lazy" />
+                        <div className="v2-project-thumb-badges">
+                          {proj.featured && <span className="v2-thumb-pill">Featured</span>}
+                          <span className="v2-thumb-pill">Photos ({images.length})</span>
+                        </div>
+                        {hoveredPhotoProject === projId && (
+                          <div className="v2-thumb-hover-hint">Click to View Gallery</div>
+                        )}
+                      </div>
+                    )}
+
+                    <div className="v2-project-body">
+                      <h3 className="v2-project-title">{proj.title}</h3>
+                      <p className="v2-project-desc">{proj.description}</p>
+
+                      <div className="v2-project-tech-row">
+                        {proj.technologies.slice(0, 4).map((tech, j) => (
+                          <span key={j} className="v2-tech-pill">{tech}</span>
+                        ))}
+                        {proj.technologies.length > 4 && (
+                          <span className="v2-tech-pill muted">+{proj.technologies.length - 4}</span>
+                        )}
+                      </div>
+
+                      <div className="v2-project-actions">
+                        {proj.liveUrl ? (
+                          <a
+                            href={proj.liveUrl}
+                            target="_blank"
+                            rel="noopener noreferrer"
+                            className="v2-btn-live"
+                            onClick={() => sounds.playClick()}
+                          >
+                            Live Demo
+                          </a>
+                        ) : (
+                          <button
+                            type="button"
+                            className="v2-btn-live"
+                            onClick={() => {
+                              sounds.playClick();
+                              setSelectedProject(proj);
+                            }}
+                          >
+                            Inspect Specs
+                          </button>
+                        )}
+                        <a
+                          href={proj.githubUrl}
+                          target="_blank"
+                          rel="noopener noreferrer"
+                          className="v2-btn-code"
+                          onClick={() => sounds.playClick()}
+                        >
+                          View Code
+                        </a>
+                        {proj.liveUrl && (
+                          <button
+                            type="button"
+                            className="v2-btn-specs"
+                            onClick={() => {
+                              sounds.playClick();
+                              setSelectedProject(proj);
+                            }}
+                            title="Inspect Architecture Specs"
+                          >
+                            Specs
+                          </button>
+                        )}
+                      </div>
+                    </div>
+                  </div>
+                </TiltCard>
+              );
+            })}
           </div>
         </section>
 
