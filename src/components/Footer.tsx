@@ -1,4 +1,5 @@
 import React, { useState, useEffect } from "react";
+import { Link, useLocation, useNavigate } from "react-router-dom";
 import "./Footer.css";
 
 interface FooterProps {
@@ -52,6 +53,8 @@ const ArrowUpSvg = () => (
 const Footer: React.FC<FooterProps> = ({ copyrightText }) => {
   const [showTop, setShowTop] = useState(false);
   const year = new Date().getFullYear();
+  const location = useLocation();
+  const navigate = useNavigate();
 
   useEffect(() => {
     const fn = () => setShowTop(window.scrollY > 500);
@@ -60,6 +63,13 @@ const Footer: React.FC<FooterProps> = ({ copyrightText }) => {
   }, []);
 
   const scrollToSection = (id: string) => {
+    if (location.pathname === "/credentials" || location.pathname === "/certificates") {
+      navigate("/");
+      setTimeout(() => {
+        document.getElementById(id)?.scrollIntoView({ behavior: "smooth" });
+      }, 120);
+      return;
+    }
     document.getElementById(id)?.scrollIntoView({ behavior: "smooth" });
   };
 
@@ -69,7 +79,6 @@ const Footer: React.FC<FooterProps> = ({ copyrightText }) => {
     { label: "Skills",   id: "skills"   },
     { label: "Projects", id: "projects" },
     { label: "Certs",    id: "certificates" },
-    { label: "External", id: "external-certificates" },
     { label: "Contact",  id: "contact"  },
   ];
 
@@ -100,7 +109,7 @@ const Footer: React.FC<FooterProps> = ({ copyrightText }) => {
               {navLinks.map((link) => (
                 <li key={link.id}>
                   <a
-                    href={`#${link.id}`}
+                    href={`/#${link.id}`}
                     className="footer-link"
                     onClick={(e) => { e.preventDefault(); scrollToSection(link.id); }}
                   >
@@ -109,6 +118,12 @@ const Footer: React.FC<FooterProps> = ({ copyrightText }) => {
                   </a>
                 </li>
               ))}
+              <li>
+                <Link to="/credentials" className="footer-link">
+                  <span className="footer-link-arrow">→</span>
+                  All Credentials
+                </Link>
+              </li>
             </ul>
           </div>
 
