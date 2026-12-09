@@ -415,12 +415,14 @@ const Portfolio: React.FC = () => {
           </TiltCard>
         </section>
 
-        {/* ── SERVICES SECTION (frame_03.jpg Bento + 3D Isometric Glass Pedestals) ── */}
+        {/* ── SERVICES SECTION (Video Frame 00:01–00:02 — [01] Core Services + 3D Iso Pedestals) ── */}
         <section id="services" className="section reveal">
-          <div className="section-header">
-            <span className="section-label">Specializations</span>
-            <h2 className="section-title">My <em>Services</em></h2>
-            <div className="section-rule" />
+          <div className="section-header-row">
+            <div>
+              <span className="section-label">Specializations</span>
+              <h2 className="section-title">My <em>Services</em></h2>
+            </div>
+            <span className="section-index-tag">[01] Core Services</span>
           </div>
 
           <div className="services-grid video-services-4col">
@@ -896,10 +898,12 @@ const Portfolio: React.FC = () => {
 
         {/* ── EDUCATION SECTION ── */}
         <section id="education" className="section reveal">
-          <div className="section-header">
-            <span className="section-label">Academic Foundations</span>
-            <h2 className="section-title">Academic <em>Education</em></h2>
-            <div className="section-rule" />
+          <div className="section-header-row">
+            <div>
+              <span className="section-label">Academic Foundations</span>
+              <h2 className="section-title">Academic <em>Education</em></h2>
+            </div>
+            <span className="section-index-tag">[07] Education</span>
           </div>
 
           <div className="education-grid">
@@ -927,16 +931,17 @@ const Portfolio: React.FC = () => {
           </div>
         </section>
 
-        {/* ── VERIFIED REVIEWS SECTION (frame_07.jpg) ── */}
+        {/* ── VERIFIED REVIEWS SECTION (Video Frame 00:07 — [08] Testimonials) ── */}
         <section id="testimonials" className="section reveal">
-          <div className="section-header">
-            <span className="section-label">Verified Proof</span>
-            <h2 className="section-title">
-              Verified <em>Reviews</em> <span className="reviews-score-cyan">(5.0/5.0)</span>{" "}
-              <span className="review-stars-gold">★★★★★</span>
-            </h2>
-            <div className="section-rule" />
-            <div className="video-reviews-cta-wrap">
+          <div className="section-header-row">
+            <div>
+              <span className="section-label">Verified Proof</span>
+              <h2 className="section-title">
+                Verified <em>Reviews</em> <span className="reviews-score-cyan">(5.0/5.0)</span>{" "}
+                <span className="review-stars-gold">★★★★★</span>
+              </h2>
+            </div>
+            <div className="section-header-right-group">
               <button
                 type="button"
                 className="btn-leave-review"
@@ -947,6 +952,7 @@ const Portfolio: React.FC = () => {
               >
                 <span className="btn-star-icon">★</span> Leave a Review
               </button>
+              <span className="section-index-tag">[08] Testimonials</span>
             </div>
           </div>
 
@@ -997,12 +1003,14 @@ const Portfolio: React.FC = () => {
           </div>
         </section>
 
-        {/* ── LET'S CONNECT SECTION (frame_09.jpg) ── */}
+        {/* ── LET'S CONNECT SECTION (Video Frame 00:08–00:09 — [09] Contact Hub) ── */}
         <section id="contact" className="section reveal">
-          <div className="section-header">
-            <span className="section-label">Let's Connect</span>
-            <h2 className="section-title">Let's <em>Connect</em></h2>
-            <div className="section-rule" />
+          <div className="section-header-row">
+            <div>
+              <span className="section-label">Direct Transmission</span>
+              <h2 className="section-title">Let's <em>Connect</em></h2>
+            </div>
+            <span className="section-index-tag">[09] Let's Connect</span>
           </div>
 
           <div className="contact-hero-split">
