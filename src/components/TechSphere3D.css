@@ -1,150 +1,123 @@
-.tech-sphere-stage {
+.video-tech-stack-split {
+  display: grid;
+  grid-template-columns: 1.45fr 0.95fr;
+  gap: 28px;
+  align-items: center;
+  margin-bottom: 28px;
+}
+
+.video-tech-columns {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 16px;
+}
+
+.video-tech-col-title {
+  font-size: 0.86rem;
+  font-weight: 700;
+  color: #cbd5e1;
+  margin-bottom: 12px;
+  letter-spacing: 0.01em;
+}
+
+[data-theme="light"] .video-tech-col-title {
+  color: #334155;
+}
+
+.video-tech-pills-col {
+  display: flex;
+  flex-direction: column;
+  gap: 9px;
+}
+
+.video-tech-pill {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 10px 14px;
+  border-radius: 11px;
+  background: rgba(13, 22, 32, 0.72);
+  border: 1px solid rgba(255, 255, 255, 0.11);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+  color: #f8fafc;
+  font-family: var(--font-display, system-ui);
+  font-size: 0.84rem;
+  font-weight: 600;
+  transition: transform 0.2s ease, border-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+.video-tech-pill:hover {
+  transform: translateX(4px);
+  border-color: rgba(103, 232, 249, 0.45);
+  box-shadow: 0 6px 20px rgba(103, 232, 249, 0.14);
+}
+
+[data-theme="light"] .video-tech-pill {
+  background: rgba(255, 255, 255, 0.94);
+  border-color: rgba(15, 23, 42, 0.1);
+  color: #0f172a;
+  box-shadow: 0 4px 12px rgba(15, 23, 42, 0.05);
+}
+
+.video-tech-pill-icon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 24px;
+  flex-shrink: 0;
+}
+
+.video-tech-pill-label {
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.ts-badge {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 22px;
+  height: 20px;
+  padding: 0 4px;
+  border-radius: 5px;
+  font-family: var(--font-mono);
+  font-size: 0.6rem;
+  font-weight: 800;
+  color: #ffffff;
+}
+
+.video-tech-orb-panel {
   position: relative;
   width: 100%;
-  height: 380px;
+  height: 360px;
   display: flex;
   align-items: center;
   justify-content: center;
-  margin-bottom: 32px;
 }
 
 .tech-sphere-aura {
   position: absolute;
-  width: 360px;
-  height: 360px;
+  width: 280px;
+  height: 280px;
   border-radius: 50%;
-  background: radial-gradient(
-    circle,
-    rgba(103, 232, 249, 0.22) 0%,
-    rgba(56, 189, 248, 0.08) 45%,
-    transparent 70%
-  );
-  filter: blur(32px);
+  background: radial-gradient(circle, rgba(103, 232, 249, 0.2), transparent 70%);
+  filter: blur(28px);
   pointer-events: none;
 }
 
-.tech-sphere-canvas-wrap {
-  position: relative;
-  width: 100%;
-  height: 100%;
-  overflow: hidden;
-}
-
-.tech-core-center-badge {
-  width: 52px;
-  height: 52px;
-  border-radius: 14px;
-  background: rgba(8, 22, 36, 0.72);
-  border: 1.5px solid rgba(165, 243, 252, 0.65);
-  box-shadow: 0 0 28px rgba(103, 232, 249, 0.55);
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  backdrop-filter: blur(10px);
-}
-
-.tech-core-overlay {
-  position: absolute;
-  top: 50%;
-  left: 50%;
-  transform: translate(-50%, -50%);
-  pointer-events: none;
-  z-index: 10;
-}
-
-.tech-nodes-overlay {
-  position: absolute;
-  inset: 0;
-  pointer-events: none;
-  overflow: hidden;
-}
-
-.tech-orbit-projected {
-  position: absolute;
-  top: 0;
-  left: 0;
-  will-change: transform, opacity;
-  pointer-events: auto;
-}
-
-/* Clean Floating Brand Badges (No ugly dark boxes!) */
-.tech-orbit-float {
-  display: inline-flex;
-  align-items: center;
-  gap: 7px;
-  padding: 4px 8px;
-  color: #f8fafc;
-  font-family: var(--font-display, system-ui);
-  font-size: 0.8rem;
-  font-weight: 700;
-  white-space: nowrap;
-  text-shadow: 0 2px 14px rgba(0, 0, 0, 0.9), 0 0 18px rgba(103, 232, 249, 0.35);
-  transition: filter 0.2s ease;
-}
-
-.tech-float-icon {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  filter: drop-shadow(0 4px 12px rgba(0, 0, 0, 0.75)) drop-shadow(0 0 10px rgba(103, 232, 249, 0.35));
-}
-
-.tech-glyph-tile {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  min-width: 26px;
-  height: 26px;
-  padding: 0 6px;
-  border-radius: 7px;
-  font-family: var(--font-mono);
-  font-size: 0.68rem;
-  font-weight: 800;
-  color: #ffffff;
-  letter-spacing: -0.02em;
-  box-shadow: 0 4px 14px rgba(0, 0, 0, 0.45);
-}
-
-[data-theme="light"] .tech-orbit-float {
-  color: #0f172a;
-  text-shadow: 0 2px 10px rgba(255, 255, 255, 0.9);
-}
-
-.tech-sphere-nav {
-  position: absolute;
-  top: 50%;
-  transform: translateY(-50%);
-  width: 40px;
-  height: 40px;
-  border-radius: 50%;
-  background: rgba(15, 25, 36, 0.78);
-  border: 1px solid rgba(255, 255, 255, 0.16);
-  color: #e2e8f0;
-  font-size: 1.4rem;
-  line-height: 1;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  cursor: pointer;
-  z-index: 25;
-  backdrop-filter: blur(12px);
-  transition: all 0.2s ease;
-}
-
-.tech-sphere-nav:hover {
-  border-color: var(--gold);
-  color: var(--gold);
-  transform: translateY(-50%) scale(1.08);
-}
-
-.tech-sphere-nav.prev { left: 12px; }
-.tech-sphere-nav.next { right: 12px; }
-
-@media (max-width: 768px) {
-  .tech-sphere-stage {
-    height: 300px;
+@media (max-width: 1024px) {
+  .video-tech-stack-split {
+    grid-template-columns: 1fr;
   }
-  .tech-orbit-float {
-    font-size: 0.7rem;
+  .video-tech-orb-panel {
+    height: 280px;
+  }
+}
+
+@media (max-width: 680px) {
+  .video-tech-columns {
+    grid-template-columns: 1fr;
   }
 }
