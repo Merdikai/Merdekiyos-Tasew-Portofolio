@@ -13,6 +13,7 @@ export interface Certificate {
 export interface Experience {
   role: string;
   company: string;
+  logo?: string;
   period: string;
   location: string;
   description: string;
@@ -230,8 +231,6 @@ export const certificates: Certificate[] = [
     date: "March 13, 2026",
     verificationUrl: "https://www.udacity.com/certificate/e/e4923d28-1e3f-11f1-9565-cfb6fd9b9a45",
     image: "/images/certificates/cert-udacity-prog.png",
-    badgeLabel: "Nanodegree · Verified",
-    description: "Core programming foundations, algorithmic problem solving, Python, and web engineering.",
   },
   {
     title: "Fundamentals of DevOps On AWS",
@@ -239,8 +238,12 @@ export const certificates: Certificate[] = [
     date: "July 14, 2026",
     verificationUrl: "https://simpli-web.app.link/e/2AGyGEzu74b",
     image: "/images/certificates/cert-aws-devops.jpg",
-    badgeLabel: "Code: 10469096",
-    description: "CI/CD automation, cloud deployment workflows, containerization, and AWS DevOps practices.",
+  },
+  {
+    title: "Full-Stack Software Development Bootcamp (EASE-QIYAS)",
+    issuer: "Addis Ababa University · World Bank · EDI",
+    date: "May — Oct 2026",
+    image: "/images/certificates/cert-ease-qiyas.jpg",
   },
   {
     title: "Global Chapters — Ethiopia — Data Fundamentals",
@@ -248,67 +251,46 @@ export const certificates: Certificate[] = [
     date: "March 20, 2026",
     verificationUrl: "https://confirm.udacity.com/lp/2ccb661e-544e-41ee-a9d1-4aff6e8ef986",
     image: "/images/certificates/cert-udacity-data.png",
-    badgeLabel: "Global Chapters · Verified",
-    description: "Data analysis, SQL querying, relational datasets, and analytical reporting pipelines.",
+  },
+  {
+    title: "Advanced Digital Skills Hackathon",
+    issuer: "Addis Ababa University Qiyas",
+    date: "October 5, 2026",
+    image: "/images/certificates/cert-aau-hackathon.jpg",
   },
 ];
 
-export const additionalCodingCertificates: Certificate[] = [
-  {
-    title: "EASE-QIYAS Full-Stack Software Development Bootcamp (Web & Mobile)",
-    issuer: "Addis Ababa University · EDI · World Bank",
-    date: "May 2026 — October 2026",
-    image: "/images/certificates/cert-ease-qiyas.jpg",
-    badgeLabel: "Bootcamp Graduate",
-    description:
-      "Intensive theoretical and practical training in Full-Stack Web & Mobile Software Development under the Ministry of Labor and Skills & World Bank EASE-Qiyas initiative.",
-  },
-  {
-    title: "Advanced Digital Skills Hackathon — Participation Certificate",
-    issuer: "Addis Ababa University Qiyas · Ministry of Labor and Skills",
-    date: "October 5, 2026",
-    image: "/images/certificates/cert-aau-hackathon.jpg",
-    badgeLabel: "Hackathon",
-    description:
-      "Showcased creativity, problem-solving, and rapid engineering execution at the AAU Qiyas Advanced Digital Skills Hackathon.",
-  },
-];
+export const additionalCodingCertificates: Certificate[] = [];
 
 export const externalNonCodingCertificates: Certificate[] = [
   {
-    title: "Certificate of Appreciation — Humanitarian & Child Support",
+    title: "Certificate of Appreciation",
     issuer: "Mulu Feker Development & Charity Organization",
     date: "February 20, 2026",
     image: "/images/certificates/cert-mulufiker.jpg",
-    badgeLabel: "Community Leadership",
-    description:
-      "Awarded for selfless dedication and volunteer support advancing opportunities for mothers and children.",
   },
   {
-    title: "10th Batch Certificate of Completion — Worship & Music Ministry",
+    title: "10th Batch Certificate of Completion",
     issuer: "Kingdom Sound Worship Ministry",
-    date: "Sept. 2025 — Aug. 2026",
+    date: "Sept 2025 — Aug 2026",
     image: "/images/certificates/cert-kingdom-sound.jpg",
-    badgeLabel: "11-Month Training",
-    description:
-      "Completed 11 months of dedicated musical and ministry leadership training serving singers and musicians with excellence.",
   },
 ];
 
 export const experiences: Experience[] = [
   {
-    role: "Full Stack Developer & SaaS Developer",
+    role: "Full Stack & SaaS Developer",
     company: "Ezer Nail Salon",
+    logo: "/images/logos/ezer-salon.svg",
     period: "2025 — 2026",
     location: "Remote",
     description:
-      "Architected and built a multi-tenant nail salon booking SaaS platform, handling everything from database schema design to automated deployment.",
-    technologies: ["React", "TypeScript", "Supabase", "Vite", "Bootstrap", "Vercel"],
+      "Built a multi-tenant nail salon booking SaaS platform handling schema design, tenant isolation, and production deployment.",
+    technologies: ["React", "TypeScript", "Supabase", "Vite", "Vercel"],
     achievements: [
-      "Engineered multi-tenant SaaS architecture supporting isolated salon records with zero cross-tenant data leakage.",
-      "Implemented role-based authentication separating Super Admins, Salon Owners, and End Customers.",
-      "Crafted responsive glassmorphism UI with custom CSS animations and mobile-first design.",
-      "Integrated Supabase real-time database, auth, and secure cloud storage.",
+      "Engineered multi-tenant data isolation separating salon schedules, bookings, and loyalty records.",
+      "Implemented role-based access control for Super Admins, Salon Owners, and Customers.",
+      "Integrated Supabase real-time database updates, auth, and cloud storage.",
     ],
     github: "https://github.com/Merdikai/nail-booking-app",
     demo: "https://nail-booking-app-alpha.vercel.app",
@@ -316,46 +298,47 @@ export const experiences: Experience[] = [
   {
     role: "Full Stack Developer",
     company: "Bethel Anfo EECMY Church",
+    logo: "/images/logos/bethel-church.png",
     period: "2026",
     location: "Addis Ababa, Ethiopia",
     description:
-      "Designed and developed a comprehensive church management web application with role-based dashboards, team management, and bilingual support.",
-    technologies: ["React", "TypeScript", "Supabase", "Vite", "i18next", "CSS3", "Vercel"],
+      "Developed a bilingual church administration web application with role-based dashboards and member workflows.",
+    technologies: ["React", "TypeScript", "Supabase", "i18next", "Vercel"],
     achievements: [
-      "Built a full-featured church management platform with 25+ pages serving 3 user roles.",
-      "Implemented semi-bilingual support (English/Amharic) with persistent language preference and 100+ translation keys.",
-      "Created prayer request system with public/private visibility, announcement feeds, and event timelines.",
-      "Deployed on Vercel with CI/CD pipeline, environment variables, and production-grade error handling.",
+      "Delivered 25+ application views across 3 user roles backed by PostgreSQL RLS.",
+      "Implemented persistent English and Amharic localization across 100+ UI strings.",
+      "Built announcement feeds, event timelines, and prayer request workflows.",
     ],
     github: "https://github.com/Merdikai/church-management",
     demo: "https://church-management-wqyb.vercel.app",
   },
   {
     role: "Freelance Web Developer",
-    company: "Self-Employed",
+    company: "Independent Practice",
+    logo: "/images/logos/freelance-merdi.png",
     period: "2025 — Present",
     location: "Remote",
     description:
-      "Delivered custom websites for businesses and clients, handling end-to-end design, secure backend development, and performance optimization.",
-    technologies: ["React", "PHP", "MySQL", "TypeScript", "Supabase", "Vercel"],
+      "Delivered custom web applications for local and remote clients across frontend interfaces and SQL backends.",
+    technologies: ["React", "TypeScript", "PHP", "MySQL", "Supabase"],
     achievements: [
-      "Built responsive, accessible web applications increasing client conversion rates.",
-      "Implemented robust database encryption and password hashing standards.",
+      "Built responsive client applications focused on reliability, speed, and accessibility.",
+      "Enforced input validation, password hashing, and parameterized database queries.",
     ],
     github: "https://github.com/Merdikai",
   },
   {
     role: "Software Engineering Intern",
     company: "PEDS — Professional Electronic Data Systems PLC",
+    logo: "/images/logos/peds-logo-retina.png",
     period: "06/2025 — 01/2026",
     location: "Addis Ababa, Ethiopia",
     description:
-      "Supported enterprise client projects, focusing on modernizing legacy systems, database tuning, and third-party API integration.",
+      "Supported enterprise software delivery, database tuning, and API integration initiatives for client systems.",
     technologies: ["Java", "MySQL", "REST APIs"],
     achievements: [
-      "Supported enterprise business process modernization and data migration initiatives.",
-      "Contributed to software implementation, testing, and system integration tasks.",
-      "Delivered technical support and troubleshooting assistance for client teams.",
+      "Assisted enterprise business process modernization and relational data migration.",
+      "Contributed to software implementation, integration testing, and client system debugging.",
     ],
     github: "https://github.com/Merdikai",
   },
@@ -367,14 +350,14 @@ export const educationData: EducationItem[] = [
     school: "St. Mary's University College",
     period: "2022 — 2026",
     location: "Addis Ababa, Ethiopia",
-    note: "Focused on core algorithms, object-oriented software engineering, database systems, network security, and scalable software design.",
+    note: "Core algorithms, object-oriented engineering, relational database systems, and network security.",
   },
   {
-    degree: "Advanced Full-Stack Engineering",
+    degree: "Full-Stack Engineering",
     school: "Addis Ababa University (Qiyas)",
-    period: "2026 — Present",
+    period: "2026",
     location: "Addis Ababa, Ethiopia",
-    note: "Advanced practical curriculum concentrating on production software architectures, cloud scalability, and modern engineering design patterns.",
+    note: "Full-stack software engineering, clean service architecture, and production web & mobile systems.",
   },
 ];
 
@@ -382,25 +365,25 @@ export const servicesData: ServiceItem[] = [
   {
     num: "01",
     title: "Full-Stack Web Engineering",
-    desc: "Developing fast, responsive, modern web applications utilizing React, TypeScript, Vite, Supabase, and Next-level architectures.",
+    desc: "Fast, maintainable web applications built with React, TypeScript, Angular, and SQL/Supabase backends.",
     iconKey: "web",
   },
   {
     num: "02",
     title: "Multi-Tenant SaaS Systems",
-    desc: "Architecting cloud-native SaaS platforms with strict tenant data isolation, billing workflows, and automated onboarding.",
+    desc: "Structured SaaS architectures with tenant isolation, role-based access, and clean onboarding flows.",
     iconKey: "saas",
   },
   {
     num: "03",
     title: "Secure Backend & APIs",
-    desc: "Building resilient RESTful endpoints, SQL database design, Row Level Security (RLS), and authentication pipelines.",
+    desc: "RESTful API design, ASP.NET Core / Node services, SQL schema modeling, and Row Level Security.",
     iconKey: "security",
   },
   {
     num: "04",
     title: "Cross-Platform Mobile Apps",
-    desc: "Building accessible mobile experiences for Android and iOS using Flutter, component reusability, and offline syncing.",
+    desc: "Clean mobile interfaces for Android and iOS using Flutter, reusable widgets, and reliable state sync.",
     iconKey: "mobile",
   },
 ];
@@ -410,7 +393,7 @@ export const skills: Skill[] = [
     category: "Frontend Engineering",
     percentage: 88,
     color: "#38bdf8",
-    tools: ["React", "TypeScript", "Angular", "Vite", "Bootstrap", "Tailwind CSS", "HTML5", "Next.js (exploring)"],
+    tools: ["React", "TypeScript", "Angular", "Next.js", "Vite", "Tailwind CSS", "HTML5"],
   },
   {
     category: "Backend & Systems",
@@ -420,15 +403,15 @@ export const skills: Skill[] = [
   },
   {
     category: "Mobile Application Development",
-    percentage: 70,
+    percentage: 72,
     color: "#34d399",
-    tools: ["Flutter (learning)", "Android Basics"],
+    tools: ["Flutter", "Android Studio", "Mobile UI Design", "Offline Storage"],
   },
   {
-    category: "DevOps & Cloud Architecture",
-    percentage: 65,
-    color: "#c084fc",
-    tools: ["Git & GitHub Actions", "Supabase Cloud", "Vercel", "AWS (learning)"],
+    category: "Cloud & DevOps",
+    percentage: 68,
+    color: "#a78bfa",
+    tools: ["Git", "GitHub Actions", "AWS", "Vercel", "Supabase Cloud"],
   },
 ];
 
