@@ -4,7 +4,10 @@ export interface Certificate {
   title: string;
   issuer: string;
   date: string;
-  verificationUrl: string;
+  verificationUrl?: string;
+  image: string;
+  badgeLabel?: string;
+  description?: string;
 }
 
 export interface Experience {
@@ -224,20 +227,71 @@ export const certificates: Certificate[] = [
   {
     title: "Programming Fundamentals Nanodegree",
     issuer: "Udacity",
-    date: "March 2026",
+    date: "March 13, 2026",
     verificationUrl: "https://www.udacity.com/certificate/e/e4923d28-1e3f-11f1-9565-cfb6fd9b9a45",
+    image: "/images/certificates/cert-udacity-prog.png",
+    badgeLabel: "Nanodegree · Verified",
+    description: "Core programming foundations, algorithmic problem solving, Python, and web engineering.",
   },
   {
     title: "Fundamentals of DevOps On AWS",
-    issuer: "Simplilearn",
+    issuer: "Simplilearn · AWS",
     date: "July 14, 2026",
     verificationUrl: "https://simpli-web.app.link/e/2AGyGEzu74b",
+    image: "/images/certificates/cert-aws-devops.jpg",
+    badgeLabel: "Code: 10469096",
+    description: "CI/CD automation, cloud deployment workflows, containerization, and AWS DevOps practices.",
   },
   {
     title: "Global Chapters — Ethiopia — Data Fundamentals",
     issuer: "Udacity",
     date: "March 20, 2026",
     verificationUrl: "https://confirm.udacity.com/lp/2ccb661e-544e-41ee-a9d1-4aff6e8ef986",
+    image: "/images/certificates/cert-udacity-data.png",
+    badgeLabel: "Global Chapters · Verified",
+    description: "Data analysis, SQL querying, relational datasets, and analytical reporting pipelines.",
+  },
+];
+
+export const additionalCodingCertificates: Certificate[] = [
+  {
+    title: "EASE-QIYAS Full-Stack Software Development Bootcamp (Web & Mobile)",
+    issuer: "Addis Ababa University · EDI · World Bank",
+    date: "May 2026 — October 2026",
+    image: "/images/certificates/cert-ease-qiyas.jpg",
+    badgeLabel: "Bootcamp Graduate",
+    description:
+      "Intensive theoretical and practical training in Full-Stack Web & Mobile Software Development under the Ministry of Labor and Skills & World Bank EASE-Qiyas initiative.",
+  },
+  {
+    title: "Advanced Digital Skills Hackathon — Participation Certificate",
+    issuer: "Addis Ababa University Qiyas · Ministry of Labor and Skills",
+    date: "October 5, 2026",
+    image: "/images/certificates/cert-aau-hackathon.jpg",
+    badgeLabel: "Hackathon",
+    description:
+      "Showcased creativity, problem-solving, and rapid engineering execution at the AAU Qiyas Advanced Digital Skills Hackathon.",
+  },
+];
+
+export const externalNonCodingCertificates: Certificate[] = [
+  {
+    title: "Certificate of Appreciation — Humanitarian & Child Support",
+    issuer: "Mulu Feker Development & Charity Organization",
+    date: "February 20, 2026",
+    image: "/images/certificates/cert-mulufiker.jpg",
+    badgeLabel: "Community Leadership",
+    description:
+      "Awarded for selfless dedication and volunteer support advancing opportunities for mothers and children.",
+  },
+  {
+    title: "10th Batch Certificate of Completion — Worship & Music Ministry",
+    issuer: "Kingdom Sound Worship Ministry",
+    date: "Sept. 2025 — Aug. 2026",
+    image: "/images/certificates/cert-kingdom-sound.jpg",
+    badgeLabel: "11-Month Training",
+    description:
+      "Completed 11 months of dedicated musical and ministry leadership training serving singers and musicians with excellence.",
   },
 ];
 
