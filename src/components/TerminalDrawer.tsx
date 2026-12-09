@@ -118,8 +118,8 @@ export const TerminalDrawer: React.FC<TerminalDrawerProps> = ({
             <div className="term-skills-output">
               <p><strong>[FRONTEND]</strong> React, TypeScript, Vite, Tailwind CSS, HTML5, CSS3</p>
               <p><strong>[BACKEND]</strong> Node.js, C#, .NET Core, Supabase, PHP, Java, MySQL, REST APIs</p>
-              <p><strong>[MOBILE]</strong> React Native, Flutter (learning), Android Basics</p>
-              <p><strong>[DEVOPS]</strong> Git, GitHub Actions, Vercel, Supabase, AWS (learning)</p>
+              <p><strong>[MOBILE]</strong> Flutter, Android, Mobile UI, Offline Storage</p>
+              <p><strong>[CLOUD &amp; DEVOPS]</strong> Git, GitHub Actions, AWS, Vercel, Supabase Cloud</p>
             </div>
           ),
         });
@@ -166,9 +166,9 @@ export const TerminalDrawer: React.FC<TerminalDrawerProps> = ({
               <p><strong>[COMPUTER SCIENCE &amp; CODING — 5 CREDENTIALS]</strong></p>
               <p>1. <strong>Programming Fundamentals Nanodegree</strong> — Udacity (Mar 2026)</p>
               <p>2. <strong>Fundamentals of DevOps On AWS</strong> — Simplilearn | AWS (Jul 2026)</p>
-              <p>3. <strong>Data Fundamentals</strong> — Udacity Global Chapters Ethiopia (Mar 2026)</p>
-              <p>4. <strong>EASE-QIYAS Full-Stack Software Development Bootcamp</strong> — 6 Months (Oct 2026)</p>
-              <p>5. <strong>Advanced Digital Skills Hackathon</strong> — AAU Qiyas · World Bank · EDI (Oct 2026)</p>
+              <p>3. <strong>Full-Stack Software Development Bootcamp (EASE-QIYAS)</strong> — AAU · World Bank (Oct 2026)</p>
+              <p>4. <strong>Global Chapters — Ethiopia — Data Fundamentals</strong> — Udacity (Mar 2026)</p>
+              <p>5. <strong>Advanced Digital Skills Hackathon</strong> — AAU Qiyas (Oct 2026)</p>
               <p style={{ marginTop: 6 }}><strong>[EXTERNAL NON-CODING CREDENTIALS — 2 CREDENTIALS]</strong></p>
               <p>6. <strong>Certificate of Appreciation</strong> — Mulu Fiker Development &amp; Charity Org. (Feb 2026)</p>
               <p>7. <strong>10th Batch Certificate of Completion</strong> — Kingdom Sound Worship Ministry (2025—2026)</p>
