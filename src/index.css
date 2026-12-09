@@ -7,12 +7,15 @@
 @import "./darkTheme.css";
 
 :root {
-  /* Core palette — Clean, luminous, modern light mode */
+  color-scheme: light dark;
+  /* Core palette — Clean architectural surface */
   --bg-deep:       #f8fafc;
   --bg-base:       #f1f5f9;
   --bg-surface:    #ffffff;
   --bg-raised:     #ffffff;
-  --bg-glass:      rgba(255, 255, 255, 0.85);
+  --bg-glass:      rgba(255, 255, 255, 0.88);
+  --container-max: 1200px;
+  --header-height: 72px;
 
   --border-subtle: rgba(15, 23, 42, 0.08);
   --border-muted:  rgba(15, 23, 42, 0.14);
@@ -69,6 +72,7 @@
 
 html {
   scroll-behavior: smooth;
+  scroll-padding-top: 84px;
   font-size: 16px;
 }
 
@@ -76,20 +80,28 @@ body {
   font-family: var(--font-body);
   background: var(--bg-deep);
   color: var(--text-primary);
-  overflow-x: hidden;
+  overflow-x: clip;
   line-height: 1.6;
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
 }
 
-/* Scrollbar — Crisp light style */
-::-webkit-scrollbar { width: 7px; }
-::-webkit-scrollbar-track { background: #f1f5f9; }
-::-webkit-scrollbar-thumb {
-  background: #cbd5e1;
-  border-radius: 6px;
+/* Scrollbar — Standard contrast-aware scrollbar-color + legacy WebKit fallback */
+:root {
+  --sb-track: light-dark(#f1f5f9, #090e17);
+  --sb-thumb: light-dark(#94a3b8, #334155);
+  scrollbar-color: var(--sb-thumb) var(--sb-track);
 }
-::-webkit-scrollbar-thumb:hover { background: #94a3b8; }
+
+@supports not (scrollbar-color: auto) {
+  ::-webkit-scrollbar { width: 8px; height: 8px; }
+  ::-webkit-scrollbar-track { background: #f1f5f9; }
+  ::-webkit-scrollbar-thumb {
+    background: #94a3b8;
+    border-radius: 6px;
+  }
+  ::-webkit-scrollbar-thumb:hover { background: #64748b; }
+}
 
 /* Selection */
 ::selection {
