@@ -744,119 +744,104 @@ const Portfolio: React.FC = () => {
 
         {/* ── EDUCATION SECTION ── */}
         <section id="education" className="section reveal">
-          <div className="section-header-row">
+          <div className="section-header-row clean-header">
             <div>
-              <span className="section-label">Academic Foundations</span>
               <h2 className="section-title">Academic <em>Education</em></h2>
             </div>
-            <span className="section-index-tag">[07] Education</span>
           </div>
 
           <div className="education-grid">
             {educationData.map((edu, idx) => (
-              <TiltCard key={idx} maxTilt={6} scale={1.01} className="education-card-tilt">
-                <div className="education-card">
-                  <div className="education-icon-box">
-                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5" width="28" height="28">
-                      <path d="M22 10v6M2 10l10-5 10 5-10 5z" />
-                      <path d="M6 12v5c0 2 3 3 6 3s6-1 6-3v-5" />
-                    </svg>
-                  </div>
-                  <div>
-                    <h3 className="education-degree">{edu.degree}</h3>
-                    <p className="education-school">{edu.school}</p>
-                    <div className="education-meta">
-                      <span>{edu.period}</span>
-                      <span>{edu.location}</span>
-                    </div>
-                    <p className="education-note">{edu.note}</p>
-                  </div>
+              <div key={idx} className="education-card clean-edu-card">
+                <div className="education-icon-box">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5" width="24" height="24" aria-hidden="true">
+                    <path d="M22 10v6M2 10l10-5 10 5-10 5z" />
+                    <path d="M6 12v5c0 2 3 3 6 3s6-1 6-3v-5" />
+                  </svg>
                 </div>
-              </TiltCard>
+                <div>
+                  <h3 className="education-degree">{edu.degree}</h3>
+                  <p className="education-school">{edu.school}</p>
+                  <div className="education-meta">
+                    <span>{edu.period}</span>
+                    <span>{edu.location}</span>
+                  </div>
+                  <p className="education-note">{edu.note}</p>
+                </div>
+              </div>
             ))}
           </div>
         </section>
 
-        {/* ── VERIFIED REVIEWS SECTION (Video Frame 00:07 — [08] Testimonials) ── */}
+        {/* ── VERIFIED REVIEWS SECTION ── */}
         <section id="testimonials" className="section reveal">
-          <div className="section-header-row">
+          <div className="section-header-row clean-header">
             <div>
-              <span className="section-label">Verified Proof</span>
               <h2 className="section-title">
-                Verified <em>Reviews</em> <span className="reviews-score-cyan">(5.0/5.0)</span>{" "}
-                <span className="review-stars-gold">★★★★★</span>
+                Client <em>Reviews</em> <span className="reviews-score-cyan">(5.0/5.0)</span>
               </h2>
             </div>
-            <div className="section-header-right-group">
-              <button
-                type="button"
-                className="btn-leave-review"
-                onClick={() => {
-                  sounds.playClick();
-                  setIsReviewModalOpen(true);
-                }}
-              >
-                <span className="btn-star-icon">★</span> Leave a Review
-              </button>
-              <span className="section-index-tag">[08] Testimonials</span>
-            </div>
+            <button
+              type="button"
+              className="btn-leave-review"
+              onClick={() => {
+                sounds.playClick();
+                setIsReviewModalOpen(true);
+              }}
+            >
+              <span className="btn-star-icon">★</span> Leave a Review
+            </button>
           </div>
 
           <div className="testimonials-grid">
             {reviews.map((t) => (
-              <TiltCard key={t.id} maxTilt={6} scale={1.012} className="testimonial-card-tilt">
-                <div className="testimonial-card">
-                  <div className="testimonial-author" style={{ marginBottom: 14 }}>
-                    <div className="author-avatar-wrap">
-                      <img
-                        src={t.avatar}
-                        alt={t.name}
-                        className="author-avatar-img"
-                        onError={(e) => {
-                          (e.target as HTMLElement).style.display = "none";
-                          const parent = (e.target as HTMLElement).parentElement;
-                          if (parent) {
-                            parent.classList.add("avatar-fallback");
-                            parent.innerText = t.name.charAt(0);
-                          }
-                        }}
-                      />
-                      <span className="author-verified-badge" title="Verified Client">✓</span>
-                    </div>
-                    <div className="author-details">
-                      <h4 className="author-name">{t.name}</h4>
-                      <div className="testimonial-stars" style={{ margin: "2px 0" }}>
-                        {Array.from({ length: t.rating }).map((_, s) => (
-                          <span key={s} className="star-icon">★</span>
-                        ))}
-                        <span className="verified-review-sub">5.0 Verified Review</span>
-                      </div>
-                      <p className="author-org">{t.role} · {t.organization}</p>
+              <div key={t.id} className="testimonial-card clean-review-card">
+                <div className="testimonial-author" style={{ marginBottom: 12 }}>
+                  <div className="author-avatar-wrap">
+                    <img
+                      src={t.avatar}
+                      alt={t.name}
+                      className="author-avatar-img"
+                      onError={(e) => {
+                        (e.target as HTMLElement).style.display = "none";
+                        const parent = (e.target as HTMLElement).parentElement;
+                        if (parent) {
+                          parent.classList.add("avatar-fallback");
+                          parent.innerText = t.name.charAt(0);
+                        }
+                      }}
+                    />
+                  </div>
+                  <div className="author-details">
+                    <h4 className="author-name">{t.name}</h4>
+                    <p className="author-org">{t.role} · {t.organization}</p>
+                    <div className="testimonial-stars" style={{ margin: "2px 0" }}>
+                      {Array.from({ length: t.rating }).map((_, s) => (
+                        <span key={s} className="star-icon">★</span>
+                      ))}
                     </div>
                   </div>
-
-                  <p className="testimonial-content">"{t.content}"</p>
-
-                  {t.verifiedProject && (
-                    <div className="testimonial-project-pill" style={{ marginTop: 12 }}>
-                      <span className="project-pill-label">Project:</span>
-                      <span className="project-pill-title">{t.verifiedProject}</span>
-                    </div>
-                  )}
                 </div>
-              </TiltCard>
+
+                <p className="testimonial-content">"{t.content}"</p>
+
+                {t.verifiedProject && (
+                  <div className="testimonial-project-pill" style={{ marginTop: 12 }}>
+                    <span className="project-pill-label">Project:</span>
+                    <span className="project-pill-title">{t.verifiedProject}</span>
+                  </div>
+                )}
+              </div>
             ))}
           </div>
         </section>
 
-        {/* ── LET'S CONNECT SECTION (Video Frame 00:08–00:09 — [09] Contact Hub) ── */}
+        {/* ── LET'S CONNECT SECTION ── */}
         <section id="contact" className="section reveal">
-          <div className="section-header-row">
+          <div className="section-header-row clean-header">
             <div>
-              <span className="section-label">Direct Transmission</span>
               <h2 className="section-title">Let's <em>Connect</em></h2>
             </div>
-            <span className="section-index-tag">[09] Let's Connect</span>
           </div>
 
           <div className="contact-hero-split">
