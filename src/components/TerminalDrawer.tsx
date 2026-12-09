@@ -81,9 +81,10 @@ export const TerminalDrawer: React.FC<TerminalDrawerProps> = ({
               <div><strong>skills</strong> - Technical proficiency breakdown</div>
               <div><strong>projects</strong> - Selected engineering projects</div>
               <div><strong>experience</strong> - Career timeline & companies</div>
+              <div><strong>certs</strong> - View CS & external certificates</div>
               <div><strong>contact</strong> - Reach out via Email or Telegram</div>
               <div><strong>inquiries</strong> - View stored contact form messages</div>
-              <div><strong>theme &lt;name&gt;</strong> - Switch palette (indigo, azure, violet, emerald)</div>
+              <div><strong>theme &lt;name&gt;</strong> - Switch palette (indigo, azure, violet, emerald, gold)</div>
               <div><strong>sudo hire</strong> - Authorize immediate contract!</div>
               <div><strong>matrix</strong> - Run cyber digital cascade</div>
               <div><strong>clear</strong> - Clear console output</div>
@@ -135,6 +136,7 @@ export const TerminalDrawer: React.FC<TerminalDrawerProps> = ({
               <p>3. <strong>Nail Booking App</strong> [React, TS, Supabase] - Multi-tenant SaaS booking platform</p>
               <p>4. <strong>HIDS — Hospital Information Dissemination System</strong> [PHP, MySQL, Security] - Healthcare alert & dispatch portal</p>
               <p>5. <strong>Training Management System (TMS)</strong> [C#, ASP.NET Core, Angular] - Institutional curriculum & certifications</p>
+              <p>6. <strong>CivicAI</strong> [React, TypeScript, AI Workflow] - Intelligent civic services platform</p>
             </div>
           ),
         });
@@ -149,6 +151,27 @@ export const TerminalDrawer: React.FC<TerminalDrawerProps> = ({
               <p>💼 <strong>Ezer Nail Salon</strong> (2025—2026) · Full Stack &amp; SaaS Developer</p>
               <p>💼 <strong>Bethel Anfo EECMY Church</strong> (2026) · Full Stack Developer</p>
               <p>💼 <strong>PEDS PLC</strong> (06/2025—01/2026) · Software Engineering Intern</p>
+            </div>
+          ),
+        });
+        break;
+
+      case "certs":
+      case "certificates":
+        newLogs.push({
+          id: String(Date.now() + 1),
+          type: "output",
+          text: (
+            <div className="term-projects-output">
+              <p><strong>[COMPUTER SCIENCE &amp; CODING — 5 CREDENTIALS]</strong></p>
+              <p>1. <strong>Programming Fundamentals Nanodegree</strong> — Udacity (Mar 2026)</p>
+              <p>2. <strong>Fundamentals of DevOps On AWS</strong> — Simplilearn | AWS (Jul 2026)</p>
+              <p>3. <strong>Data Fundamentals</strong> — Udacity Global Chapters Ethiopia (Mar 2026)</p>
+              <p>4. <strong>EASE-QIYAS Full-Stack Software Development Bootcamp</strong> — 6 Months (Oct 2026)</p>
+              <p>5. <strong>Advanced Digital Skills Hackathon</strong> — AAU Qiyas · World Bank · EDI (Oct 2026)</p>
+              <p style={{ marginTop: 6 }}><strong>[EXTERNAL NON-CODING CREDENTIALS — 2 CREDENTIALS]</strong></p>
+              <p>6. <strong>Certificate of Appreciation</strong> — Mulu Fiker Development &amp; Charity Org. (Feb 2026)</p>
+              <p>7. <strong>10th Batch Certificate of Completion</strong> — Kingdom Sound Worship Ministry (2025—2026)</p>
             </div>
           ),
         });
