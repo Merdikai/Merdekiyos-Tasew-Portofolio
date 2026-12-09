@@ -45,7 +45,7 @@ const Landing: React.FC = () => {
       const progress = step / steps;
       setYears(Math.min(1, Math.round(progress * 1)));
       setProjects(Math.round(progress * 5));
-      setCerts(Math.round(progress * 3));
+      setCerts(Math.round(progress * 5));
 
       if (step >= steps) clearInterval(timer);
     }, stepTime);
