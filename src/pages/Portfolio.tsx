@@ -1,4 +1,5 @@
 import React, { useEffect, useState, useMemo } from "react";
+import { Link } from "react-router-dom";
 import { motion, useReducedMotion } from "framer-motion";
 import Header from "../components/Header";
 import Footer from "../components/Footer";
@@ -12,13 +13,11 @@ import HoloPortraitFrame from "../components/HoloPortraitFrame";
 import EarthGlobeCanvas from "../components/EarthGlobeCanvas";
 import TechSphere3D from "../components/TechSphere3D";
 import ServiceIso3D from "../components/ServiceIso3D";
-import ExperienceChip3D from "../components/ExperienceChip3D";
 import { toggleThemeMode, getSavedMode, type ThemeMode } from "../utils/theme";
 import { sounds } from "../utils/soundEffects";
 import {
   projectsData,
   certificates,
-  additionalCodingCertificates,
   externalNonCodingCertificates,
   experiences,
   educationData,
@@ -32,54 +31,8 @@ import "./Portfolio.css";
 import "../videoMatch.css";
 
 const getAccentHex = (): string => {
-  if (typeof window === "undefined") return "#67e8f9";
-  return getComputedStyle(document.documentElement).getPropertyValue("--gold").trim() || "#67e8f9";
-};
-
-const renderCertBadge = (idx: number) => {
-  if (idx === 0) {
-    return (
-      <svg viewBox="0 0 48 48" width="44" height="44" className="cert-3d-badge">
-        <defs>
-          <linearGradient id="cBlue" x1="0" y1="0" x2="1" y2="1">
-            <stop offset="0%" stopColor="#93c5fd" />
-            <stop offset="100%" stopColor="#2563eb" />
-          </linearGradient>
-        </defs>
-        <path d="M16 28L12 44L24 38L36 44L32 28" fill="#1d4ed8" opacity="0.85" />
-        <circle cx="24" cy="20" r="14" fill="url(#cBlue)" stroke="#dbeafe" strokeWidth="1.5" />
-        <path d="M18 20.5L22 24.5L30.5 16" fill="none" stroke="#ffffff" strokeWidth="2.8" strokeLinecap="round" strokeLinejoin="round" />
-      </svg>
-    );
-  }
-  if (idx === 1) {
-    return (
-      <svg viewBox="0 0 48 48" width="44" height="44" className="cert-3d-badge">
-        <defs>
-          <linearGradient id="cIndigo" x1="0" y1="0" x2="1" y2="1">
-            <stop offset="0%" stopColor="#a5b4fc" />
-            <stop offset="100%" stopColor="#4338ca" />
-          </linearGradient>
-        </defs>
-        <path d="M24 4L8 10.5V22.5C8 33 14.8 41.2 24 44.5C33.2 41.2 40 33 40 22.5V10.5L24 4Z" fill="url(#cIndigo)" stroke="#e0e7ff" strokeWidth="1.5" />
-        <path d="M17.5 23.5L21.8 27.8L31 18.5" fill="none" stroke="#ffffff" strokeWidth="2.8" strokeLinecap="round" strokeLinejoin="round" />
-      </svg>
-    );
-  }
-  return (
-    <svg viewBox="0 0 48 48" width="44" height="44" className="cert-3d-badge">
-      <defs>
-        <linearGradient id="cGold" x1="0" y1="0" x2="1" y2="1">
-          <stop offset="0%" stopColor="#fde68a" />
-          <stop offset="100%" stopColor="#d97706" />
-        </linearGradient>
-      </defs>
-      <path d="M24 5L9 11V23C9 33 15.5 40.8 24 44C32.5 40.8 39 33 39 23V11L24 5Z" fill="url(#cGold)" stroke="#fef3c7" strokeWidth="1.5" />
-      <rect x="17" y="17" width="14" height="11" rx="2" fill="#ffffff" opacity="0.92" />
-      <line x1="20" y1="21" x2="28" y2="21" stroke="#b45309" strokeWidth="2" />
-      <line x1="20" y1="24.5" x2="26" y2="24.5" stroke="#b45309" strokeWidth="2" />
-    </svg>
-  );
+  if (typeof window === "undefined") return "#4f46e5";
+  return getComputedStyle(document.documentElement).getPropertyValue("--gold").trim() || "#4f46e5";
 };
 
 const Portfolio: React.FC = () => {
@@ -268,20 +221,23 @@ const Portfolio: React.FC = () => {
       {/* ── Three.js / React Three Fiber 3D Interactive WebGL Engine Background ── */}
       <ThreeBackground initialMode="nebula" showControls={true} />
 
-      {/* ── Minimalist Video-Matched Header ── */}
+      {/* ── Sticky Full-Width Navigation ── */}
       <Header logoText="MT" onOpenTerminal={() => setIsTerminalOpen(true)} />
 
       <main className="main-content">
-        {/* ── HERO SECTION (frame_01.jpg) ── */}
+        {/* ── HERO SECTION ── */}
         <section id="home" className="hero-section reveal in-view">
           <div className="hero-split-grid">
             <motion.div
               className="hero-inner"
-              initial={shouldReduceMotion ? false : { opacity: 0, y: 18 }}
+              initial={shouldReduceMotion ? false : { opacity: 0, y: 16 }}
               animate={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.6, ease: [0.22, 1, 0.36, 1] }}
+              transition={{ duration: 0.55, ease: [0.22, 1, 0.36, 1] }}
             >
-              <div className="hero-eyebrow-pill">FULL-STACK ARCHITECT · PORTFOLIO</div>
+              <div className="hero-badge">
+                <span className="hero-badge-dot" />
+                <span>Available for Software Engineering Roles</span>
+              </div>
 
               <h1 className="hero-name">
                 Merdekiyos<br />
@@ -290,11 +246,6 @@ const Portfolio: React.FC = () => {
 
               <div className="hero-subtitle-row">
                 <span className="hero-subtitle">Full-Stack &amp; Software Engineer</span>
-              </div>
-
-              <div className="hero-badge">
-                <span className="hero-badge-dot" />
-                <span>Available for High-Impact Roles</span>
               </div>
 
               <div className="hero-stats">
@@ -307,14 +258,14 @@ const Portfolio: React.FC = () => {
                   <span className="hero-stat-label">Production Apps</span>
                 </div>
                 <div className="hero-stat-box">
-                  <span className="hero-stat-num">5+</span>
-                  <span className="hero-stat-label">Certifications</span>
+                  <span className="hero-stat-num">{certificates.length}</span>
+                  <span className="hero-stat-label">CS Certifications</span>
                 </div>
               </div>
 
               <p className="hero-description">
-                Architecting secure, scalable full-stack web applications, SaaS platforms, and
-                resilient backend architectures with modern technologies.
+                Building secure, maintainable web applications, multi-tenant SaaS platforms,
+                and SQL-backed REST APIs with modern TypeScript, React, and ASP.NET Core.
               </p>
 
               <div className="hero-actions">
@@ -383,46 +334,40 @@ const Portfolio: React.FC = () => {
 
         {/* ── PROFILE SECTION ── */}
         <section id="profile" className="section reveal">
-          <div className="section-header">
-            <span className="section-label">Engineering Philosophy</span>
-            <h2 className="section-title">Developer <em>Profile</em></h2>
-            <div className="section-rule" />
+          <div className="section-header-row clean-header">
+            <div>
+              <h2 className="section-title">About <em>Me</em></h2>
+            </div>
           </div>
 
-          <TiltCard maxTilt={6} scale={1.008} className="profile-tilt-wrap">
-            <div className="profile-glass">
-              <span className="profile-quote-mark">"</span>
-              <p className="profile-text">
-                I am a <strong>Full Stack &amp; Software Engineer</strong> driven by architecting
-                bulletproof, scalable web and mobile software. My approach focuses on rigorous
-                data security, modular architectures, performance tuning, and delivering
-                solutions that solve real-world operational problems.
-              </p>
-              <div className="profile-tags">
-                {[
-                  "Security-First Architecture",
-                  "SaaS Multi-Tenancy",
-                  "Clean Code & SOLID",
-                  "API Design & Integration",
-                  "Relational & Real-Time Databases",
-                ].map((tag) => (
-                  <span key={tag} className="profile-tag">
-                    {tag}
-                  </span>
-                ))}
-              </div>
+          <div className="profile-glass clean-profile-card">
+            <p className="profile-text">
+              I am a <strong>Full-Stack &amp; Software Engineer</strong> focused on building
+              reliable web, mobile, and SaaS systems with strong data security, clean
+              layered architecture, and maintainable relational databases.
+            </p>
+            <div className="profile-tags">
+              {[
+                "Clean Architecture",
+                "SaaS Multi-Tenancy",
+                "Row-Level Security",
+                "REST APIs",
+                "PostgreSQL & Supabase",
+              ].map((tag) => (
+                <span key={tag} className="profile-tag">
+                  {tag}
+                </span>
+              ))}
             </div>
-          </TiltCard>
+          </div>
         </section>
 
-        {/* ── SERVICES SECTION (Video Frame 00:01–00:02 — [01] Core Services + 3D Iso Pedestals) ── */}
+        {/* ── SERVICES SECTION ── */}
         <section id="services" className="section reveal">
-          <div className="section-header-row">
+          <div className="section-header-row clean-header">
             <div>
-              <span className="section-label">Specializations</span>
-              <h2 className="section-title">My <em>Services</em></h2>
+              <h2 className="section-title">Core <em>Services</em></h2>
             </div>
-            <span className="section-index-tag">[01] Core Services</span>
           </div>
 
           <div className="services-grid video-services-4col">
