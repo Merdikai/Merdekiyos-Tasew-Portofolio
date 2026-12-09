@@ -5,15 +5,16 @@
    =================================================== */
 
 [data-theme="dark"] {
-  /* Core Dark Palette */
-  --bg-deep:        #080c14;
-  --bg-base:        #0c111e;
-  --bg-surface:     #111827;
-  --bg-raised:      #1a2234;
-  --bg-glass:       rgba(13, 19, 34, 0.85);
+  color-scheme: dark;
+  /* Core Dark Palette — Architectural Obsidian Slate */
+  --bg-deep:        #070b12;
+  --bg-base:        #0c121e;
+  --bg-surface:     #111927;
+  --bg-raised:      #182234;
+  --bg-glass:       rgba(14, 21, 34, 0.86);
 
-  --border-subtle:  rgba(255, 255, 255, 0.08);
-  --border-muted:   rgba(255, 255, 255, 0.14);
+  --border-subtle:  rgba(148, 163, 184, 0.14);
+  --border-muted:   rgba(148, 163, 184, 0.24);
 
   --text-primary:   #f8fafc;
   --text-secondary: #cbd5e1;
@@ -26,22 +27,28 @@
   --shadow-xl:  0 20px 25px -5px rgba(0, 0, 0, 0.7), 0 8px 10px -6px rgba(0, 0, 0, 0.5);
 }
 
+[data-theme="light"] {
+  color-scheme: light;
+}
+
 /* ── Global Elements in Dark Mode ── */
 [data-theme="dark"] body {
-  background: #080c14;
+  background: #070b12;
   color: #f8fafc;
 }
 
-[data-theme="dark"] ::-webkit-scrollbar-track {
-  background: #080c14;
-}
+@supports not (scrollbar-color: auto) {
+  [data-theme="dark"] ::-webkit-scrollbar-track {
+    background: #070b12;
+  }
 
-[data-theme="dark"] ::-webkit-scrollbar-thumb {
-  background: #1e293b;
-}
+  [data-theme="dark"] ::-webkit-scrollbar-thumb {
+    background: #334155;
+  }
 
-[data-theme="dark"] ::-webkit-scrollbar-thumb:hover {
-  background: #334155;
+  [data-theme="dark"] ::-webkit-scrollbar-thumb:hover {
+    background: #475569;
+  }
 }
 
 [data-theme="dark"] ::selection {
