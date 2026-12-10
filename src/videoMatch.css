@@ -95,6 +95,41 @@ section[id] {
     inset 0 1px 0 rgba(255, 255, 255, 0.12) !important;
 }
 
+[data-theme="light"] .landing-card,
+[data-theme="light"] .profile-glass,
+[data-theme="light"] .service-card,
+[data-theme="light"] .skill-card,
+[data-theme="light"] .project-card,
+[data-theme="light"] .testimonial-card,
+[data-theme="light"] .timeline-body,
+[data-theme="light"] .education-card,
+[data-theme="light"] .cert-card,
+[data-theme="light"] .contact-card,
+[data-theme="light"] .contact-form-card,
+[data-theme="light"] .contact-form-container,
+[data-theme="light"] .reviews-stats-bar,
+[data-theme="light"] .video-exp-card,
+[data-theme="light"] .video-skill-meter,
+[data-theme="light"] .stack-column-card,
+[data-theme="light"] .external-creds-banner {
+  background: rgba(255, 255, 255, 0.78) !important;
+  backdrop-filter: blur(18px) saturate(140%) !important;
+  -webkit-backdrop-filter: blur(18px) saturate(140%) !important;
+  border: 1px solid rgba(15, 23, 42, 0.1) !important;
+  box-shadow: 0 12px 30px rgba(15, 23, 42, 0.06), inset 0 1px 0 rgba(255, 255, 255, 0.85) !important;
+  border-radius: 18px !important;
+}
+
+.v2-project-actions .mt-dock,
+.contact-actions .mt-dock {
+  width: 100%;
+  flex-wrap: wrap;
+}
+
+.v2-project-actions .mt-dock .mt-dock-btn--primary {
+  flex: 1;
+}
+
 /* ── Open Hero Section ── */
 .hero-section {
   min-height: calc(100vh - 80px);
@@ -1011,15 +1046,10 @@ section[id] {
   box-shadow: 0 10px 26px rgba(0, 0, 0, 0.78) !important;
 }
 
-/* 2. Hero CTA single-row fit on desktop */
+/* 2. Hero CTA aligned wrap across desktop & mobile breakpoints */
 .hero-actions {
-  flex-wrap: nowrap !important;
-}
-
-@media (max-width: 720px) {
-  .hero-actions {
-    flex-wrap: wrap !important;
-  }
+  flex-wrap: wrap !important;
+  align-items: center !important;
 }
 
 /* 3. Flush 100% container alignment for About card */
