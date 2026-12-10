@@ -14,7 +14,7 @@
   --bg-base:       #f1f5f9;
   --bg-surface:    #ffffff;
   --bg-raised:     #ffffff;
-  --bg-glass:      rgba(255, 255, 255, 0.88);
+  --bg-glass:      rgba(255, 255, 255, 0.86);
   --container-max: 1200px;
   --header-height: 72px;
 
@@ -22,10 +22,13 @@
   --border-muted:  rgba(15, 23, 42, 0.14);
   --border-accent: rgba(79, 70, 229, 0.3);
 
-  /* Dynamic Accent (Customizable by ThemeSwitcher) */
+  /* Dynamic Accent (Customizable by ThemeSwitcher & MT Button System) */
   --gold:          #4f46e5;       /* Electric Indigo */
-  --gold-bright:   #6366f1;
+  --gold-bright:   #818cf8;
   --gold-dim:      rgba(79, 70, 229, 0.4);
+  --accent:        var(--gold);
+  --accent-light:  var(--gold-bright);
+  --accent-dark:   #4338ca;
   --accent-glow:   rgba(79, 70, 229, 0.2);
   --accent-rgb:    79, 70, 229;
   --rose:          #e11d48;       /* Modern Rose / Crimson */
@@ -63,6 +66,18 @@
   --shadow-lg:  0 10px 15px -3px rgba(0, 0, 0, 0.07), 0 4px 6px -4px rgba(0, 0, 0, 0.05);
   --shadow-xl:  0 20px 25px -5px rgba(0, 0, 0, 0.07), 0 8px 10px -6px rgba(0, 0, 0, 0.04);
   --shadow-glow:0 0 20px rgba(79, 70, 229, 0.15);
+
+  --sb-track: light-dark(#f1f5f9, #000000);
+  --sb-thumb: light-dark(#94a3b8, #3f3f46);
+  scrollbar-color: var(--sb-thumb) var(--sb-track);
+}
+
+:root:has(> head > meta[name="color-scheme"][content="dark"]) {
+  color-scheme: dark;
+}
+
+:root:has(> head > meta[name="color-scheme"][content="light"]) {
+  color-scheme: light;
 }
 
 @supports (background: linear-gradient(in oklab, white, black)) {
@@ -93,13 +108,7 @@ body {
   -moz-osx-font-smoothing: grayscale;
 }
 
-/* Scrollbar — Standard contrast-aware scrollbar-color + legacy WebKit fallback */
-:root {
-  --sb-track: light-dark(#f1f5f9, #090e17);
-  --sb-thumb: light-dark(#94a3b8, #334155);
-  scrollbar-color: var(--sb-thumb) var(--sb-track);
-}
-
+/* Scrollbar fallback when scrollbar-color is unsupported */
 @supports not (scrollbar-color: auto) {
   ::-webkit-scrollbar { width: 8px; height: 8px; }
   ::-webkit-scrollbar-track { background: #f1f5f9; }
@@ -112,18 +121,28 @@ body {
 
 /* Selection */
 ::selection {
-  background: rgba(79, 70, 229, 0.15);
-  color: #4338ca;
+  background: rgba(var(--accent-rgb, 79, 70, 229), 0.2);
+  color: inherit;
 }
 
 /* Focus */
-:focus-visible {
-  outline: 2px solid var(--gold);
+:where(a, button, input, select, textarea, summary, [tabindex]):focus-visible {
+  outline: 2px solid CanvasText;
   outline-offset: 3px;
 }
 
-a, button {
-  transition: all 0.2s cubic-bezier(0.4, 0, 0.2, 1);
+:where(a, button) {
+  transition: color 0.18s cubic-bezier(0.4, 0, 0.2, 1),
+              background-color 0.18s cubic-bezier(0.4, 0, 0.2, 1),
+              border-color 0.18s cubic-bezier(0.4, 0, 0.2, 1),
+              box-shadow 0.18s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+@media (forced-colors: active) {
+  :root {
+    --border-subtle: CanvasText;
+    --border-muted: CanvasText;
+  }
 }
 
 /* 3D and Perspective Utilities */
