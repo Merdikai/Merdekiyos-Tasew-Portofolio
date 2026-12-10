@@ -1,5 +1,6 @@
 import React, { useState } from "react";
 import confetti from "canvas-confetti";
+import PortfolioButton from "./PortfolioButton";
 import "./ContactForm.css";
 import { sounds } from "../utils/soundEffects";
 
@@ -262,31 +263,30 @@ export const ContactForm: React.FC = () => {
             />
           </div>
 
-          <button
+          <PortfolioButton
             type="submit"
+            variant="12"
+            size="md"
             disabled={loading}
-            className="form-submit-btn"
-            onMouseEnter={() => sounds.playHover()}
-          >
-            {loading ? (
-              <span>Preparing Dispatch...</span>
-            ) : (
-              <>
-                <span>Send Message</span>
+            label={loading ? "Preparing Dispatch..." : "Send Message"}
+            icon={
+              !loading ? (
                 <svg
                   viewBox="0 0 24 24"
                   fill="none"
                   stroke="currentColor"
                   strokeWidth="2"
-                  width="16"
-                  height="16"
+                  width="15"
+                  height="15"
+                  aria-hidden="true"
                 >
                   <line x1="22" y1="2" x2="11" y2="13" />
                   <polygon points="22 2 15 22 11 13 2 9 22 2" />
                 </svg>
-              </>
-            )}
-          </button>
+              ) : undefined
+            }
+            className="mt-btn--full"
+          />
         </form>
       )}
     </div>
