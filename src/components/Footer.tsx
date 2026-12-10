@@ -1,5 +1,6 @@
 import React, { useState, useEffect } from "react";
 import { Link, useLocation, useNavigate } from "react-router-dom";
+import PortfolioButtonDock from "./PortfolioButtonDock";
 import "./Footer.css";
 
 interface FooterProps {
@@ -74,12 +75,14 @@ const Footer: React.FC<FooterProps> = ({ copyrightText }) => {
   };
 
   const navLinks = [
-    { label: "Home",     id: "home"     },
-    { label: "Services", id: "services" },
-    { label: "Skills",   id: "skills"   },
-    { label: "Projects", id: "projects" },
-    { label: "Certs",    id: "certificates" },
-    { label: "Contact",  id: "contact"  },
+    { label: "Home",         id: "home" },
+    { label: "Skills",       id: "skills" },
+    { label: "Projects",     id: "projects" },
+    { label: "Experience",   id: "experience" },
+    { label: "Certificates", id: "certificates" },
+    { label: "Education",    id: "education" },
+    { label: "Services",     id: "services" },
+    { label: "Contact",      id: "contact" },
   ];
 
   return (
@@ -130,20 +133,43 @@ const Footer: React.FC<FooterProps> = ({ copyrightText }) => {
           {/* Connect */}
           <div>
             <h4 className="footer-heading">Connect</h4>
-            <div className="footer-social">
-              <a href="https://github.com/Merdikai" target="_blank" rel="noopener noreferrer" className="footer-social-icon" aria-label="GitHub">
-                <GithubSvg />
-              </a>
-              <a href="https://linkedin.com/in/merdekiyos-tasew" target="_blank" rel="noopener noreferrer" className="footer-social-icon" aria-label="LinkedIn">
-                <LinkedinSvg />
-              </a>
-              <a href="mailto:merdekiyostasew@gmail.com" className="footer-social-icon" aria-label="Email">
-                <EmailSvg />
-              </a>
-              <a href="https://t.me/Merdi27" target="_blank" rel="noopener noreferrer" className="footer-social-icon" aria-label="Telegram">
-                <TelegramSvg />
-              </a>
-            </div>
+            <PortfolioButtonDock
+              variant="flush"
+              ariaLabel="Footer social channels"
+              items={[
+                {
+                  key: "ft-gh",
+                  href: "https://github.com/Merdikai",
+                  target: "_blank",
+                  icon: <GithubSvg />,
+                  ariaLabel: "GitHub",
+                  iconOnly: true,
+                },
+                {
+                  key: "ft-li",
+                  href: "https://linkedin.com/in/merdekiyos-tasew",
+                  target: "_blank",
+                  icon: <LinkedinSvg />,
+                  ariaLabel: "LinkedIn",
+                  iconOnly: true,
+                },
+                {
+                  key: "ft-mail",
+                  href: "mailto:merdekiyostasew@gmail.com",
+                  icon: <EmailSvg />,
+                  ariaLabel: "Email",
+                  iconOnly: true,
+                },
+                {
+                  key: "ft-tg",
+                  href: "https://t.me/Merdi27",
+                  target: "_blank",
+                  icon: <TelegramSvg />,
+                  ariaLabel: "Telegram",
+                  iconOnly: true,
+                },
+              ]}
+            />
           </div>
         </div>
 
