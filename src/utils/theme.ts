@@ -5,6 +5,7 @@ export interface ThemeOption {
   name: string;
   color: string;
   darkColor?: string;
+  darkShade: string;
   bright: string;
   glow: string;
   rgb: string;
@@ -17,6 +18,7 @@ export const themes: ThemeOption[] = [
     name: "Electric Indigo",
     color: "#4f46e5",
     darkColor: "#6366f1",
+    darkShade: "#4338ca",
     bright: "#818cf8",
     glow: "rgba(79, 70, 229, 0.25)",
     rgb: "79, 70, 229",
@@ -26,27 +28,30 @@ export const themes: ThemeOption[] = [
     id: "azure",
     name: "Ocean Azure",
     color: "#0284c7",
-    darkColor: "#38bdf8",
-    bright: "#7dd3fc",
+    darkColor: "#0ea5e9",
+    darkShade: "#0369a1",
+    bright: "#38bdf8",
     glow: "rgba(2, 132, 199, 0.25)",
     rgb: "2, 132, 199",
-    darkRgb: "56, 189, 248",
+    darkRgb: "14, 165, 233",
   },
   {
     id: "violet",
     name: "Royal Violet",
     color: "#7c3aed",
-    darkColor: "#a855f7",
-    bright: "#c084fc",
+    darkColor: "#8b5cf6",
+    darkShade: "#6d28d9",
+    bright: "#a78bfa",
     glow: "rgba(124, 58, 237, 0.25)",
     rgb: "124, 58, 237",
-    darkRgb: "168, 85, 247",
+    darkRgb: "139, 92, 246",
   },
   {
     id: "emerald",
     name: "Clean Emerald",
     color: "#059669",
     darkColor: "#10b981",
+    darkShade: "#047857",
     bright: "#34d399",
     glow: "rgba(5, 150, 105, 0.25)",
     rgb: "5, 150, 105",
@@ -57,6 +62,7 @@ export const themes: ThemeOption[] = [
     name: "Imperial Gold",
     color: "#d97706",
     darkColor: "#f59e0b",
+    darkShade: "#b45309",
     bright: "#fbbf24",
     glow: "rgba(245, 158, 11, 0.28)",
     rgb: "217, 119, 6",
@@ -83,12 +89,18 @@ export const applyTheme = (themeId: string, mode?: ThemeMode): void => {
   const theme = themes.find((t) => t.id === themeId) || themes[0];
   const root = document.documentElement;
 
-  // Set mode attribute on HTML root
+  // Set mode attribute and keep meta color-scheme aligned for native UI
   root.setAttribute("data-theme", currentMode);
+  const colorSchemeMeta = document.querySelector('meta[name="color-scheme"]');
+  if (colorSchemeMeta) {
+    colorSchemeMeta.setAttribute("content", currentMode);
+  }
   if (currentMode === "dark") {
     root.classList.add("dark-theme");
+    root.classList.add("dark");
   } else {
     root.classList.remove("dark-theme");
+    root.classList.remove("dark");
   }
 
   // Choose accent color matching active mode
@@ -98,11 +110,14 @@ export const applyTheme = (themeId: string, mode?: ThemeMode): void => {
     currentMode === "dark" && theme.darkRgb ? theme.darkRgb : theme.rgb;
   const activeGlow =
     currentMode === "dark"
-      ? `rgba(${activeRgb}, 0.32)`
+      ? `rgba(${activeRgb}, 0.28)`
       : theme.glow;
 
   root.style.setProperty("--gold", activeColor);
   root.style.setProperty("--gold-bright", theme.bright);
+  root.style.setProperty("--accent", activeColor);
+  root.style.setProperty("--accent-light", theme.bright);
+  root.style.setProperty("--accent-dark", theme.darkShade);
   root.style.setProperty("--border-accent", `rgba(${activeRgb}, 0.35)`);
   root.style.setProperty("--text-accent", activeColor);
   root.style.setProperty("--accent-glow", activeGlow);
