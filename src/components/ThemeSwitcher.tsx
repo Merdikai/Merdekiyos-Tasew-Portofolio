@@ -32,7 +32,7 @@ export const ThemeSwitcher: React.FC<ThemeSwitcherProps> = ({
     applyTheme(activeTheme, activeMode);
   }, [activeTheme, activeMode]);
 
-  // Listen to external theme/mode changes
+  // Listen to external theme/mode changes & cross-tab storage sync
   useEffect(() => {
     const handleSync = (e: Event) => {
       const customEvent = e as CustomEvent<{ themeId: string; mode: ThemeMode }>;
@@ -41,22 +41,37 @@ export const ThemeSwitcher: React.FC<ThemeSwitcherProps> = ({
         if (customEvent.detail.mode) setActiveMode(customEvent.detail.mode);
       }
     };
+    const handleStorage = (e: StorageEvent) => {
+      if (e.key === "merdi_theme" || e.key === "merdi_mode") {
+        setActiveTheme(getSavedTheme());
+        setActiveMode(getSavedMode());
+      }
+    };
     window.addEventListener("portfolio-theme-change", handleSync);
-    return () => window.removeEventListener("portfolio-theme-change", handleSync);
+    window.addEventListener("storage", handleStorage);
+    return () => {
+      window.removeEventListener("portfolio-theme-change", handleSync);
+      window.removeEventListener("storage", handleStorage);
+    };
   }, []);
 
-  // Close dropdown on outside click
+  // Close dropdown on outside click or Escape key
   useEffect(() => {
     const handleClickOutside = (event: MouseEvent) => {
       if (wrapperRef.current && !wrapperRef.current.contains(event.target as Node)) {
         setIsOpen(false);
       }
     };
+    const handleEscape = (event: KeyboardEvent) => {
+      if (event.key === "Escape") setIsOpen(false);
+    };
     if (isOpen) {
       document.addEventListener("mousedown", handleClickOutside);
+      document.addEventListener("keydown", handleEscape);
     }
     return () => {
       document.removeEventListener("mousedown", handleClickOutside);
+      document.removeEventListener("keydown", handleEscape);
     };
   }, [isOpen]);
 
