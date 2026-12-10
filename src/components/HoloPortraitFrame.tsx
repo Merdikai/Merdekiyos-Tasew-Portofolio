@@ -16,14 +16,16 @@ export const HoloPortraitFrame: React.FC<HoloPortraitFrameProps> = ({
   const [imageError, setImageError] = useState(false);
   const [tilt, setTilt] = useState({ rx: 0, ry: 0, active: false });
 
+  const webpSrc = src === "/merdi.jpg" ? "/merdi.webp" : undefined;
+
   const handlePointerMove = (e: React.PointerEvent<HTMLDivElement>) => {
     if (!frameRef.current) return;
     const rect = frameRef.current.getBoundingClientRect();
     const px = (e.clientX - rect.left) / rect.width;
     const py = (e.clientY - rect.top) / rect.height;
     setTilt({
-      rx: (0.5 - py) * 10,
-      ry: (px - 0.5) * 10,
+      rx: (0.5 - py) * 7,
+      ry: (px - 0.5) * 7,
       active: true,
     });
   };
@@ -48,20 +50,29 @@ export const HoloPortraitFrame: React.FC<HoloPortraitFrameProps> = ({
       <div className="portrait-soft-aura" aria-hidden="true" />
 
       <div className="portrait-tilt-plane">
-        {!imageError ? (
-          <img
-            src={src}
-            alt={alt}
-            className="portrait-clean-img"
-            width={400}
-            height={460}
-            loading="eager"
-            decoding="async"
-            onError={() => setImageError(true)}
-          />
-        ) : (
-          <div className="portrait-fallback">MT</div>
-        )}
+        <div className="portrait-masked-canvas">
+          {!imageError ? (
+            <picture className="portrait-picture">
+              {webpSrc && <source srcSet={webpSrc} type="image/webp" />}
+              <img
+                src={src}
+                alt={alt}
+                className="portrait-clean-img"
+                width={440}
+                height={500}
+                loading="eager"
+                decoding="async"
+                fetchPriority="high"
+                onError={() => setImageError(true)}
+              />
+            </picture>
+          ) : (
+            <div className="portrait-fallback">MT</div>
+          )}
+
+          {/* Gradual color transition connecting outer portrait pixels to page background */}
+          <div className="portrait-bg-connector" aria-hidden="true" />
+        </div>
       </div>
     </div>
   );
