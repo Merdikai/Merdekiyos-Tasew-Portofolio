@@ -1,5 +1,6 @@
 import React, { useState, useEffect, useCallback } from "react";
 import confetti from "canvas-confetti";
+import PortfolioButton from "./PortfolioButton";
 import { sounds } from "../utils/soundEffects";
 import "./ReviewModal.css";
 
@@ -400,12 +401,8 @@ export const ReviewModal: React.FC<ReviewModalProps> = ({
 
               {/* Submit Buttons */}
               <div className="review-modal-actions">
-                <button type="button" className="review-btn-secondary" onClick={onClose}>
-                  Cancel
-                </button>
-                <button type="submit" className="review-btn-primary">
-                  Publish Verified Review
-                </button>
+                <PortfolioButton variant="16" size="md" onClick={onClose} label="Cancel" />
+                <PortfolioButton type="submit" variant="12" size="md" label="Publish Verified Review" />
               </div>
             </form>
           </>
