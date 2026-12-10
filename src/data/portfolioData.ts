@@ -85,6 +85,7 @@ export const projectsData: ProjectDetail[] = [
       "A comprehensive healthcare administration ecosystem engineered with Clean Architecture principles and ASP.NET Core. Features modular separation of Domain, Application, Infrastructure, and API layers, automated appointment scheduling, patient records encryption, and prescription management.",
     technologies: ["C#", "ASP.NET Core", "Clean Architecture", "EF Core", "PostgreSQL", "REST APIs", "JWT", "Swagger", "Angular"],
     githubUrl: "https://github.com/Merdikai/ClinicManagementSystem",
+    liveUrl: "https://clinic-management-lake-eight.vercel.app/",
     featured: true,
     highlights: [
       "Designed modular Clean Architecture separating Domain, Application, and Infrastructure concerns",
@@ -150,30 +151,6 @@ export const projectsData: ProjectDetail[] = [
     ],
   },
   {
-    id: "hids",
-    title: "HIDS — Hospital Information Dissemination System",
-    category: "Backend & APIs",
-    description:
-      "Secure multi-role healthcare communication platform connecting Admins, Medical Directors, Doctors, and Patients with rigorous data protection protocols.",
-    longDescription:
-      "Developed to streamline urgent healthcare communications and clinical dispatch in high-volume environments. Connects medical staff with prioritized alert feeds, secure lab result dissemination, and auditable doctor-to-patient advisories.",
-    technologies: ["PHP", "MySQL", "Security", "REST APIs", "XAMPP"],
-    githubUrl: "https://github.com/Merdikai/HIDS",
-    featured: false,
-    highlights: [
-      "Engineered role-based access control (RBAC) preventing unauthorized clinical records viewing",
-      "Optimized relational MySQL schema with parameterized queries preventing SQL injection vulnerabilities",
-      "Built tamper-evident audit logging for patient records access compliance",
-      "Created responsive doctor dashboard with emergency notification priority alerts",
-    ],
-    images: [
-      "/images/projects/hids/screenshot-1.jpg",
-      "/images/projects/hids/screenshot-2.jpg",
-      "/images/projects/hids/screenshot-3.jpg",
-      "/images/projects/hids/screenshot-4.jpg",
-    ],
-  },
-  {
     id: "training-management-system",
     title: "Training Management System (TMS)",
     category: "Full-Stack & SaaS",
@@ -222,6 +199,30 @@ export const projectsData: ProjectDetail[] = [
       "/images/projects/civic-ai/screenshot-4.png",
     ],
   },
+  {
+    id: "hids",
+    title: "HIDS — Hospital Information Dissemination System",
+    category: "Backend & APIs",
+    description:
+      "Secure multi-role healthcare communication platform connecting Admins, Medical Directors, Doctors, and Patients with rigorous data protection protocols.",
+    longDescription:
+      "Developed to streamline urgent healthcare communications and clinical dispatch in high-volume environments. Connects medical staff with prioritized alert feeds, secure lab result dissemination, and auditable doctor-to-patient advisories.",
+    technologies: ["PHP", "MySQL", "Security", "REST APIs", "XAMPP"],
+    githubUrl: "https://github.com/Merdikai/HIDS",
+    featured: false,
+    highlights: [
+      "Engineered role-based access control (RBAC) preventing unauthorized clinical records viewing",
+      "Optimized relational MySQL schema with parameterized queries preventing SQL injection vulnerabilities",
+      "Built tamper-evident audit logging for patient records access compliance",
+      "Created responsive doctor dashboard with emergency notification priority alerts",
+    ],
+    images: [
+      "/images/projects/hids/screenshot-1.jpg",
+      "/images/projects/hids/screenshot-2.jpg",
+      "/images/projects/hids/screenshot-3.jpg",
+      "/images/projects/hids/screenshot-4.jpg",
+    ],
+  },
 ];
 
 export const certificates: Certificate[] = [
@@ -231,6 +232,8 @@ export const certificates: Certificate[] = [
     date: "March 13, 2026",
     verificationUrl: "https://www.udacity.com/certificate/e/e4923d28-1e3f-11f1-9565-cfb6fd9b9a45",
     image: "/images/certificates/cert-udacity-prog.png",
+    description:
+      "Verified nanodegree covering structured algorithms, procedural & object-oriented fundamentals, debugging discipline, and web foundations.",
   },
   {
     title: "Fundamentals of DevOps On AWS",
@@ -238,12 +241,16 @@ export const certificates: Certificate[] = [
     date: "July 14, 2026",
     verificationUrl: "https://simpli-web.app.link/e/2AGyGEzu74b",
     image: "/images/certificates/cert-aws-devops.jpg",
+    description:
+      "Covers continuous integration, cloud deployment automation, infrastructure versioning, and AWS delivery workflows.",
   },
   {
     title: "Full-Stack Software Development Bootcamp (EASE-QIYAS)",
     issuer: "Addis Ababa University · World Bank · EDI",
     date: "May — Oct 2026",
     image: "/images/certificates/cert-ease-qiyas.jpg",
+    description:
+      "Intensive software engineering cohort spanning backend APIs, relational data modeling, modern UI frameworks, and production delivery.",
   },
   {
     title: "Global Chapters — Ethiopia — Data Fundamentals",
@@ -251,12 +258,16 @@ export const certificates: Certificate[] = [
     date: "March 20, 2026",
     verificationUrl: "https://confirm.udacity.com/lp/2ccb661e-544e-41ee-a9d1-4aff6e8ef986",
     image: "/images/certificates/cert-udacity-data.png",
+    description:
+      "Focused training in structured data analysis, database querying, metric formulation, and evidence-based engineering decisions.",
   },
   {
     title: "Advanced Digital Skills Hackathon",
     issuer: "Addis Ababa University Qiyas",
     date: "October 5, 2026",
     image: "/images/certificates/cert-aau-hackathon.jpg",
+    description:
+      "Recognizes applied rapid architecture, problem-solving, and collaborative prototyping delivered during AAU Qiyas Hackathon.",
   },
 ];
 
@@ -268,32 +279,32 @@ export const externalNonCodingCertificates: Certificate[] = [
     issuer: "Mulu Feker Development & Charity Organization",
     date: "February 20, 2026",
     image: "/images/certificates/cert-mulufiker.jpg",
+    description: "Recognizes community engagement and humanitarian volunteer coordination.",
   },
   {
     title: "10th Batch Certificate of Completion",
     issuer: "Kingdom Sound Worship Ministry",
     date: "Sept 2025 — Aug 2026",
     image: "/images/certificates/cert-kingdom-sound.jpg",
+    description: "Marks full completion of annual choral, service, and leadership training.",
   },
 ];
 
 export const experiences: Experience[] = [
   {
-    role: "Full Stack & SaaS Developer",
-    company: "Ezer Nail Salon",
-    logo: "/images/logos/ezer-salon.svg",
-    period: "2025 — 2026",
-    location: "Remote",
+    role: "Software Engineering Intern",
+    company: "PEDS — Professional Electronic Data Systems PLC",
+    logo: "/images/logos/peds-logo-retina.png",
+    period: "06/2025 — 01/2026",
+    location: "Addis Ababa, Ethiopia",
     description:
-      "Built a multi-tenant nail salon booking SaaS platform handling schema design, tenant isolation, and production deployment.",
-    technologies: ["React", "TypeScript", "Supabase", "Vite", "Vercel"],
+      "Supported enterprise software delivery, database tuning, and API integration initiatives for client systems.",
+    technologies: ["Java", "MySQL", "REST APIs"],
     achievements: [
-      "Engineered multi-tenant data isolation separating salon schedules, bookings, and loyalty records.",
-      "Implemented role-based access control for Super Admins, Salon Owners, and Customers.",
-      "Integrated Supabase real-time database updates, auth, and cloud storage.",
+      "Assisted enterprise business process modernization and relational data migration.",
+      "Contributed to software implementation, integration testing, and client system debugging.",
     ],
-    github: "https://github.com/Merdikai/nail-booking-app",
-    demo: "https://nail-booking-app-alpha.vercel.app",
+    github: "https://github.com/Merdikai",
   },
   {
     role: "Full Stack Developer",
@@ -328,19 +339,21 @@ export const experiences: Experience[] = [
     github: "https://github.com/Merdikai",
   },
   {
-    role: "Software Engineering Intern",
-    company: "PEDS — Professional Electronic Data Systems PLC",
-    logo: "/images/logos/peds-logo-retina.png",
-    period: "06/2025 — 01/2026",
-    location: "Addis Ababa, Ethiopia",
+    role: "Full Stack & SaaS Developer",
+    company: "Ezer Nail Salon",
+    logo: "/images/logos/ezer-salon.svg",
+    period: "2025 — 2026",
+    location: "Remote",
     description:
-      "Supported enterprise software delivery, database tuning, and API integration initiatives for client systems.",
-    technologies: ["Java", "MySQL", "REST APIs"],
+      "Built a multi-tenant nail salon booking SaaS platform handling schema design, tenant isolation, and production deployment.",
+    technologies: ["React", "TypeScript", "Supabase", "Vite", "Vercel"],
     achievements: [
-      "Assisted enterprise business process modernization and relational data migration.",
-      "Contributed to software implementation, integration testing, and client system debugging.",
+      "Engineered multi-tenant data isolation separating salon schedules, bookings, and loyalty records.",
+      "Implemented role-based access control for Super Admins, Salon Owners, and Customers.",
+      "Integrated Supabase real-time database updates, auth, and cloud storage.",
     ],
-    github: "https://github.com/Merdikai",
+    github: "https://github.com/Merdikai/nail-booking-app",
+    demo: "https://nail-booking-app-alpha.vercel.app",
   },
 ];
 
