@@ -413,27 +413,30 @@ export const ThreeBackground: React.FC<ThreeBackgroundProps> = ({
         <div className="video-ambient-glow" />
       </div>
 
-      {/* Interactive VFX & Performance Controller (Outside z-index:0 stacking context) */}
+      {/* Interactive VFX & Performance HUD Controller (Zero emojis, frosted glass precision) */}
       {showControls && (
         <div className="vfx-controller">
           <button
-            className="vfx-toggle-btn"
+            className={`vfx-toggle-btn ${isControlsOpen ? "is-open" : ""}`}
             onClick={() => {
               sounds.playClick();
               setIsControlsOpen(!isControlsOpen);
             }}
-            title="Customize 3D Visual Engine"
+            title="Configure 3D Engine"
+            aria-expanded={isControlsOpen}
             type="button"
           >
-            <span className={`vfx-pulse-dot ${!isPlaying ? "paused" : ""}`} />
-            <span>3D Engine</span>
+            <span className={`vfx-pulse-dot ${!isPlaying ? "paused" : ""}`} aria-hidden="true" />
+            <span className="vfx-btn-title">3D Engine</span>
+            <span className="vfx-mode-tag">{mode}</span>
             <svg
               viewBox="0 0 24 24"
               fill="none"
               stroke="currentColor"
               strokeWidth="2"
-              width="14"
-              height="14"
+              width="13"
+              height="13"
+              aria-hidden="true"
               style={{
                 transform: isControlsOpen ? "rotate(180deg)" : "rotate(0deg)",
                 transition: "transform 0.2s",
@@ -444,16 +447,16 @@ export const ThreeBackground: React.FC<ThreeBackgroundProps> = ({
           </button>
 
           {isControlsOpen && (
-            <div className="vfx-drawer">
+            <div className="vfx-drawer" role="dialog" aria-label="3D Engine Settings">
               <div className="vfx-drawer-header">
-                <span>Visual Mode</span>
+                <span>Render Scene</span>
                 <button
                   type="button"
                   onClick={togglePlay}
                   className="vfx-pause-btn"
-                  title={isPlaying ? "Pause 3D Animation" : "Play 3D Animation"}
+                  title={isPlaying ? "Pause 3D Scene" : "Resume 3D Scene"}
                 >
-                  {isPlaying ? "Pause" : "Play"}
+                  {isPlaying ? "Pause" : "Resume"}
                 </button>
               </div>
 
@@ -463,10 +466,16 @@ export const ThreeBackground: React.FC<ThreeBackgroundProps> = ({
                   className={`vfx-mode-btn ${mode === "nebula" ? "active" : ""}`}
                   onClick={() => handleModeSelect("nebula")}
                 >
-                  <span className="vfx-icon">🌌</span>
+                  <span className="vfx-icon-box" aria-hidden="true">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" width="16" height="16">
+                      <circle cx="12" cy="12" r="3" />
+                      <ellipse cx="12" cy="12" rx="9" ry="3.8" transform="rotate(-24 12 12)" />
+                      <circle cx="19" cy="7" r="1.2" fill="currentColor" />
+                    </svg>
+                  </span>
                   <div>
                     <strong>Cosmic Nebula</strong>
-                    <small>Deep-space starfield &amp; dust</small>
+                    <small>Layered starfield &amp; spatial depth</small>
                   </div>
                 </button>
 
@@ -475,10 +484,17 @@ export const ThreeBackground: React.FC<ThreeBackgroundProps> = ({
                   className={`vfx-mode-btn ${mode === "matrix" ? "active" : ""}`}
                   onClick={() => handleModeSelect("matrix")}
                 >
-                  <span className="vfx-icon">⚡</span>
+                  <span className="vfx-icon-box" aria-hidden="true">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" width="16" height="16">
+                      <rect x="3" y="3" width="7" height="7" rx="1.5" />
+                      <rect x="14" y="3" width="7" height="7" rx="1.5" />
+                      <rect x="3" y="14" width="7" height="7" rx="1.5" />
+                      <rect x="14" y="14" width="7" height="7" rx="1.5" />
+                    </svg>
+                  </span>
                   <div>
                     <strong>Cyber Matrix</strong>
-                    <small>Precision 3D wave grid</small>
+                    <small>Harmonic 3D coordinate lattice</small>
                   </div>
                 </button>
 
@@ -487,10 +503,16 @@ export const ThreeBackground: React.FC<ThreeBackgroundProps> = ({
                   className={`vfx-mode-btn ${mode === "warp" ? "active" : ""}`}
                   onClick={() => handleModeSelect("warp")}
                 >
-                  <span className="vfx-icon">🚀</span>
+                  <span className="vfx-icon-box" aria-hidden="true">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" width="16" height="16">
+                      <path d="M5 12h14" />
+                      <path d="m13 6 6 6-6 6" />
+                      <path d="M3 8h6M3 16h6" opacity="0.5" />
+                    </svg>
+                  </span>
                   <div>
                     <strong>Warp Drive</strong>
-                    <small>High-speed space stream</small>
+                    <small>High-velocity particle stream</small>
                   </div>
                 </button>
               </div>
@@ -498,7 +520,7 @@ export const ThreeBackground: React.FC<ThreeBackgroundProps> = ({
               <div className="vfx-perf-row">
                 <div>
                   <strong>Low-Power Mode</strong>
-                  <small>60fps battery &amp; mobile saver</small>
+                  <small>Reduced GPU frame budget</small>
                 </div>
                 <button
                   type="button"
