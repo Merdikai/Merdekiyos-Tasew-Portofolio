@@ -8,7 +8,6 @@ import TiltCard from "../components/TiltCard";
 import TerminalDrawer from "../components/TerminalDrawer";
 import ThemeSwitcher from "../components/ThemeSwitcher";
 import HoloPortraitFrame from "../components/HoloPortraitFrame";
-import { toggleThemeMode, getSavedMode, type ThemeMode } from "../utils/theme";
 import { sounds } from "../utils/soundEffects";
 
 const Landing: React.FC = () => {
@@ -16,18 +15,6 @@ const Landing: React.FC = () => {
   const shouldReduceMotion = useReducedMotion();
   const [isTerminalOpen, setIsTerminalOpen] = useState<boolean>(false);
   const [isSoundOn, setIsSoundOn] = useState<boolean>(sounds.isEnabled());
-  const [currentMode, setCurrentMode] = useState<ThemeMode>(getSavedMode);
-
-  useEffect(() => {
-    const handleSync = (e: Event) => {
-      const customEvent = e as CustomEvent<{ mode?: ThemeMode }>;
-      if (customEvent.detail && customEvent.detail.mode) {
-        setCurrentMode(customEvent.detail.mode);
-      }
-    };
-    window.addEventListener("portfolio-theme-change", handleSync);
-    return () => window.removeEventListener("portfolio-theme-change", handleSync);
-  }, []);
 
   // Animated counters
   const [years, setYears] = useState(0);
