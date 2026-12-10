@@ -1,52 +1,115 @@
 /* ============================================================================
-   NATURAL UPRIGHT OVAL PORTRAIT WITH SEAMLESS DARK/LIGHT EDGE CONNECT
-   Upright 400x465 portrait silhouette; elliptical mask + matching OKLab outer
-   color veil avoids any square corners while keeping full face & suit sharp.
+   TRANSPARENT SUBJECT CUTOUT OVER DYNAMIC WEBSITE BACKGROUND
+   Zero square/box bounds; person stays crisp and upright while the
+   backlit aura gently hovers and blends into Dark or Light page backgrounds.
    ============================================================================ */
 
 .portrait-stage {
   position: relative;
   display: flex;
-  align-items: center;
+  align-items: flex-end;
   justify-content: center;
   perspective: 1100px;
   user-select: none;
   margin: 0 auto;
+  overflow: visible;
 }
 
 .portrait-stage-lg {
-  width: 400px;
-  height: 465px;
+  width: min(490px, 100%);
+  height: 470px;
 }
 
 .portrait-stage-md {
-  width: 280px;
-  height: 330px;
+  width: min(330px, 100%);
+  height: 320px;
 }
 
-.portrait-soft-aura {
+/* Primary slowly drifting ambient glow synced to active theme color */
+.portrait-bg-aurora {
   position: absolute;
-  inset: -6%;
+  inset: -12% -16% -4%;
   border-radius: 50%;
   background: radial-gradient(
-    ellipse 78% 84% at 50% 46%,
-    color-mix(in oklab, var(--gold, #6366f1) 20%, transparent) 0%,
-    color-mix(in oklab, var(--bg-deep, #070b12) 40%, transparent) 58%,
+    circle at var(--mx, 50%) var(--my, 45%),
+    color-mix(in oklab, var(--gold, #6366f1) 30%, transparent) 0%,
+    color-mix(in oklab, var(--gold-bright, #38bdf8) 12%, transparent) 38%,
+    transparent 72%
+  );
+  filter: blur(44px);
+  pointer-events: none;
+  z-index: 0;
+  transition: background 0.35s ease;
+}
+
+/* Soft outer perimeter transition connecting glow gently into page background */
+.portrait-bg-secondary-glow {
+  position: absolute;
+  inset: 4% -6% -8%;
+  border-radius: 50%;
+  background: radial-gradient(
+    closest-side,
+    color-mix(in oklab, var(--bg-base, #0c121e) 55%, rgba(var(--accent-rgb, 99, 102, 241), 0.14)) 0%,
+    color-mix(in oklab, var(--bg-deep, #070b12) 25%, transparent) 62%,
     transparent 100%
   );
-  filter: blur(36px);
+  filter: blur(32px);
   pointer-events: none;
   z-index: 0;
 }
 
-[data-theme="light"] .portrait-soft-aura {
+[data-theme="light"] .portrait-bg-aurora {
   background: radial-gradient(
-    ellipse 78% 84% at 50% 46%,
-    color-mix(in oklab, var(--gold, #4f46e5) 14%, #cbd5e1) 0%,
-    color-mix(in oklab, #94a3b8 12%, transparent) 58%,
+    circle at var(--mx, 50%) var(--my, 45%),
+    color-mix(in oklab, var(--gold, #4f46e5) 18%, transparent) 0%,
+    color-mix(in oklab, var(--gold-bright, #38bdf8) 10%, transparent) 42%,
+    transparent 72%
+  );
+  opacity: 0.85;
+}
+
+[data-theme="light"] .portrait-bg-secondary-glow {
+  background: radial-gradient(
+    closest-side,
+    color-mix(in oklab, #94a3b8 20%, rgba(var(--accent-rgb, 79, 70, 229), 0.12)) 0%,
+    rgba(241, 245, 249, 0.35) 60%,
     transparent 100%
   );
-  opacity: 0.6;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .portrait-bg-aurora {
+    animation: auroraHover 8s ease-in-out infinite;
+  }
+  .portrait-bg-secondary-glow {
+    animation: auroraHover 11s ease-in-out infinite reverse;
+  }
+  .portrait-tilt-plane {
+    animation: subjectHover 6.5s ease-in-out infinite;
+  }
+  .portrait-stage.is-tilting .portrait-tilt-plane {
+    animation-play-state: paused;
+  }
+}
+
+@keyframes auroraHover {
+  0%, 100% {
+    transform: translate3d(0px, 0px, 0) scale(1);
+    opacity: 0.9;
+  }
+  50% {
+    transform: translate3d(0px, -10px, 0) scale(1.06);
+    opacity: 1;
+  }
+}
+
+@keyframes subjectHover {
+  0%, 100% {
+    transform: translateY(0px) rotateX(var(--rx, 0deg)) rotateY(var(--ry, 0deg));
+  }
+  50% {
+    transform: translateY(-6px) rotateX(var(--rx, 0deg)) rotateY(var(--ry, 0deg));
+  }
 }
 
 .portrait-tilt-plane {
@@ -54,33 +117,12 @@
   width: 100%;
   height: 100%;
   transform: rotateX(var(--rx, 0deg)) rotateY(var(--ry, 0deg));
-  transition: transform 0.22s cubic-bezier(0.22, 1, 0.36, 1);
+  transition: transform 0.25s cubic-bezier(0.22, 1, 0.36, 1);
   z-index: 1;
 }
 
 .portrait-stage:not(.is-tilting) .portrait-tilt-plane {
   transition: transform 0.6s cubic-bezier(0.22, 1, 0.36, 1);
-}
-
-/* Vertical oval feather: fades cleanly to 0% inside an organic ellipse (no square edges) */
-.portrait-masked-canvas {
-  position: relative;
-  width: 100%;
-  height: 100%;
-  -webkit-mask-image: radial-gradient(
-    ellipse 78% 84% at 50% 46%,
-    #000000 58%,
-    rgba(0, 0, 0, 0.82) 72%,
-    rgba(0, 0, 0, 0.4) 86%,
-    transparent 99%
-  );
-  mask-image: radial-gradient(
-    ellipse 78% 84% at 50% 46%,
-    #000000 58%,
-    rgba(0, 0, 0, 0.82) 72%,
-    rgba(0, 0, 0, 0.4) 86%,
-    transparent 99%
-  );
 }
 
 .portrait-picture {
@@ -89,50 +131,50 @@
   height: 100%;
 }
 
-.portrait-clean-img {
+/* Transparent person subject — only bottom waist edge fades smoothly so there is zero horizontal seam */
+.portrait-cutout-img {
   width: 100%;
   height: 100%;
-  object-fit: cover;
-  object-position: center top;
+  object-fit: contain;
+  object-position: center bottom;
   display: block;
+  -webkit-mask-image: linear-gradient(
+    to bottom,
+    #000000 0%,
+    #000000 74%,
+    rgba(0, 0, 0, 0.78) 85%,
+    rgba(0, 0, 0, 0.32) 94%,
+    transparent 100%
+  );
+  mask-image: linear-gradient(
+    to bottom,
+    #000000 0%,
+    #000000 74%,
+    rgba(0, 0, 0, 0.78) 85%,
+    rgba(0, 0, 0, 0.32) 94%,
+    transparent 100%
+  );
   transition: transform 0.45s cubic-bezier(0.22, 1, 0.36, 1), filter 0.35s ease;
 }
 
-.portrait-stage:hover .portrait-clean-img {
+[data-theme="dark"] .portrait-cutout-img {
+  filter:
+    drop-shadow(0 18px 34px rgba(0, 0, 0, 0.55))
+    drop-shadow(0 0 22px rgba(var(--accent-rgb, 99, 102, 241), 0.16))
+    contrast(1.04)
+    saturate(1.02);
+}
+
+[data-theme="light"] .portrait-cutout-img {
+  filter:
+    drop-shadow(0 18px 28px rgba(15, 23, 42, 0.16))
+    contrast(1.06)
+    brightness(0.99)
+    saturate(1.04);
+}
+
+.portrait-stage:hover .portrait-cutout-img {
   transform: scale(1.02);
-}
-
-/* Pure elliptical color bridge (no straight linear walls) synced to Dark & Light theme */
-.portrait-bg-connector {
-  position: absolute;
-  inset: 0;
-  pointer-events: none;
-  z-index: 2;
-  background: radial-gradient(
-    ellipse 78% 84% at 50% 46%,
-    transparent 56%,
-    color-mix(in oklab, var(--bg-deep, #070b12) 30%, rgba(var(--accent-rgb, 99, 102, 241), 0.08)) 72%,
-    color-mix(in oklab, var(--bg-deep, #070b12) 74%, rgba(var(--accent-rgb, 99, 102, 241), 0.05)) 86%,
-    var(--bg-deep, #070b12) 98%
-  );
-}
-
-[data-theme="dark"] .portrait-clean-img {
-  filter: contrast(1.04) brightness(1) saturate(1.02);
-}
-
-[data-theme="light"] .portrait-clean-img {
-  filter: contrast(1.05) brightness(0.99) saturate(1.04);
-}
-
-[data-theme="light"] .portrait-bg-connector {
-  background: radial-gradient(
-    ellipse 78% 84% at 50% 46%,
-    transparent 58%,
-    color-mix(in oklab, var(--bg-deep, #f8fafc) 32%, rgba(var(--accent-rgb, 79, 70, 229), 0.06)) 73%,
-    color-mix(in oklab, var(--bg-deep, #f8fafc) 76%, rgba(var(--accent-rgb, 79, 70, 229), 0.04)) 87%,
-    var(--bg-deep, #f8fafc) 98%
-  );
 }
 
 .portrait-fallback {
@@ -151,11 +193,11 @@
 
 @media (max-width: 768px) {
   .portrait-stage-lg {
-    width: 310px;
-    height: 360px;
+    width: 330px;
+    height: 350px;
   }
   .portrait-stage-md {
     width: 240px;
-    height: 280px;
+    height: 260px;
   }
 }
