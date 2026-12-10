@@ -45,9 +45,9 @@
   50% { transform: translateY(-6px); }
 }
 
-/* Light Mode: present inside a sleek dark-obsidian inset showcase window */
+/* Light Mode: present inside a clean dark-obsidian inset showcase window */
 [data-theme="light"] .service-studio-3d-wrap {
-  background: radial-gradient(circle at 50% 45%, #0c1d2e 0%, #050b12 100%);
+  background: radial-gradient(circle at 50% 45%, #111118 0%, #000000 100%);
   border: 1px solid rgba(15, 23, 42, 0.12);
-  box-shadow: inset 0 0 24px rgba(0, 0, 0, 0.45);
+  box-shadow: inset 0 0 24px rgba(0, 0, 0, 0.55);
 }
