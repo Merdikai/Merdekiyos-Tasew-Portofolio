@@ -1,5 +1,4 @@
 import React, { useEffect, useState, useMemo } from "react";
-import { Link } from "react-router-dom";
 import { motion, useReducedMotion } from "framer-motion";
 import Header from "../components/Header";
 import Footer from "../components/Footer";
@@ -13,6 +12,8 @@ import HoloPortraitFrame from "../components/HoloPortraitFrame";
 import EarthGlobeCanvas from "../components/EarthGlobeCanvas";
 import TechSphere3D from "../components/TechSphere3D";
 import ServiceIso3D from "../components/ServiceIso3D";
+import PortfolioButton from "../components/PortfolioButton";
+import PortfolioButtonDock from "../components/PortfolioButtonDock";
 import { toggleThemeMode, getSavedMode, type ThemeMode } from "../utils/theme";
 import { sounds } from "../utils/soundEffects";
 import {
@@ -235,8 +236,8 @@ const Portfolio: React.FC = () => {
               transition={{ duration: 0.55, ease: [0.22, 1, 0.36, 1] }}
             >
               <div className="hero-badge">
-                <span className="hero-badge-dot" />
-                <span>Available for Software Engineering Roles</span>
+                <span className="hero-badge-dot" aria-hidden="true" />
+                <span>Open to Software Engineering</span>
               </div>
 
               <h1 className="hero-name">
@@ -250,16 +251,16 @@ const Portfolio: React.FC = () => {
 
               <div className="hero-stats">
                 <div className="hero-stat-box">
-                  <span className="hero-stat-num">1</span>
-                  <span className="hero-stat-label">Year Exp.</span>
+                  <span className="hero-stat-num">2</span>
+                  <span className="hero-stat-label">Years Exp.</span>
                 </div>
                 <div className="hero-stat-box">
-                  <span className="hero-stat-num">5+</span>
+                  <span className="hero-stat-num">7+</span>
                   <span className="hero-stat-label">Production Apps</span>
                 </div>
                 <div className="hero-stat-box">
-                  <span className="hero-stat-num">{certificates.length}</span>
-                  <span className="hero-stat-label">CS Certifications</span>
+                  <span className="hero-stat-num">5+</span>
+                  <span className="hero-stat-label">Certifications</span>
                 </div>
               </div>
 
@@ -269,51 +270,47 @@ const Portfolio: React.FC = () => {
               </p>
 
               <div className="hero-actions">
-                <a
+                <PortfolioButton
+                  variant="12"
                   href="#projects"
-                  className="hero-btn-primary"
+                  label="Explore Projects"
+                  icon={
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" width="15" height="15" aria-hidden="true">
+                      <path d="M5 12h14M12 5l7 7-7 7" />
+                    </svg>
+                  }
                   onClick={(e) => {
-                    sounds.playClick();
                     e.preventDefault();
                     document.getElementById("projects")?.scrollIntoView({ behavior: "smooth" });
                   }}
-                >
-                  <span>Explore Projects</span>
-                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" width="16" height="16">
-                    <path d="M5 12h14M12 5l7 7-7 7" />
-                  </svg>
-                </a>
+                />
 
-                <button
-                  type="button"
+                <PortfolioButton
+                  variant="13"
+                  label="Get In Touch"
                   onClick={() => {
-                    sounds.playClick();
                     document.getElementById("contact")?.scrollIntoView({ behavior: "smooth" });
                   }}
-                  className="hero-btn-outline"
-                >
-                  <span>Get In Touch</span>
-                </button>
+                />
 
-                <button
-                  type="button"
-                  onClick={handleDownloadCV}
-                  className="hero-btn-outline"
-                >
-                  <span>Download CV</span>
-                </button>
-
-                <button
-                  type="button"
-                  onClick={() => {
-                    sounds.playClick();
-                    setIsTerminalOpen(true);
-                  }}
-                  className="hero-btn-terminal"
-                  title="Open Interactive Shell"
-                >
-                  <span>&gt;_ Open CLI</span>
-                </button>
+                <PortfolioButtonDock
+                  variant="flush"
+                  ariaLabel="Quick CV and CLI tools"
+                  items={[
+                    {
+                      key: "hero-cv",
+                      label: "Download CV",
+                      onClick: handleDownloadCV,
+                      title: "Download Resume PDF",
+                    },
+                    {
+                      key: "hero-cli",
+                      label: ">_ Open CLI",
+                      onClick: () => setIsTerminalOpen(true),
+                      title: "Open Interactive Shell",
+                    },
+                  ]}
+                />
               </div>
             </motion.div>
 
@@ -359,33 +356,6 @@ const Portfolio: React.FC = () => {
                 </span>
               ))}
             </div>
-          </div>
-        </section>
-
-        {/* ── SERVICES SECTION ── */}
-        <section id="services" className="section reveal">
-          <div className="section-header-row clean-header">
-            <div>
-              <h2 className="section-title">Core <em>Services</em></h2>
-            </div>
-          </div>
-
-          <div className="services-grid video-services-4col">
-            {servicesData.map((srv, idx) => (
-              <TiltCard key={idx} maxTilt={8} scale={1.015} className="service-card-tilt">
-                <div className="service-card video-service-card">
-                  <div className="service-number">{srv.num}.</div>
-                  <h3 className="service-title">{srv.title}</h3>
-                  <p className="service-desc">{srv.desc}</p>
-                  <div className="service-iso-inline">
-                    {idx === 0 && <ServiceIso3D variant="server" accentColor={accentColor} lowPower={isLowPower} />}
-                    {idx === 1 && <ServiceIso3D variant="cluster" accentColor={accentColor} lowPower={isLowPower} />}
-                    {idx === 2 && <ServiceIso3D variant="shield" accentColor={accentColor} lowPower={isLowPower} />}
-                    {idx === 3 && <ServiceIso3D variant="devices" accentColor={accentColor} lowPower={isLowPower} />}
-                  </div>
-                </div>
-              </TiltCard>
-            ))}
           </div>
         </section>
 
@@ -483,6 +453,43 @@ const Portfolio: React.FC = () => {
             {filteredProjects.map((proj, i) => {
               const projId = proj.id || `project-${i}`;
               const images = proj.images || [];
+              const dockItems = proj.liveUrl
+                ? [
+                    {
+                      key: `${projId}-live`,
+                      label: "Live Demo",
+                      href: proj.liveUrl,
+                      target: "_blank",
+                      primary: true,
+                    },
+                    {
+                      key: `${projId}-code`,
+                      label: "Code",
+                      href: proj.githubUrl,
+                      target: "_blank",
+                    },
+                    {
+                      key: `${projId}-specs`,
+                      label: "Specs",
+                      onClick: () => setSelectedProject(proj),
+                      title: "Inspect Architecture Specs",
+                    },
+                  ]
+                : [
+                    {
+                      key: `${projId}-specs`,
+                      label: "Inspect Specs",
+                      onClick: () => setSelectedProject(proj),
+                      primary: true,
+                    },
+                    {
+                      key: `${projId}-code`,
+                      label: "View Code",
+                      href: proj.githubUrl,
+                      target: "_blank",
+                    },
+                  ];
+
               return (
                 <TiltCard key={projId} maxTilt={6} scale={1.012} className="project-card-tilt">
                   <div className="project-card v2-project-card">
@@ -522,50 +529,11 @@ const Portfolio: React.FC = () => {
                       </div>
 
                       <div className="v2-project-actions">
-                        {proj.liveUrl ? (
-                          <a
-                            href={proj.liveUrl}
-                            target="_blank"
-                            rel="noopener noreferrer"
-                            className="v2-btn-live"
-                            onClick={() => sounds.playClick()}
-                          >
-                            Live Demo
-                          </a>
-                        ) : (
-                          <button
-                            type="button"
-                            className="v2-btn-live"
-                            onClick={() => {
-                              sounds.playClick();
-                              setSelectedProject(proj);
-                            }}
-                          >
-                            Inspect Specs
-                          </button>
-                        )}
-                        <a
-                          href={proj.githubUrl}
-                          target="_blank"
-                          rel="noopener noreferrer"
-                          className="v2-btn-code"
-                          onClick={() => sounds.playClick()}
-                        >
-                          View Code
-                        </a>
-                        {proj.liveUrl && (
-                          <button
-                            type="button"
-                            className="v2-btn-specs"
-                            onClick={() => {
-                              sounds.playClick();
-                              setSelectedProject(proj);
-                            }}
-                            title="Inspect Architecture Specs"
-                          >
-                            Specs
-                          </button>
-                        )}
+                        <PortfolioButtonDock
+                          items={dockItems}
+                          variant="flush"
+                          ariaLabel={`${proj.title} actions`}
+                        />
                       </div>
                     </div>
                   </div>
@@ -584,86 +552,92 @@ const Portfolio: React.FC = () => {
           </div>
 
           <div className="video-exp-timeline exp-timeline-full">
-            {experiences.map((exp, i) => (
-              <div key={i} className="video-exp-card">
-                <div className="video-exp-marker">
-                  <span className="video-exp-dot" />
-                </div>
-                <div className="video-exp-content">
-                  <div className="video-exp-top">
-                    <div className="exp-org-header-row">
-                      {exp.logo && (
-                        <div className="exp-org-logo-wrap">
-                          <img
-                            src={exp.logo}
-                            alt={`${exp.company} logo`}
-                            width="40"
-                            height="40"
-                            loading="lazy"
-                          />
+            {experiences.map((exp, i) => {
+              const expDock = [
+                ...(exp.demo
+                  ? [
+                      {
+                        key: `exp-${i}-demo`,
+                        label: "Live Demo",
+                        href: exp.demo,
+                        target: "_blank",
+                        primary: true,
+                      },
+                    ]
+                  : []),
+                ...(exp.github
+                  ? [
+                      {
+                        key: `exp-${i}-code`,
+                        label: "View Code",
+                        href: exp.github,
+                        target: "_blank",
+                      },
+                    ]
+                  : []),
+              ];
+
+              return (
+                <div key={i} className="video-exp-card">
+                  <div className="video-exp-marker">
+                    <span className="video-exp-dot" />
+                  </div>
+                  <div className="video-exp-content">
+                    <div className="video-exp-top">
+                      <div className="exp-org-header-row">
+                        {exp.logo && (
+                          <div className="exp-org-logo-wrap">
+                            <img
+                              src={exp.logo}
+                              alt={`${exp.company} logo`}
+                              width="40"
+                              height="40"
+                              loading="lazy"
+                            />
+                          </div>
+                        )}
+                        <div>
+                          <h3 className="video-exp-role">{exp.role}</h3>
+                          <p className="video-exp-company">{exp.company} · {exp.location}</p>
                         </div>
-                      )}
-                      <div>
-                        <h3 className="video-exp-role">{exp.role}</h3>
-                        <p className="video-exp-company">{exp.company} · {exp.location}</p>
                       </div>
+                      <span className="video-exp-period">{exp.period}</span>
                     </div>
-                    <span className="video-exp-period">{exp.period}</span>
-                  </div>
-                  <p className="video-exp-desc">{exp.description}</p>
-                  <div className="v2-project-tech-row" style={{ marginBottom: 10 }}>
-                    {exp.technologies.slice(0, 5).map((tech, j) => (
-                      <span key={j} className="v2-tech-pill">{tech}</span>
-                    ))}
-                  </div>
-                  <ul className="video-exp-bullets">
-                    {exp.achievements.slice(0, 2).map((ach, j) => (
-                      <li key={j}>{ach}</li>
-                    ))}
-                  </ul>
-                  <div className="video-exp-actions">
-                    {exp.demo && (
-                      <a
-                        href={exp.demo}
-                        target="_blank"
-                        rel="noopener noreferrer"
-                        className="v2-btn-live"
-                        onClick={() => sounds.playClick()}
-                      >
-                        Live Demo
-                      </a>
-                    )}
-                    {exp.github && (
-                      <a
-                        href={exp.github}
-                        target="_blank"
-                        rel="noopener noreferrer"
-                        className="v2-btn-code"
-                        onClick={() => sounds.playClick()}
-                      >
-                        View Code
-                      </a>
+                    <p className="video-exp-desc">{exp.description}</p>
+                    <div className="v2-project-tech-row" style={{ marginBottom: 10 }}>
+                      {exp.technologies.slice(0, 5).map((tech, j) => (
+                        <span key={j} className="v2-tech-pill">{tech}</span>
+                      ))}
+                    </div>
+                    <ul className="video-exp-bullets">
+                      {exp.achievements.slice(0, 2).map((ach, j) => (
+                        <li key={j}>{ach}</li>
+                      ))}
+                    </ul>
+                    {expDock.length > 0 && (
+                      <div className="video-exp-actions">
+                        <PortfolioButtonDock items={expDock} variant="flush" />
+                      </div>
                     )}
                   </div>
                 </div>
-              </div>
-            ))}
+              );
+            })}
           </div>
         </section>
 
-        {/* ── VERIFIED CERTIFICATIONS (5 Ordered CS Credentials) ── */}
+        {/* ── VERIFIED CERTIFICATIONS (5 Ordered CS Credentials + Descriptions) ── */}
         <section id="certificates" className="section reveal">
           <div className="section-header-row clean-header">
             <div>
               <h2 className="section-title">Verified <em>Certifications</em></h2>
             </div>
-            <Link
+            <PortfolioButton
+              variant="21"
+              size="sm"
               to="/credentials"
-              className="creds-header-link"
-              onClick={() => sounds.playClick()}
-            >
-              View All Credentials ({certificates.length + externalNonCodingCertificates.length}) &rarr;
-            </Link>
+              label={`View All Credentials (${certificates.length + externalNonCodingCertificates.length})`}
+            />
           </div>
 
           <div className="certs-grid clean-certs-grid">
@@ -691,39 +665,36 @@ const Portfolio: React.FC = () => {
                 </div>
 
                 <h3 className="cert-title">{cert.title}</h3>
+                {cert.description && <p className="cert-desc-text">{cert.description}</p>}
 
                 <div className="clean-cert-actions">
-                  <button
-                    type="button"
-                    className="cert-preview-btn"
+                  <PortfolioButton
+                    variant="16"
+                    size="sm"
+                    label="Preview"
                     onClick={() => {
-                      sounds.playClick();
                       setActiveLightbox({
                         images: [cert.image],
                         index: 0,
                         title: `${cert.title} — ${cert.issuer}`,
                       });
                     }}
-                  >
-                    Preview
-                  </button>
+                  />
                   {cert.verificationUrl && (
-                    <a
+                    <PortfolioButton
+                      variant="19"
+                      size="sm"
                       href={cert.verificationUrl}
                       target="_blank"
-                      rel="noopener noreferrer"
-                      className="cert-verify-link"
-                      onClick={() => sounds.playClick()}
-                    >
-                      Verify Credential &rarr;
-                    </a>
+                      label="Verify Credential"
+                    />
                   )}
                 </div>
               </div>
             ))}
           </div>
 
-          {/* Dedicated Entry Button to External & Non-Coding Credentials Page (opens /credentials with all 5 CS + 2 External) */}
+          {/* Dedicated Entry to External & Non-Coding Credentials Page */}
           <div className="external-creds-banner">
             <div className="external-creds-copy">
               <h3>External &amp; Non-Coding Credentials</h3>
@@ -732,17 +703,17 @@ const Portfolio: React.FC = () => {
                 Mulu Feker Organization &amp; Kingdom Sound Ministry) alongside all {certificates.length} CS certificates.
               </p>
             </div>
-            <Link
+            <PortfolioButton
+              variant="14"
+              shape="wide"
               to="/credentials"
-              className="btn-external-creds"
-              onClick={() => sounds.playClick()}
-            >
-              Open Full Credentials Page ({certificates.length + externalNonCodingCertificates.length}) &rarr;
-            </Link>
+              secondaryLabel="Open All Certificates ->"
+              label={`View All Certificates (${certificates.length + externalNonCodingCertificates.length})`}
+            />
           </div>
         </section>
 
-        {/* ── EDUCATION SECTION ── */}
+        {/* ── ACADEMIC EDUCATION SECTION ── */}
         <section id="education" className="section reveal">
           <div className="section-header-row clean-header">
             <div>
@@ -773,7 +744,190 @@ const Portfolio: React.FC = () => {
           </div>
         </section>
 
-        {/* ── VERIFIED REVIEWS SECTION ── */}
+        {/* ── CORE SERVICES SECTION (Placed after Academic Education) ── */}
+        <section id="services" className="section reveal">
+          <div className="section-header-row clean-header">
+            <div>
+              <h2 className="section-title">Core <em>Services</em></h2>
+            </div>
+          </div>
+
+          <div className="services-grid video-services-4col">
+            {servicesData.map((srv, idx) => (
+              <TiltCard key={idx} maxTilt={8} scale={1.015} className="service-card-tilt">
+                <div className="service-card video-service-card">
+                  <div className="service-number">{srv.num}.</div>
+                  <h3 className="service-title">{srv.title}</h3>
+                  <p className="service-desc">{srv.desc}</p>
+                  <div className="service-iso-inline">
+                    {idx === 0 && <ServiceIso3D variant="server" accentColor={accentColor} lowPower={isLowPower} />}
+                    {idx === 1 && <ServiceIso3D variant="cluster" accentColor={accentColor} lowPower={isLowPower} />}
+                    {idx === 2 && <ServiceIso3D variant="shield" accentColor={accentColor} lowPower={isLowPower} />}
+                    {idx === 3 && <ServiceIso3D variant="devices" accentColor={accentColor} lowPower={isLowPower} />}
+                  </div>
+                </div>
+              </TiltCard>
+            ))}
+          </div>
+        </section>
+
+        {/* ── LET'S CONNECT SECTION (Placed before Client Reviews) ── */}
+        <section id="contact" className="section reveal">
+          <div className="section-header-row clean-header">
+            <div>
+              <h2 className="section-title">Let's <em>Connect</em></h2>
+            </div>
+          </div>
+
+          <div className="contact-hero-split">
+            <EarthGlobeCanvas accentColor={accentColor} lowPower={isLowPower} />
+            <div className="video-contact-right">
+              <ContactForm />
+              <div className="video-hud-quick-bar">
+                <PortfolioButton
+                  variant="18"
+                  size="sm"
+                  label=">_ Toggle CLI Mode"
+                  onClick={() => setIsTerminalOpen(true)}
+                />
+                <PortfolioButton
+                  variant="16"
+                  size="sm"
+                  label={currentMode === "dark" ? "Light Theme" : "Dark Theme"}
+                  iconPosition="start"
+                  icon={
+                    currentMode === "dark" ? (
+                      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" width="14" height="14" aria-hidden="true">
+                        <circle cx="12" cy="12" r="5" />
+                        <line x1="12" y1="1" x2="12" y2="3" />
+                        <line x1="12" y1="21" x2="12" y2="23" />
+                        <line x1="4.22" y1="4.22" x2="5.64" y2="5.64" />
+                        <line x1="18.36" y1="18.36" x2="19.78" y2="19.78" />
+                        <line x1="1" y1="12" x2="3" y2="12" />
+                        <line x1="21" y1="12" x2="23" y2="12" />
+                        <line x1="4.22" y1="19.78" x2="5.64" y2="18.36" />
+                        <line x1="18.36" y1="5.64" x2="19.78" y2="4.22" />
+                      </svg>
+                    ) : (
+                      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" width="14" height="14" aria-hidden="true">
+                        <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z" />
+                      </svg>
+                    )
+                  }
+                  onClick={() => {
+                    const next = toggleThemeMode();
+                    setCurrentMode(next);
+                  }}
+                />
+              </div>
+            </div>
+          </div>
+
+          <div className="contact-grid">
+            {contactItems.map((item, i) => {
+              const contactDock = [
+                ...(item.action && item.actionLabel
+                  ? [
+                      {
+                        key: `c-${i}-act`,
+                        label: item.actionLabel,
+                        href: item.action,
+                        target: item.type === "Telegram" || item.type === "Location" ? "_blank" : undefined,
+                        primary: true,
+                      },
+                    ]
+                  : []),
+                ...(item.secondaryAction && item.secondaryLabel
+                  ? [
+                      {
+                        key: `c-${i}-sec`,
+                        label: item.secondaryLabel,
+                        href: item.secondaryAction,
+                        target: "_blank",
+                      },
+                    ]
+                  : []),
+                ...(item.type !== "Location"
+                  ? [
+                      {
+                        key: `c-${i}-copy`,
+                        label: copied === item.type ? "Copied" : "Copy",
+                        onClick: () => handleCopy(item.value, item.type),
+                        active: copied === item.type,
+                        title: `Copy ${item.type}`,
+                      },
+                    ]
+                  : []),
+              ];
+
+              return (
+                <div key={i} className="contact-card">
+                  <div className="contact-card-top">
+                    <div
+                      className="contact-card-icon"
+                      style={{
+                        backgroundColor: `${item.color}15`,
+                        color: item.color,
+                        borderColor: `${item.color}35`,
+                      }}
+                    >
+                      {item.type === "Email" && (
+                        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">
+                          <rect width="20" height="16" x="2" y="4" rx="2" />
+                          <path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7" />
+                        </svg>
+                      )}
+                      {item.type === "Phone" && (
+                        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">
+                          <path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z" />
+                        </svg>
+                      )}
+                      {item.type === "Telegram" && (
+                        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">
+                          <path d="m22 2-7 20-4-9-9-4Z" />
+                          <path d="M22 2 11 13" />
+                        </svg>
+                      )}
+                      {item.type === "Location" && (
+                        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">
+                          <path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0Z" />
+                          <circle cx="12" cy="10" r="3" />
+                        </svg>
+                      )}
+                    </div>
+                    <div
+                      className="contact-badge-pill"
+                      style={{
+                        color: item.color,
+                        backgroundColor: `${item.color}12`,
+                        borderColor: `${item.color}30`,
+                      }}
+                    >
+                      <span className="badge-dot-small" style={{ backgroundColor: item.color }} />
+                      <span>{item.tag}</span>
+                    </div>
+                  </div>
+
+                  <div className="contact-info">
+                    <span className="contact-title">{item.title}</span>
+                    <span className="contact-value">{item.value}</span>
+                    <p className="contact-desc">{item.subtitle}</p>
+                  </div>
+
+                  <div className="contact-actions">
+                    <PortfolioButtonDock
+                      items={contactDock}
+                      variant="flush"
+                      ariaLabel={`${item.title} actions`}
+                    />
+                  </div>
+                </div>
+              );
+            })}
+          </div>
+        </section>
+
+        {/* ── VERIFIED CLIENT REVIEWS SECTION (Placed after Contact) ── */}
         <section id="testimonials" className="section reveal">
           <div className="section-header-row clean-header">
             <div>
@@ -781,16 +935,18 @@ const Portfolio: React.FC = () => {
                 Client <em>Reviews</em> <span className="reviews-score-cyan">(5.0/5.0)</span>
               </h2>
             </div>
-            <button
-              type="button"
-              className="btn-leave-review"
-              onClick={() => {
-                sounds.playClick();
-                setIsReviewModalOpen(true);
-              }}
-            >
-              <span className="btn-star-icon">★</span> Leave a Review
-            </button>
+            <PortfolioButton
+              variant="13"
+              size="sm"
+              label="Leave a Review"
+              iconPosition="start"
+              icon={
+                <svg viewBox="0 0 24 24" fill="currentColor" width="13" height="13" aria-hidden="true">
+                  <polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2" />
+                </svg>
+              }
+              onClick={() => setIsReviewModalOpen(true)}
+            />
           </div>
 
           <div className="testimonials-grid">
@@ -831,138 +987,6 @@ const Portfolio: React.FC = () => {
                     <span className="project-pill-title">{t.verifiedProject}</span>
                   </div>
                 )}
-              </div>
-            ))}
-          </div>
-        </section>
-
-        {/* ── LET'S CONNECT SECTION ── */}
-        <section id="contact" className="section reveal">
-          <div className="section-header-row clean-header">
-            <div>
-              <h2 className="section-title">Let's <em>Connect</em></h2>
-            </div>
-          </div>
-
-          <div className="contact-hero-split">
-            <EarthGlobeCanvas accentColor={accentColor} lowPower={isLowPower} />
-            <div className="video-contact-right">
-              <ContactForm />
-              <div className="video-hud-quick-bar">
-                <button
-                  type="button"
-                  className="video-hud-pill"
-                  onClick={() => {
-                    sounds.playClick();
-                    setIsTerminalOpen(true);
-                  }}
-                >
-                  <span>&gt;_ Toggle CLI Mode</span>
-                </button>
-                <button
-                  type="button"
-                  className="video-hud-pill"
-                  onClick={() => {
-                    sounds.playClick();
-                    const next = toggleThemeMode();
-                    setCurrentMode(next);
-                  }}
-                >
-                  <span>{currentMode === "dark" ? "☀ Light Theme" : "🌙 Dark Theme"}</span>
-                </button>
-              </div>
-            </div>
-          </div>
-
-          <div className="contact-grid">
-            {contactItems.map((item, i) => (
-              <div key={i} className="contact-card">
-                <div className="contact-card-top">
-                  <div
-                    className="contact-card-icon"
-                    style={{
-                      backgroundColor: `${item.color}15`,
-                      color: item.color,
-                      borderColor: `${item.color}35`,
-                    }}
-                  >
-                    {item.type === "Email" && (
-                      <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">
-                        <rect width="20" height="16" x="2" y="4" rx="2" />
-                        <path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7" />
-                      </svg>
-                    )}
-                    {item.type === "Phone" && (
-                      <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">
-                        <path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z" />
-                      </svg>
-                    )}
-                    {item.type === "Telegram" && (
-                      <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">
-                        <path d="m22 2-7 20-4-9-9-4Z" />
-                        <path d="M22 2 11 13" />
-                      </svg>
-                    )}
-                    {item.type === "Location" && (
-                      <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">
-                        <path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0Z" />
-                        <circle cx="12" cy="10" r="3" />
-                      </svg>
-                    )}
-                  </div>
-                  <div
-                    className="contact-badge-pill"
-                    style={{
-                      color: item.color,
-                      backgroundColor: `${item.color}12`,
-                      borderColor: `${item.color}30`,
-                    }}
-                  >
-                    <span className="badge-dot-small" style={{ backgroundColor: item.color }} />
-                    <span>{item.tag}</span>
-                  </div>
-                </div>
-
-                <div className="contact-info">
-                  <span className="contact-title">{item.title}</span>
-                  <span className="contact-value">{item.value}</span>
-                  <p className="contact-desc">{item.subtitle}</p>
-                </div>
-
-                <div className="contact-actions">
-                  {item.action && item.actionLabel && (
-                    <a
-                      href={item.action}
-                      target={item.type === "Telegram" || item.type === "Location" ? "_blank" : undefined}
-                      rel="noopener noreferrer"
-                      className="contact-act-link primary-link"
-                      onClick={() => sounds.playClick()}
-                    >
-                      {item.actionLabel}
-                    </a>
-                  )}
-                  {item.secondaryAction && item.secondaryLabel && (
-                    <a
-                      href={item.secondaryAction}
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      className="contact-act-link secondary-link"
-                      onClick={() => sounds.playClick()}
-                    >
-                      {item.secondaryLabel}
-                    </a>
-                  )}
-                  {item.type !== "Location" && (
-                    <button
-                      type="button"
-                      className="contact-copy-btn"
-                      onClick={() => handleCopy(item.value, item.type)}
-                      title={`Copy ${item.type}`}
-                    >
-                      {copied === item.type ? "✓ Copied" : "Copy"}
-                    </button>
-                  )}
-                </div>
               </div>
             ))}
           </div>
