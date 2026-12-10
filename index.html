@@ -11,8 +11,11 @@
         try {
           var mode = localStorage.getItem('merdi_mode') || 'dark';
           document.documentElement.setAttribute('data-theme', mode);
+          var meta = document.querySelector('meta[name="color-scheme"]');
+          if (meta) meta.setAttribute('content', mode);
           if (mode === 'dark') {
             document.documentElement.classList.add('dark-theme');
+            document.documentElement.classList.add('dark');
           }
         } catch(e) {}
       })();
