@@ -4,6 +4,8 @@ import Header from "../components/Header";
 import Footer from "../components/Footer";
 import ThreeBackground from "../components/ThreeBackground";
 import TerminalDrawer from "../components/TerminalDrawer";
+import PortfolioButton from "../components/PortfolioButton";
+import PortfolioButtonDock from "../components/PortfolioButtonDock";
 import {
   certificates,
   externalNonCodingCertificates,
@@ -56,28 +58,23 @@ export const CredentialsPage: React.FC = () => {
 
         <h2 className="cred-title">{cert.title}</h2>
         <span className="cred-cat-note">{categoryLabel}</span>
+        {cert.description && <p className="cert-desc-text">{cert.description}</p>}
 
         <div className="cred-card-actions">
-          <button
-            type="button"
-            className="cred-btn-secondary"
-            onClick={() => {
-              sounds.playClick();
-              setLightboxCert(cert);
-            }}
-          >
-            View Full Size
-          </button>
+          <PortfolioButton
+            variant="16"
+            size="sm"
+            label="View Full Size"
+            onClick={() => setLightboxCert(cert)}
+          />
           {cert.verificationUrl && (
-            <a
+            <PortfolioButton
+              variant="12"
+              size="sm"
               href={cert.verificationUrl}
               target="_blank"
-              rel="noopener noreferrer"
-              className="cred-btn-primary"
-              onClick={() => sounds.playClick()}
-            >
-              Verify Online
-            </a>
+              label="Verify Online"
+            />
           )}
         </div>
       </div>
@@ -104,42 +101,29 @@ export const CredentialsPage: React.FC = () => {
           </p>
 
           <div className="cred-filter-row" role="tablist" aria-label="Filter credentials">
-            <button
-              type="button"
-              role="tab"
-              aria-selected={filter === "all"}
-              className={`cred-tab-btn ${filter === "all" ? "active" : ""}`}
-              onClick={() => {
-                sounds.playClick();
-                setFilter("all");
-              }}
-            >
-              All ({certificates.length + externalNonCodingCertificates.length})
-            </button>
-            <button
-              type="button"
-              role="tab"
-              aria-selected={filter === "coding"}
-              className={`cred-tab-btn ${filter === "coding" ? "active" : ""}`}
-              onClick={() => {
-                sounds.playClick();
-                setFilter("coding");
-              }}
-            >
-              Computer Science &amp; Coding ({certificates.length})
-            </button>
-            <button
-              type="button"
-              role="tab"
-              aria-selected={filter === "external"}
-              className={`cred-tab-btn ${filter === "external" ? "active" : ""}`}
-              onClick={() => {
-                sounds.playClick();
-                setFilter("external");
-              }}
-            >
-              External Non-Coding ({externalNonCodingCertificates.length})
-            </button>
+            <PortfolioButtonDock
+              variant="flush"
+              items={[
+                {
+                  key: "f-all",
+                  label: `All (${certificates.length + externalNonCodingCertificates.length})`,
+                  active: filter === "all",
+                  onClick: () => setFilter("all"),
+                },
+                {
+                  key: "f-coding",
+                  label: `Computer Science & Coding (${certificates.length})`,
+                  active: filter === "coding",
+                  onClick: () => setFilter("coding"),
+                },
+                {
+                  key: "f-ext",
+                  label: `External Non-Coding (${externalNonCodingCertificates.length})`,
+                  active: filter === "external",
+                  onClick: () => setFilter("external"),
+                },
+              ]}
+            />
           </div>
         </div>
 
