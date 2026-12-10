@@ -43,8 +43,8 @@ const Landing: React.FC = () => {
     const timer = setInterval(() => {
       step++;
       const progress = step / steps;
-      setYears(Math.min(1, Math.round(progress * 1)));
-      setProjects(Math.round(progress * 5));
+      setYears(Math.min(2, Math.round(progress * 2)));
+      setProjects(Math.round(progress * 7));
       setCerts(Math.round(progress * 5));
 
       if (step >= steps) clearInterval(timer);
@@ -82,7 +82,6 @@ const Landing: React.FC = () => {
       <header className="landing-topbar">
         <div className="landing-logo">
           <span>MT</span>
-          <span className="logo-sparkle">✦</span>
         </div>
 
         <div className="landing-topbar-actions">
@@ -102,42 +101,12 @@ const Landing: React.FC = () => {
           <button
             className={`landing-sound-btn ${isSoundOn ? "active" : ""}`}
             onClick={handleToggleSound}
-            title={isSoundOn ? "Mute audio" : "Enable futuristic sound effects"}
+            title={isSoundOn ? "Mute audio" : "Enable sound effects"}
             type="button"
           >
             <span className="landing-wave wave-1" />
             <span className="landing-wave wave-2" />
             <span className="landing-wave wave-3" />
-          </button>
-
-          <button
-            className="landing-sound-btn"
-            onClick={() => {
-              sounds.playClick();
-              const newMode = toggleThemeMode();
-              setCurrentMode(newMode);
-            }}
-            title={currentMode === "dark" ? "Switch to Light Mode" : "Switch to Dark Mode"}
-            aria-label="Toggle theme mode"
-            type="button"
-          >
-            {currentMode === "dark" ? (
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" width="16" height="16">
-                <circle cx="12" cy="12" r="5" />
-                <line x1="12" y1="1" x2="12" y2="3" />
-                <line x1="12" y1="21" x2="12" y2="23" />
-                <line x1="4.22" y1="4.22" x2="5.64" y2="5.64" />
-                <line x1="18.36" y1="18.36" x2="19.78" y2="19.78" />
-                <line x1="1" y1="12" x2="3" y2="12" />
-                <line x1="21" y1="12" x2="23" y2="12" />
-                <line x1="4.22" y1="19.78" x2="5.64" y2="18.36" />
-                <line x1="18.36" y1="5.64" x2="19.78" y2="4.22" />
-              </svg>
-            ) : (
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" width="16" height="16">
-                <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z" />
-              </svg>
-            )}
           </button>
 
           <ThemeSwitcher />
@@ -159,7 +128,7 @@ const Landing: React.FC = () => {
             <div className="landing-left">
               <div className="landing-eyebrow">
                 <span className="eyebrow-beacon" />
-                <span className="eyebrow-text">Available for High-Impact Roles</span>
+                <span className="eyebrow-text">Open to Software Engineering</span>
               </div>
 
               <h1 className="landing-name">
@@ -173,7 +142,7 @@ const Landing: React.FC = () => {
               <div className="landing-stats">
                 <div className="landing-stat">
                   <span className="landing-stat-num">{years}</span>
-                  <span className="landing-stat-label">Year Exp.</span>
+                  <span className="landing-stat-label">Years Exp.</span>
                 </div>
                 <div className="landing-stat-sep" />
                 <div className="landing-stat">
