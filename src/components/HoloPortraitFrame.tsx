@@ -8,15 +8,23 @@ interface HoloPortraitFrameProps {
 }
 
 export const HoloPortraitFrame: React.FC<HoloPortraitFrameProps> = ({
-  src = "/merdi.jpg",
+  src = "/merdi-cutout.png",
   alt = "Merdekiyos Tasew — Full-Stack & Software Engineer",
   size = "lg",
 }) => {
   const frameRef = useRef<HTMLDivElement>(null);
-  const [imageError, setImageError] = useState(false);
-  const [tilt, setTilt] = useState({ rx: 0, ry: 0, active: false });
+  const [fallbackLevel, setFallbackLevel] = useState<0 | 1 | 2>(0);
+  const [tilt, setTilt] = useState({ rx: 0, ry: 0, mx: 50, my: 50, active: false });
 
-  const webpSrc = src === "/merdi.jpg" ? "/merdi.webp" : undefined;
+  const useCutout = src === "/merdi.jpg" || src === "/merdi-cutout.png";
+  const resolvedSrc =
+    fallbackLevel === 0
+      ? useCutout
+        ? "/merdi-cutout.png"
+        : src
+      : fallbackLevel === 1
+      ? "/merdi.jpg"
+      : "";
 
   const handlePointerMove = (e: React.PointerEvent<HTMLDivElement>) => {
     if (!frameRef.current) return;
@@ -24,14 +32,16 @@ export const HoloPortraitFrame: React.FC<HoloPortraitFrameProps> = ({
     const px = (e.clientX - rect.left) / rect.width;
     const py = (e.clientY - rect.top) / rect.height;
     setTilt({
-      rx: (0.5 - py) * 7,
-      ry: (px - 0.5) * 7,
+      rx: (0.5 - py) * 6,
+      ry: (px - 0.5) * 8,
+      mx: px * 100,
+      my: py * 100,
       active: true,
     });
   };
 
   const handlePointerLeave = () => {
-    setTilt({ rx: 0, ry: 0, active: false });
+    setTilt({ rx: 0, ry: 0, mx: 50, my: 50, active: false });
   };
 
   return (
@@ -44,35 +54,36 @@ export const HoloPortraitFrame: React.FC<HoloPortraitFrameProps> = ({
         {
           "--rx": `${tilt.rx.toFixed(2)}deg`,
           "--ry": `${tilt.ry.toFixed(2)}deg`,
+          "--mx": `${tilt.mx.toFixed(1)}%`,
+          "--my": `${tilt.my.toFixed(1)}%`,
         } as React.CSSProperties
       }
     >
-      <div className="portrait-soft-aura" aria-hidden="true" />
+      {/* Slowly hovering atmospheric aura connecting silhouette to active theme background */}
+      <div className="portrait-bg-aurora" aria-hidden="true" />
+      <div className="portrait-bg-secondary-glow" aria-hidden="true" />
 
       <div className="portrait-tilt-plane">
-        <div className="portrait-masked-canvas">
-          {!imageError ? (
-            <picture className="portrait-picture">
-              {webpSrc && <source srcSet={webpSrc} type="image/webp" />}
-              <img
-                src={src}
-                alt={alt}
-                className="portrait-clean-img"
-                width={440}
-                height={500}
-                loading="eager"
-                decoding="async"
-                fetchPriority="high"
-                onError={() => setImageError(true)}
-              />
-            </picture>
-          ) : (
-            <div className="portrait-fallback">MT</div>
-          )}
-
-          {/* Gradual color transition connecting outer portrait pixels to page background */}
-          <div className="portrait-bg-connector" aria-hidden="true" />
-        </div>
+        {fallbackLevel < 2 ? (
+          <picture className="portrait-picture">
+            {fallbackLevel === 0 && useCutout && (
+              <source srcSet="/merdi-cutout.webp" type="image/webp" />
+            )}
+            <img
+              src={resolvedSrc}
+              alt={alt}
+              className="portrait-cutout-img"
+              width={440}
+              height={480}
+              loading="eager"
+              decoding="async"
+              fetchPriority="high"
+              onError={() => setFallbackLevel((prev) => (prev < 2 ? ((prev + 1) as 0 | 1 | 2) : 2))}
+            />
+          </picture>
+        ) : (
+          <div className="portrait-fallback">MT</div>
+        )}
       </div>
     </div>
   );
