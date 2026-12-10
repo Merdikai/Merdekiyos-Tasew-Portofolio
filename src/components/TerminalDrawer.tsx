@@ -131,12 +131,12 @@ export const TerminalDrawer: React.FC<TerminalDrawerProps> = ({
           type: "output",
           text: (
             <div className="term-projects-output">
-              <p>1. <strong>Clinic Management System</strong> [C#, .NET Core, Clean Architecture] - Enterprise healthcare administration</p>
+              <p>1. <strong>Clinic Management System</strong> [C#, .NET Core, Angular] - Live: clinic-management-lake-eight.vercel.app</p>
               <p>2. <strong>Church Management System</strong> [React, TS, Supabase] - Bilingual administration portal</p>
               <p>3. <strong>Nail Booking App</strong> [React, TS, Supabase] - Multi-tenant SaaS booking platform</p>
-              <p>4. <strong>HIDS — Hospital Information Dissemination System</strong> [PHP, MySQL, Security] - Healthcare alert & dispatch portal</p>
-              <p>5. <strong>Training Management System (TMS)</strong> [C#, ASP.NET Core, Angular] - Institutional curriculum & certifications</p>
-              <p>6. <strong>CivicAI</strong> [React, TypeScript, AI Workflow] - Intelligent civic services platform</p>
+              <p>4. <strong>Training Management System (TMS)</strong> [C#, ASP.NET Core, Angular] - Institutional curriculum &amp; certifications</p>
+              <p>5. <strong>CivicAI</strong> [React, TypeScript, AI Workflow] - Intelligent civic services platform</p>
+              <p>6. <strong>HIDS — Hospital Information Dissemination System</strong> [PHP, MySQL, Security] - Healthcare alert &amp; dispatch portal</p>
             </div>
           ),
         });
@@ -148,9 +148,10 @@ export const TerminalDrawer: React.FC<TerminalDrawerProps> = ({
           type: "output",
           text: (
             <div>
-              <p>💼 <strong>Ezer Nail Salon</strong> (2025—2026) · Full Stack &amp; SaaS Developer</p>
-              <p>💼 <strong>Bethel Anfo EECMY Church</strong> (2026) · Full Stack Developer</p>
-              <p>💼 <strong>PEDS PLC</strong> (06/2025—01/2026) · Software Engineering Intern</p>
+              <p><strong>1. Software Engineering Intern</strong> · PEDS PLC (06/2025—01/2026)</p>
+              <p><strong>2. Full Stack Developer</strong> · Bethel Anfo EECMY Church (2026)</p>
+              <p><strong>3. Freelance Web Developer</strong> · Independent Practice (2025—Present)</p>
+              <p><strong>4. Full Stack &amp; SaaS Developer</strong> · Ezer Nail Salon (2025—2026)</p>
             </div>
           ),
         });
