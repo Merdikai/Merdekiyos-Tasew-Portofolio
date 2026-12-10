@@ -1,0 +1,493 @@
+/* ============================================================================
+   MT UNIVERSAL BUTTON SYSTEM — 8 Selected Designs (#12, #13, #14, #16, #18, #19, #21, #23)
+   Synced dynamically to --accent / --accent-rgb / --accent-light / --accent-dark
+   Full Pure Black Obsidian Glass & Crisp Light Mode Support
+   ============================================================================ */
+
+.mt-btn {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.48rem;
+  font-family: var(--font-body, 'Inter', system-ui, sans-serif);
+  font-weight: 600;
+  letter-spacing: 0.01em;
+  cursor: pointer;
+  user-select: none;
+  -webkit-tap-highlight-color: transparent;
+  text-decoration: none;
+  white-space: nowrap;
+  padding: 0.65rem 1.32rem;
+  font-size: 0.85rem;
+  line-height: 1.25;
+  border-radius: 0.75rem;
+  border: 1px solid transparent;
+}
+
+.mt-btn:focus-visible,
+.mt-dock-btn:focus-visible {
+  outline: 2px solid CanvasText;
+  outline-offset: 3px;
+}
+
+/* Size & Shape Modifiers */
+.mt-btn.size-standard { padding: 0.68rem 1.35rem; font-size: 0.85rem; border-radius: 0.75rem; }
+.mt-btn.size-pill     { padding: 0.68rem 1.55rem; font-size: 0.85rem; border-radius: 9999px; }
+.mt-btn.size-compact  { padding: 0.44rem 0.96rem; font-size: 0.76rem; border-radius: 0.58rem; }
+.mt-btn.size-wide     { padding: 0.74rem 2.15rem; font-size: 0.88rem; border-radius: 0.75rem; min-width: 210px; }
+
+/* ── #12: 3D Isometric Extrude Press ── */
+.mt-btn--12 {
+  background: linear-gradient(180deg, var(--accent-light, #818cf8) 0%, var(--accent, #4f46e5) 100%);
+  color: #ffffff !important;
+  border: 1px solid rgba(255, 255, 255, 0.28);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.4),
+    0 5px 0 0 var(--accent-dark, #4338ca),
+    0 12px 24px -6px rgba(var(--accent-rgb, 99, 102, 241), 0.55);
+  transform: translateY(0);
+  transition: transform 0.12s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.12s ease;
+}
+
+.mt-btn--12:hover {
+  transform: translateY(-2px);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.5),
+    0 7px 0 0 var(--accent-dark, #4338ca),
+    0 16px 30px -6px rgba(var(--accent-rgb, 99, 102, 241), 0.72);
+}
+
+.mt-btn--12:active {
+  transform: translateY(4px);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.25),
+    0 1px 0 0 var(--accent-dark, #4338ca),
+    0 4px 10px -2px rgba(var(--accent-rgb, 99, 102, 241), 0.45);
+}
+
+/* ── #13: Rotating Border Beam Sweep ── */
+@property --mt-beam-angle {
+  syntax: '<angle>';
+  initial-value: 0deg;
+  inherits: false;
+}
+
+@keyframes mt-beam-spin {
+  to { --mt-beam-angle: 360deg; }
+}
+
+.mt-btn--13 {
+  padding: 1.5px !important;
+  border: none !important;
+  background: conic-gradient(
+    from var(--mt-beam-angle),
+    rgba(255, 255, 255, 0.12) 220deg,
+    rgba(var(--accent-rgb, 99, 102, 241), 0.55) 295deg,
+    var(--accent, #6366f1) 338deg,
+    #ffffff 360deg
+  );
+  animation: mt-beam-spin 2.8s linear infinite;
+  box-shadow: 0 0 22px -8px rgba(var(--accent-rgb, 99, 102, 241), 0.5);
+  transition: box-shadow 0.25s ease, transform 0.2s ease;
+}
+
+.mt-btn--13:hover {
+  box-shadow: 0 0 32px -4px rgba(var(--accent-rgb, 99, 102, 241), 0.8);
+  transform: translateY(-1px);
+}
+
+.mt-btn--13-inner {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.48rem;
+  width: 100%;
+  height: 100%;
+  background: rgba(8, 8, 12, 0.92);
+  color: #ffffff;
+  border-radius: calc(0.75rem - 1.5px);
+  padding: 0.65rem 1.3rem;
+  backdrop-filter: blur(12px);
+}
+
+.mt-btn--13.size-compact .mt-btn--13-inner { padding: 0.42rem 0.94rem; border-radius: calc(0.58rem - 1.5px); }
+.mt-btn--13.size-pill .mt-btn--13-inner    { padding: 0.65rem 1.52rem; border-radius: 9999px; }
+.mt-btn--13.size-wide .mt-btn--13-inner    { padding: 0.72rem 2.12rem; }
+
+[data-theme="light"] .mt-btn--13 {
+  background: conic-gradient(
+    from var(--mt-beam-angle),
+    rgba(15, 23, 42, 0.12) 220deg,
+    rgba(var(--accent-rgb, 79, 70, 229), 0.45) 295deg,
+    var(--accent, #4f46e5) 355deg,
+    var(--accent-light, #818cf8) 360deg
+  );
+}
+
+[data-theme="light"] .mt-btn--13-inner {
+  background: rgba(255, 255, 255, 0.94);
+  color: #0f172a;
+}
+
+/* ── #14: 3D Cube Flip Button ── */
+.mt-btn--14 {
+  padding: 0 !important;
+  border: none !important;
+  background: transparent;
+  perspective: 720px;
+  height: 42px;
+  min-width: 158px;
+}
+
+.mt-btn--14.size-compact { height: 34px; min-width: 128px; }
+.mt-btn--14.size-wide    { height: 46px; min-width: 214px; }
+
+.mt-btn--14-cube {
+  position: relative;
+  display: block;
+  width: 100%;
+  height: 100%;
+  transform-style: preserve-3d;
+  transition: transform 0.44s cubic-bezier(0.22, 1, 0.36, 1);
+  border-radius: inherit;
+}
+
+.mt-btn--14:hover .mt-btn--14-cube,
+.mt-btn--14:focus-visible .mt-btn--14-cube {
+  transform: rotateX(90deg);
+}
+
+.mt-btn--14-face {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.42rem;
+  border-radius: inherit;
+  backface-visibility: hidden;
+  padding: 0 1.15rem;
+}
+
+.mt-btn--14-front {
+  transform: translateZ(21px);
+  background: rgba(14, 14, 18, 0.88);
+  border: 1px solid rgba(var(--accent-rgb, 99, 102, 241), 0.42);
+  color: #ffffff;
+  backdrop-filter: blur(12px);
+}
+
+.mt-btn--14-bottom {
+  transform: rotateX(-90deg) translateZ(21px);
+  background: var(--accent, #4f46e5);
+  color: #ffffff;
+  box-shadow: 0 0 24px -4px rgba(var(--accent-rgb, 99, 102, 241), 0.7);
+}
+
+[data-theme="light"] .mt-btn--14-front {
+  background: rgba(255, 255, 255, 0.94);
+  border: 1px solid rgba(var(--accent-rgb, 79, 70, 229), 0.35);
+  color: #0f172a;
+}
+
+.mt-btn--14.size-compact .mt-btn--14-front  { transform: translateZ(17px); }
+.mt-btn--14.size-compact .mt-btn--14-bottom { transform: rotateX(-90deg) translateZ(17px); }
+.mt-btn--14.size-wide .mt-btn--14-front     { transform: translateZ(23px); }
+.mt-btn--14.size-wide .mt-btn--14-bottom    { transform: rotateX(-90deg) translateZ(23px); }
+
+/* ── #16: Magnetic Cursor Pull + Radial Spotlight ── */
+.mt-btn--16 {
+  overflow: hidden;
+  background: rgba(14, 14, 18, 0.78);
+  color: #ffffff;
+  border: 1px solid rgba(255, 255, 255, 0.16);
+  backdrop-filter: blur(14px);
+  box-shadow: 0 10px 26px -12px rgba(0, 0, 0, 0.75);
+  transition: transform 0.2s cubic-bezier(0.22, 1, 0.36, 1), border-color 0.2s ease, background-color 0.2s ease;
+}
+
+.mt-btn--16::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(
+    110px circle at var(--mx, 50%) var(--my, 50%),
+    rgba(var(--accent-rgb, 99, 102, 241), 0.42),
+    transparent 72%
+  );
+  opacity: 0;
+  transition: opacity 0.22s ease;
+  pointer-events: none;
+}
+
+.mt-btn--16:hover::before { opacity: 1; }
+.mt-btn--16:hover { border-color: var(--accent-light, #818cf8); }
+.mt-btn--16 > span { position: relative; z-index: 1; display: inline-flex; align-items: center; gap: 0.45rem; }
+
+[data-theme="light"] .mt-btn--16 {
+  background: rgba(255, 255, 255, 0.9);
+  color: #0f172a;
+  border-color: rgba(15, 23, 42, 0.14);
+  box-shadow: 0 6px 18px -6px rgba(15, 23, 42, 0.12);
+}
+
+/* ── #18: Kinetic Scramble / Decode Text ── */
+.mt-btn--18 {
+  font-family: var(--font-mono, 'JetBrains Mono', monospace);
+  background: rgba(10, 10, 14, 0.85);
+  color: var(--accent-light, #a5b4fc);
+  border: 1px solid rgba(var(--accent-rgb, 99, 102, 241), 0.42);
+  backdrop-filter: blur(14px);
+  overflow: hidden;
+  transition: border-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+.mt-btn--18:hover {
+  border-color: var(--accent-light, #818cf8);
+  color: #ffffff;
+  box-shadow: 0 0 24px -6px rgba(var(--accent-rgb, 99, 102, 241), 0.58);
+}
+
+.mt-btn--18::after {
+  content: '';
+  position: absolute;
+  left: 0;
+  bottom: 0;
+  height: 2px;
+  width: 0%;
+  background: linear-gradient(90deg, var(--accent, #6366f1), #ffffff, var(--accent-light, #818cf8));
+  box-shadow: 0 0 10px var(--accent, #6366f1);
+  transition: width 0.36s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.mt-btn--18:hover::after { width: 100%; }
+
+[data-theme="light"] .mt-btn--18 {
+  background: rgba(248, 250, 252, 0.94);
+  color: var(--accent, #4f46e5);
+  border-color: rgba(var(--accent-rgb, 79, 70, 229), 0.35);
+}
+
+[data-theme="light"] .mt-btn--18:hover {
+  color: #0f172a;
+}
+
+/* ── #19: 3D Layered Depth Text Button ── */
+.mt-btn--19-wrap {
+  perspective: 700px;
+  display: inline-block;
+}
+
+.mt-btn--19 {
+  transform-style: preserve-3d;
+  background: rgba(14, 14, 18, 0.84);
+  color: #ffffff;
+  border: 1px solid rgba(var(--accent-rgb, 99, 102, 241), 0.42);
+  backdrop-filter: blur(14px);
+  transition: transform 0.16s ease-out, box-shadow 0.2s ease;
+}
+
+.mt-btn--19:hover {
+  box-shadow: 0 16px 32px -10px rgba(var(--accent-rgb, 99, 102, 241), 0.5);
+}
+
+.mt-btn--19-label {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  transform: translateZ(0px);
+  transition: transform 0.25s cubic-bezier(0.22, 1, 0.36, 1), text-shadow 0.25s ease;
+}
+
+.mt-btn--19:hover .mt-btn--19-label {
+  transform: translateZ(24px) scale(1.04);
+  text-shadow:
+    0 1px 0 var(--accent-dark, #4338ca),
+    0 2px 0 var(--accent-dark, #4338ca),
+    0 6px 14px rgba(var(--accent-rgb, 99, 102, 241), 0.75);
+}
+
+[data-theme="light"] .mt-btn--19 {
+  background: rgba(255, 255, 255, 0.95);
+  color: #0f172a;
+}
+
+/* ── #21: Liquid Wave & Staggered Character Slide ── */
+@keyframes mt-holo-flow {
+  0% { background-position: 0% 50%; }
+  50% { background-position: 100% 50%; }
+  100% { background-position: 0% 50%; }
+}
+
+.mt-btn--21 {
+  background: rgba(255, 255, 255, 0.06);
+  border: 1px solid rgba(255, 255, 255, 0.16);
+  backdrop-filter: blur(14px);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.14);
+  transition: border-color 0.25s ease, box-shadow 0.25s ease;
+}
+
+.mt-btn--21:hover {
+  border-color: rgba(var(--accent-rgb, 99, 102, 241), 0.65);
+  box-shadow: 0 0 26px -8px rgba(var(--accent-rgb, 99, 102, 241), 0.55);
+}
+
+.mt-btn--21-char {
+  display: inline-block;
+  background: linear-gradient(
+    90deg,
+    var(--accent-light, #818cf8),
+    #38bdf8,
+    var(--accent, #6366f1),
+    #34d399,
+    var(--accent-light, #818cf8)
+  );
+  background-size: 260% 260%;
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  animation: mt-holo-flow 3.4s ease infinite;
+  transition: transform 0.32s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.mt-btn--21:hover .mt-btn--21-char {
+  transform: translateY(-3px) scale(1.07);
+}
+
+[data-theme="light"] .mt-btn--21 {
+  background: rgba(255, 255, 255, 0.9);
+  border-color: rgba(15, 23, 42, 0.14);
+}
+
+/* ── #23: Spring Magnification Dock Button Group ── */
+.mt-dock {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.42rem;
+  padding: 0.38rem 0.52rem;
+  border-radius: 1rem;
+  background: rgba(14, 14, 18, 0.72);
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  backdrop-filter: blur(18px) saturate(140%);
+  -webkit-backdrop-filter: blur(18px) saturate(140%);
+  box-shadow:
+    0 10px 28px rgba(0, 0, 0, 0.6),
+    inset 0 1px 0 rgba(255, 255, 255, 0.1);
+}
+
+.mt-dock--flush {
+  padding: 0.32rem 0.44rem;
+  border-radius: 0.9rem;
+}
+
+.mt-dock--header {
+  gap: 0.32rem;
+  padding: 0.28rem 0.36rem;
+  border-radius: 0.82rem;
+  background: rgba(255, 255, 255, 0.04);
+  border-color: rgba(255, 255, 255, 0.12);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.08);
+}
+
+.mt-dock-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.34rem;
+  padding: 0.48rem 0.78rem;
+  border-radius: 0.65rem;
+  font-family: var(--font-body, system-ui, sans-serif);
+  font-size: 0.76rem;
+  font-weight: 600;
+  color: #e4e4e7;
+  background: rgba(255, 255, 255, 0.06);
+  border: 1px solid rgba(255, 255, 255, 0.11);
+  text-decoration: none;
+  white-space: nowrap;
+  transform-origin: bottom center;
+  transition: transform 0.14s cubic-bezier(0.22, 1, 0.36, 1),
+              background-color 0.18s ease,
+              border-color 0.18s ease,
+              color 0.18s ease;
+  cursor: pointer;
+}
+
+.mt-dock--header .mt-dock-btn {
+  padding: 0.36rem 0.56rem;
+  border-radius: 0.56rem;
+  font-size: 0.74rem;
+}
+
+.mt-dock-btn--icon-only {
+  width: 32px;
+  height: 32px;
+  padding: 0 !important;
+}
+
+.mt-dock-btn:hover,
+.mt-dock-btn.is-active {
+  background: var(--accent, #4f46e5);
+  border-color: rgba(255, 255, 255, 0.35);
+  color: #ffffff !important;
+}
+
+.mt-dock-btn--primary {
+  background: rgba(var(--accent-rgb, 99, 102, 241), 0.24);
+  border-color: rgba(var(--accent-rgb, 99, 102, 241), 0.45);
+  color: #ffffff;
+}
+
+[data-theme="light"] .mt-dock {
+  background: rgba(255, 255, 255, 0.85);
+  border-color: rgba(15, 23, 42, 0.12);
+  box-shadow: 0 8px 24px rgba(15, 23, 42, 0.08), inset 0 1px 0 rgba(255, 255, 255, 0.9);
+}
+
+[data-theme="light"] .mt-dock--header {
+  background: rgba(15, 23, 42, 0.04);
+  border-color: rgba(15, 23, 42, 0.1);
+  box-shadow: none;
+}
+
+[data-theme="light"] .mt-dock-btn {
+  background: rgba(255, 255, 255, 0.92);
+  border-color: rgba(15, 23, 42, 0.11);
+  color: #1e293b;
+}
+
+[data-theme="light"] .mt-dock-btn--primary {
+  background: rgba(var(--accent-rgb, 79, 70, 229), 0.12);
+  border-color: rgba(var(--accent-rgb, 79, 70, 229), 0.35);
+  color: var(--accent, #4f46e5);
+}
+
+[data-theme="light"] .mt-dock-btn:hover,
+[data-theme="light"] .mt-dock-btn.is-active {
+  background: var(--accent, #4f46e5);
+  color: #ffffff !important;
+  border-color: transparent;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .mt-btn--13,
+  .mt-btn--21-char {
+    animation: none;
+  }
+  .mt-btn,
+  .mt-btn--14-cube,
+  .mt-btn--19-label,
+  .mt-btn--21-char,
+  .mt-dock-btn {
+    transition: none;
+  }
+}
+
+@media (forced-colors: active) {
+  .mt-btn,
+  .mt-dock-btn {
+    border: 1px solid ButtonText;
+    color: ButtonText;
+    background: ButtonFace;
+  }
+}
