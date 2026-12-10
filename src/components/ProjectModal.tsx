@@ -1,4 +1,5 @@
 import React, { useEffect } from "react";
+import PortfolioButton from "./PortfolioButton";
 import "./ProjectModal.css";
 import { sounds } from "../utils/soundEffects";
 
@@ -106,7 +107,7 @@ export const ProjectModal: React.FC<ProjectModalProps> = ({
         <div className="proj-modal-body">
           <div className="proj-modal-meta">
             {project.featured && (
-              <span className="proj-featured-pill">⭐ Featured Engineering Project</span>
+              <span className="proj-featured-pill">Featured Engineering Project</span>
             )}
             <span className="proj-category-label">{project.category}</span>
           </div>
@@ -154,46 +155,49 @@ export const ProjectModal: React.FC<ProjectModalProps> = ({
           {/* Actions */}
           <div className="proj-modal-actions">
             {project.liveUrl && (
-              <a
+              <PortfolioButton
+                variant="12"
+                size="md"
                 href={project.liveUrl}
                 target="_blank"
-                rel="noopener noreferrer"
-                className="proj-btn-primary"
-                onClick={() => sounds.playClick()}
-              >
-                <span>Launch Live Application</span>
-                <svg
-                  viewBox="0 0 24 24"
-                  fill="none"
-                  stroke="currentColor"
-                  strokeWidth="2"
-                  width="16"
-                  height="16"
-                >
-                  <path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6" />
-                  <polyline points="15 3 21 3 21 9" />
-                  <line x1="10" y1="14" x2="21" y2="3" />
-                </svg>
-              </a>
+                label="Launch Live Application"
+                icon={
+                  <svg
+                    viewBox="0 0 24 24"
+                    fill="none"
+                    stroke="currentColor"
+                    strokeWidth="2"
+                    width="15"
+                    height="15"
+                    aria-hidden="true"
+                  >
+                    <path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6" />
+                    <polyline points="15 3 21 3 21 9" />
+                    <line x1="10" y1="14" x2="21" y2="3" />
+                  </svg>
+                }
+              />
             )}
 
-            <a
+            <PortfolioButton
+              variant="16"
+              size="md"
               href={project.githubUrl}
               target="_blank"
-              rel="noopener noreferrer"
-              className="proj-btn-outline"
-              onClick={() => sounds.playClick()}
-            >
-              <svg
-                viewBox="0 0 24 24"
-                fill="currentColor"
-                width="16"
-                height="16"
-              >
-                <path d="M12 2C6.477 2 2 6.477 2 12c0 4.42 2.865 8.17 6.839 9.49.5.092.682-.217.682-.482 0-.237-.008-.866-.013-1.7-2.782.604-3.369-1.34-3.369-1.34-.454-1.156-1.11-1.464-1.11-1.464-.908-.62.069-.608.069-.608 1.003.07 1.531 1.03 1.531 1.03.892 1.529 2.341 1.087 2.91.832.092-.647.35-1.088.636-1.338-2.22-.253-4.555-1.11-4.555-4.943 0-1.091.39-1.984 1.03-2.682-.103-.253-.447-1.27.098-2.646 0 0 .84-.269 2.75 1.025A9.578 9.578 0 0 1 12 6.836c.85.004 1.705.114 2.504.336 1.909-1.294 2.747-1.025 2.747-1.025.546 1.376.202 2.394.1 2.646.64.699 1.026 1.591 1.026 2.682 0 3.841-2.337 4.687-4.565 4.935.359.309.678.919.678 1.852 0 1.336-.012 2.415-.012 2.743 0 .267.18.578.688.48C19.138 20.167 22 16.418 22 12c0-5.523-4.477-10-10-10z" />
-              </svg>
-              <span>Source Repository</span>
-            </a>
+              label="Source Repository"
+              iconPosition="start"
+              icon={
+                <svg
+                  viewBox="0 0 24 24"
+                  fill="currentColor"
+                  width="15"
+                  height="15"
+                  aria-hidden="true"
+                >
+                  <path d="M12 2C6.477 2 2 6.477 2 12c0 4.42 2.865 8.17 6.839 9.49.5.092.682-.217.682-.482 0-.237-.008-.866-.013-1.7-2.782.604-3.369-1.34-3.369-1.34-.454-1.156-1.11-1.464-1.11-1.464-.908-.62.069-.608.069-.608 1.003.07 1.531 1.03 1.531 1.03.892 1.529 2.341 1.087 2.91.832.092-.647.35-1.088.636-1.338-2.22-.253-4.555-1.11-4.555-4.943 0-1.091.39-1.984 1.03-2.682-.103-.253-.447-1.27.098-2.646 0 0 .84-.269 2.75 1.025A9.578 9.578 0 0 1 12 6.836c.85.004 1.705.114 2.504.336 1.909-1.294 2.747-1.025 2.747-1.025.546 1.376.202 2.394.1 2.646.64.699 1.026 1.591 1.026 2.682 0 3.841-2.337 4.687-4.565 4.935.359.309.678.919.678 1.852 0 1.336-.012 2.415-.012 2.743 0 .267.18.578.688.48C19.138 20.167 22 16.418 22 12c0-5.523-4.477-10-10-10z" />
+                </svg>
+              }
+            />
           </div>
         </div>
       </div>
