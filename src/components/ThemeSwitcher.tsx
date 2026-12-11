@@ -75,12 +75,20 @@ export const ThemeSwitcher: React.FC<ThemeSwitcherProps> = ({
     };
   }, [isOpen]);
 
-  const handleSelectColor = (id: string) => {
+  const handleSelectColor = (id: string, forceDark?: boolean) => {
     sounds.playClick();
+    const targetMode = forceDark ? "dark" : activeMode;
     setActiveTheme(id);
-    applyTheme(id, activeMode);
+    if (forceDark && activeMode !== "dark") {
+      setActiveMode("dark");
+      onModeChange?.("dark");
+    }
+    applyTheme(id, targetMode);
     if (onThemeChange) onThemeChange(id);
   };
+
+  const featuredThemes = themes.filter((t) => t.featured);
+  const accentThemes = themes.filter((t) => !t.featured);
 
   const handleSelectMode = (newMode: ThemeMode) => {
     sounds.playClick();
@@ -171,11 +179,38 @@ export const ThemeSwitcher: React.FC<ThemeSwitcherProps> = ({
             </div>
           </div>
 
-          {/* Accent Color Palette Section */}
+          {/* Featured Signature Themes (Matching Pure Mono & Midnight Gold Looks) */}
+          <div className="theme-section">
+            <div className="theme-dropdown-header">Signature Themes</div>
+            <div className="theme-signature-grid">
+              {featuredThemes.map((t) => {
+                const isSelected = activeTheme === t.id;
+                const isMono = t.id === "mono";
+                return (
+                  <button
+                    key={t.id}
+                    type="button"
+                    className={`theme-sig-card ${isSelected ? "active" : ""}`}
+                    onClick={() => handleSelectColor(t.id, true)}
+                  >
+                    <span
+                      className={`theme-sig-swatch ${isMono ? "swatch-mono" : "swatch-gold"}`}
+                      aria-hidden="true"
+                    />
+                    <span className="theme-sig-name">
+                      {isMono ? "Pure Black" : "Midnight Gold"}
+                    </span>
+                  </button>
+                );
+              })}
+            </div>
+          </div>
+
+          {/* Additional Accent Spectra */}
           <div className="theme-section">
             <div className="theme-dropdown-header">Accent Colors</div>
             <div className="theme-palette-grid">
-              {themes.map((t) => {
+              {accentThemes.map((t) => {
                 const swatchColor =
                   activeMode === "dark" && t.darkColor ? t.darkColor : t.color;
                 return (
