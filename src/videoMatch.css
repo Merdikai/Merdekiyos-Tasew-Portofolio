@@ -160,6 +160,12 @@ section[id] {
   -webkit-text-fill-color: currentColor !important;
 }
 
+[data-theme="dark"][data-accent="midnight-gold"] .hero-name-em,
+[data-theme="dark"][data-accent="midnight-gold"] .name-gradient,
+[data-theme="dark"][data-accent="midnight-gold"] .section-title em {
+  color: #dfc18c !important;
+}
+
 [data-theme="dark"] .hero-subtitle {
   font-size: 1.2rem !important;
   font-weight: 500 !important;
@@ -186,6 +192,12 @@ section[id] {
 [data-theme="dark"] .eyebrow-beacon {
   background: #22c55e !important;
   box-shadow: 0 0 6px rgba(34, 197, 94, 0.65) !important;
+}
+
+[data-theme="dark"][data-accent="mono"] .hero-badge-dot,
+[data-theme="dark"][data-accent="mono"] .eyebrow-beacon {
+  background: #ffffff !important;
+  box-shadow: 0 0 6px rgba(255, 255, 255, 0.55) !important;
 }
 
 [data-theme="light"] .hero-badge,
@@ -265,7 +277,7 @@ section[id] {
 [data-theme="dark"] .btn-gold,
 [data-theme="dark"] .contact-submit-btn {
   background: var(--gold, #6366f1) !important;
-  color: #ffffff !important;
+  color: var(--accent-on, #ffffff) !important;
   border: none !important;
   font-weight: 600 !important;
   border-radius: 10px !important;
@@ -627,7 +639,7 @@ section[id] {
 
 [data-theme="dark"] .category-pill.active {
   background: var(--gold, #6366f1) !important;
-  color: #ffffff !important;
+  color: var(--accent-on, #ffffff) !important;
   border-color: transparent !important;
   font-weight: 700 !important;
 }
@@ -1027,7 +1039,7 @@ section[id] {
 
 [data-theme="dark"] .footer-social-icon:hover {
   border-color: var(--gold, #6366f1) !important;
-  color: #ffffff !important;
+  color: var(--accent-on, #ffffff) !important;
   background: var(--gold, #6366f1) !important;
 }
 
@@ -1693,7 +1705,7 @@ section[id] {
   border-radius: 9px;
   border: none;
   background: var(--gold, #4f46e5);
-  color: #ffffff !important;
+  color: var(--accent-on, #ffffff) !important;
   font-size: 0.78rem;
   font-weight: 600;
   text-decoration: none;
@@ -1733,7 +1745,7 @@ section[id] {
 
 [data-theme="light"] .v2-btn-live {
   background: var(--gold, #4f46e5);
-  color: #ffffff !important;
+  color: var(--accent-on, #ffffff) !important;
 }
 
 [data-theme="light"] .v2-btn-code,
@@ -2171,7 +2183,7 @@ section[id] {
   padding: 11px 20px;
   border-radius: 10px;
   background: var(--gold, #4f46e5);
-  color: #ffffff !important;
+  color: var(--accent-on, #ffffff) !important;
   font-size: 0.84rem;
   font-weight: 600;
   text-decoration: none;

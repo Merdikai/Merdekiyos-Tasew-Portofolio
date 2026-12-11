@@ -37,6 +37,32 @@
   color: #ffffff;
 }
 
+/* Midnight Gold Signature Canvas Override */
+[data-theme="dark"][data-accent="midnight-gold"] {
+  --bg-deep:        #07090e;
+  --bg-base:        #0c0f17;
+  --bg-surface:     #121722;
+  --bg-raised:      #181f2e;
+  --bg-glass:       rgba(14, 18, 28, 0.76);
+  --border-subtle:  rgba(223, 193, 140, 0.14);
+  --border-muted:   rgba(223, 193, 140, 0.24);
+}
+
+[data-theme="dark"][data-accent="midnight-gold"] body {
+  background: #07090e;
+  color: #ffffff;
+}
+
+@media (forced-colors: active) {
+  .project-filter-btn.active,
+  .btn-leave-review,
+  .glass-gallery-jump-btn.active {
+    background: Highlight;
+    color: HighlightText;
+    border-color: Highlight;
+  }
+}
+
 @supports not (scrollbar-color: auto) {
   [data-theme="dark"] ::-webkit-scrollbar-track {
     background: #000000;
@@ -417,7 +443,7 @@
 
 [data-theme="dark"] .project-filter-btn.active {
   background: var(--gold);
-  color: #ffffff;
+  color: var(--accent-on, #ffffff);
   border-color: var(--gold);
 }
 
@@ -491,7 +517,7 @@
 
 [data-theme="dark"] .project-photos-btn:hover {
   background: var(--gold);
-  color: #ffffff;
+  color: var(--accent-on, #ffffff);
 }
 
 [data-theme="dark"] .project-photo-hover-preview {
@@ -539,7 +565,7 @@
 
 [data-theme="dark"] .btn-leave-review {
   background: var(--gold);
-  color: #ffffff;
+  color: var(--accent-on, #ffffff);
   box-shadow: 0 4px 16px rgba(var(--accent-rgb, 99, 102, 241), 0.35);
 }
 
@@ -987,7 +1013,7 @@
 [data-theme="dark"] .glass-gallery-jump-btn.active {
   background: var(--gold);
   border-color: var(--gold);
-  color: #ffffff;
+  color: var(--accent-on, #ffffff);
 }
 
 [data-theme="dark"] .glass-gallery-close-btn {
