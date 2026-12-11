@@ -245,16 +245,17 @@
   display: inline-block;
   margin-top: 8px;
   background: var(--gold, #4f46e5);
-  color: #ffffff !important;
+  color: var(--accent-on, #ffffff) !important;
   font-weight: 600;
   padding: 6px 16px;
   border-radius: 6px;
   text-decoration: none !important;
-  box-shadow: 0 4px 12px rgba(79, 70, 229, 0.25);
+  box-shadow: 0 4px 12px rgba(var(--accent-rgb, 79, 70, 229), 0.25);
 }
 
 .term-cta-btn:hover {
-  background: #4338ca;
+  background: var(--gold, #4f46e5);
+  opacity: 0.92;
   transform: translateY(-1px);
 }
 

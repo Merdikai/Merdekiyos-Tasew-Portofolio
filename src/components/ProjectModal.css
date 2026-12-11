@@ -296,18 +296,19 @@
   align-items: center;
   gap: 8px;
   background: var(--gold, #4f46e5);
-  color: #ffffff !important;
+  color: var(--accent-on, #ffffff) !important;
   font-weight: 600;
   font-size: 0.9rem;
   padding: 11px 22px;
   border-radius: 10px;
   text-decoration: none !important;
-  box-shadow: 0 4px 14px rgba(79, 70, 229, 0.3);
+  box-shadow: 0 4px 14px rgba(var(--accent-rgb, 79, 70, 229), 0.3);
   transition: all 0.2s ease;
 }
 
 .proj-btn-primary:hover {
-  background: #4338ca;
+  background: var(--gold, #4f46e5);
+  opacity: 0.92;
   transform: translateY(-2px);
   box-shadow: 0 8px 20px rgba(79, 70, 229, 0.4);
 }

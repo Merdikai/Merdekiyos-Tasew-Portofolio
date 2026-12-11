@@ -344,18 +344,19 @@
   border-radius: 12px;
   border: none;
   background: var(--gold, #4f46e5);
-  color: #ffffff;
+  color: var(--accent-on, #ffffff);
   font-weight: 700;
   font-size: 0.9rem;
   cursor: pointer;
-  box-shadow: 0 4px 14px rgba(79, 70, 229, 0.3);
+  box-shadow: 0 4px 14px rgba(var(--accent-rgb, 79, 70, 229), 0.3);
   transition: all 0.2s ease;
 }
 
 .review-btn-primary:hover {
-  background: #4338ca;
+  background: var(--gold, #4f46e5);
+  opacity: 0.92;
   transform: translateY(-1px);
-  box-shadow: 0 6px 20px rgba(79, 70, 229, 0.4);
+  box-shadow: 0 6px 20px rgba(var(--accent-rgb, 79, 70, 229), 0.4);
 }
 
 /* ── Success State ── */

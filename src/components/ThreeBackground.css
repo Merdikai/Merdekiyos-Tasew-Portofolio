@@ -178,6 +178,11 @@
   box-shadow: 0 0 6px rgba(34, 197, 94, 0.7);
 }
 
+[data-theme="dark"][data-accent="mono"] .vfx-pulse-dot:not(.paused) {
+  background: #ffffff;
+  box-shadow: 0 0 6px rgba(255, 255, 255, 0.55);
+}
+
 .vfx-pulse-dot.paused {
   background: #f59e0b;
   box-shadow: none;
@@ -369,6 +374,7 @@
 }
 
 .vfx-switch.on .vfx-switch-thumb {
+  background: var(--accent-on, #ffffff);
   transform: translateX(18px);
 }
 
