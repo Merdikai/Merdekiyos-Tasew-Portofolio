@@ -172,13 +172,39 @@
   transition: transform 0.45s cubic-bezier(0.22, 1, 0.36, 1), filter 0.35s ease;
 }
 
-/* Zero hard cutout halo — balanced studio lighting that respects dark & light scenes */
+/* Balanced studio lighting + Monochrome B&W for Pure Mono vs Full Color for Midnight Gold */
 [data-theme="dark"] .portrait-cutout-img {
-  filter: contrast(1.03) saturate(1.01) brightness(0.97);
+  filter: contrast(1.03) saturate(1.02) brightness(0.98);
+}
+
+[data-theme="dark"][data-accent="mono"] .portrait-cutout-img {
+  filter: grayscale(100%) contrast(1.06) brightness(0.97);
+}
+
+[data-theme="dark"][data-accent="mono"] .portrait-bg-aurora {
+  background: radial-gradient(
+    ellipse 68% 72% at var(--mx, 50%) var(--my, 46%),
+    rgba(255, 255, 255, 0.08) 0%,
+    transparent 68%
+  );
+  opacity: 0.55;
+}
+
+[data-theme="dark"][data-accent="midnight-gold"] .portrait-bg-aurora {
+  background: radial-gradient(
+    ellipse 68% 72% at var(--mx, 50%) var(--my, 46%),
+    rgba(223, 193, 140, 0.14) 0%,
+    transparent 68%
+  );
+  opacity: 0.65;
 }
 
 [data-theme="light"] .portrait-cutout-img {
   filter: contrast(1.04) saturate(1.02) brightness(1.0);
+}
+
+[data-theme="light"][data-accent="mono"] .portrait-cutout-img {
+  filter: grayscale(100%) contrast(1.05) brightness(1.01);
 }
 
 .portrait-stage:hover .portrait-cutout-img {

@@ -46,6 +46,41 @@
     #000000;
 }
 
+/* Signature Theme 1: Pure Black Monochrome (Media 1) */
+[data-theme="dark"][data-accent="mono"] .three-bg-container {
+  background: #000000;
+}
+
+[data-theme="dark"][data-accent="mono"] .video-arch-grid {
+  background-image:
+    linear-gradient(rgba(255, 255, 255, 0.03) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(255, 255, 255, 0.03) 1px, transparent 1px),
+    radial-gradient(circle at 0 0, rgba(255, 255, 255, 0.16) 1px, transparent 1.6px);
+  background-size: 64px 64px, 64px 64px, 64px 64px;
+  opacity: 0.9;
+}
+
+[data-theme="dark"][data-accent="mono"] .video-ambient-glow {
+  background: radial-gradient(ellipse at center, rgba(255, 255, 255, 0.035) 0%, transparent 70%);
+}
+
+/* Signature Theme 2: Midnight Champagne Gold (Media 2) */
+[data-theme="dark"][data-accent="midnight-gold"] .three-bg-container {
+  background:
+    radial-gradient(ellipse 75% 55% at 20% 20%, rgba(223, 193, 140, 0.065) 0%, transparent 62%),
+    radial-gradient(ellipse 60% 50% at 80% 80%, rgba(30, 41, 59, 0.25) 0%, transparent 62%),
+    #07090e;
+}
+
+[data-theme="dark"][data-accent="midnight-gold"] .video-arch-grid {
+  background-image:
+    linear-gradient(rgba(255, 255, 255, 0.026) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(255, 255, 255, 0.026) 1px, transparent 1px),
+    radial-gradient(circle at 0 0, rgba(223, 193, 140, 0.22) 1px, transparent 1.6px);
+  background-size: 64px 64px, 64px 64px, 64px 64px;
+  opacity: 0.92;
+}
+
 [data-theme="dark"] .video-arch-grid {
   background-image:
     linear-gradient(rgba(255, 255, 255, 0.025) 1px, transparent 1px),

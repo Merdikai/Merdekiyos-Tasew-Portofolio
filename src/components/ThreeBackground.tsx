@@ -19,9 +19,14 @@ interface ThreeBackgroundProps {
 }
 
 const getActiveAccentColor = (): string => {
-  if (typeof window === "undefined") return "#67e8f9";
+  if (typeof window === "undefined") return "#ffffff";
   const style = getComputedStyle(document.documentElement);
-  return style.getPropertyValue("--gold").trim() || "#67e8f9";
+  return style.getPropertyValue("--gold").trim() || "#ffffff";
+};
+
+const getActiveAccentId = (): string => {
+  if (typeof document === "undefined") return "mono";
+  return document.documentElement.getAttribute("data-accent") || "mono";
 };
 
 const getActiveMode = (): "light" | "dark" => {
@@ -96,10 +101,12 @@ const CameraChoreographer: React.FC<{
 /* ── Mode 1: Deep-Space Volumetric Nebula & Micro-Constellations ── */
 const NebulaScene: React.FC<{
   accentColor: string;
+  accentId: string;
+  themeMode: "light" | "dark";
   isPlaying: boolean;
   lowPower: boolean;
   starTex: THREE.CanvasTexture;
-}> = ({ accentColor, isPlaying, lowPower, starTex }) => {
+}> = ({ accentColor, accentId, themeMode, isPlaying, lowPower, starTex }) => {
   const farStarsRef = useRef<THREE.Points>(null);
   const nearDustRef = useRef<THREE.Points>(null);
 
@@ -109,9 +116,25 @@ const NebulaScene: React.FC<{
   const { farPos, farCol } = useMemo(() => {
     const pos = new Float32Array(farCount * 3);
     const col = new Float32Array(farCount * 3);
+    const isMono = accentId === "mono";
+    const isGold = accentId === "midnight-gold" || accentId === "gold";
     const cAccent = new THREE.Color(accentColor);
-    const cIce = new THREE.Color("#a5f3fc");
-    const cSlate = new THREE.Color("#94a3b8");
+    const cSecondary = new THREE.Color(
+      themeMode === "light"
+        ? "#64748b"
+        : isMono
+        ? "#ffffff"
+        : isGold
+        ? "#f3dfb9"
+        : "#cbd5e1"
+    );
+    const cSlate = new THREE.Color(
+      themeMode === "light"
+        ? "#94a3b8"
+        : isMono
+        ? "#71717a"
+        : "#64748b"
+    );
 
     for (let i = 0; i < farCount; i++) {
       pos[i * 3] = (seeded01(i * 4 + 1) - 0.5) * 52;
@@ -119,13 +142,13 @@ const NebulaScene: React.FC<{
       pos[i * 3 + 2] = -seeded01(i * 4 + 3) * 34 - 2;
 
       const r = seeded01(i * 4 + 4);
-      const chosen = r > 0.7 ? cAccent : r > 0.35 ? cIce : cSlate;
+      const chosen = r > 0.65 ? cAccent : r > 0.32 ? cSecondary : cSlate;
       col[i * 3] = chosen.r;
       col[i * 3 + 1] = chosen.g;
       col[i * 3 + 2] = chosen.b;
     }
     return { farPos: pos, farCol: col };
-  }, [farCount, accentColor]);
+  }, [farCount, accentColor, accentId, themeMode]);
 
   const nearPos = useMemo(() => {
     const pos = new Float32Array(nearCount * 3);
@@ -328,6 +351,7 @@ export const ThreeBackground: React.FC<ThreeBackgroundProps> = ({
   });
   const [isControlsOpen, setIsControlsOpen] = useState<boolean>(false);
   const [accentColor, setAccentColor] = useState<string>(getActiveAccentColor);
+  const [accentId, setAccentId] = useState<string>(getActiveAccentId);
   const [themeMode, setThemeMode] = useState<"light" | "dark">(getActiveMode);
   const pointerRef = useRef({ x: 0, y: 0 });
   const starTex = useMemo(() => createStarTexture(), []);
@@ -335,6 +359,7 @@ export const ThreeBackground: React.FC<ThreeBackgroundProps> = ({
   useEffect(() => {
     const handleThemeChange = () => {
       setAccentColor(getActiveAccentColor());
+      setAccentId(getActiveAccentId());
       setThemeMode(getActiveMode());
     };
     handleThemeChange();
@@ -390,7 +415,14 @@ export const ThreeBackground: React.FC<ThreeBackgroundProps> = ({
           <CameraChoreographer pointerRef={pointerRef} isPlaying={isPlaying} />
 
           {mode === "nebula" && (
-            <NebulaScene accentColor={accentColor} isPlaying={isPlaying} lowPower={lowPower} starTex={starTex} />
+            <NebulaScene
+              accentColor={accentColor}
+              accentId={accentId}
+              themeMode={themeMode}
+              isPlaying={isPlaying}
+              lowPower={lowPower}
+              starTex={starTex}
+            />
           )}
           {mode === "matrix" && (
             <MatrixScene accentColor={accentColor} isPlaying={isPlaying} lowPower={lowPower} starTex={starTex} />
