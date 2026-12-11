@@ -195,19 +195,19 @@ export const TerminalDrawer: React.FC<TerminalDrawerProps> = ({
 
       case "theme": {
         const themeName = args[1]?.toLowerCase();
-        const validThemes = ["indigo", "azure", "violet", "emerald", "gold", "cyan", "amethyst"];
+        const validThemes = ["mono", "midnight-gold", "indigo", "azure", "violet", "emerald", "gold"];
         if (validThemes.includes(themeName)) {
           if (onSelectTheme) onSelectTheme(themeName);
           newLogs.push({
             id: String(Date.now() + 1),
             type: "output",
-            text: `🎨 Theme switched to [${themeName.toUpperCase()}]. Interface updated.`,
+            text: `Theme switched to [${themeName.toUpperCase()}]. Interface updated.`,
           });
         } else {
           newLogs.push({
             id: String(Date.now() + 1),
             type: "error",
-            text: "Usage: theme <indigo | azure | violet | emerald>",
+            text: "Usage: theme <mono | midnight-gold | indigo | azure | violet | emerald | gold>",
           });
         }
         break;
