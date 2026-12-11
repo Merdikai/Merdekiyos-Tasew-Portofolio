@@ -10,7 +10,9 @@
       (function() {
         try {
           var mode = localStorage.getItem('merdi_mode') || 'dark';
+          var accent = localStorage.getItem('merdi_theme') || 'mono';
           document.documentElement.setAttribute('data-theme', mode);
+          document.documentElement.setAttribute('data-accent', accent);
           var meta = document.querySelector('meta[name="color-scheme"]');
           if (meta) meta.setAttribute('content', mode);
           if (mode === 'dark') {
