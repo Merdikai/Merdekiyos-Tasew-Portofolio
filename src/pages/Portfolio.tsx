@@ -384,32 +384,7 @@ const Portfolio: React.FC = () => {
             </div>
           </div>
 
-          <TechSphere3D />
-
-          <div className="skills-grid-4col video-skills-row">
-            {skills.map((skill, i) => (
-              <div
-                key={i}
-                className="video-skill-meter"
-                style={{ "--skill-color": skill.color } as React.CSSProperties}
-              >
-                <div className="video-skill-top">
-                  <h3 className="video-skill-name">{skill.category}</h3>
-                  <span className="video-skill-pct">{skill.percentage}%</span>
-                </div>
-                <div className="skill-bar-bg">
-                  <div
-                    className="skill-bar-fill"
-                    style={{
-                      width: animateSkills ? `${skill.percentage}%` : "0%",
-                      background: skill.color,
-                      transitionDelay: `${i * 0.12}s`,
-                    }}
-                  />
-                </div>
-              </div>
-            ))}
-          </div>
+          <TechSphere3D skills={skills} animateSkills={animateSkills} />
         </section>
 
         {/* ── SELECTED PROJECTS SECTION ── */}
