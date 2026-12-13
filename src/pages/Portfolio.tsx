@@ -1,19 +1,24 @@
-import React, { useEffect, useState, useMemo } from "react";
+import React, { Suspense, lazy, useEffect, useState, useMemo } from "react";
 import { motion, useReducedMotion } from "framer-motion";
 import Header from "../components/Header";
 import Footer from "../components/Footer";
 import ThreeBackground from "../components/ThreeBackground";
 import TiltCard from "../components/TiltCard";
-import TerminalDrawer from "../components/TerminalDrawer";
-import ProjectModal, { type ProjectDetail } from "../components/ProjectModal";
-import { ReviewModal, type ClientReviewSubmission } from "../components/ReviewModal";
+import type { ProjectDetail } from "../components/ProjectModal";
+import type { ClientReviewSubmission } from "../components/ReviewModal";
 import ContactForm from "../components/ContactForm";
 import HoloPortraitFrame from "../components/HoloPortraitFrame";
-import EarthGlobeCanvas from "../components/EarthGlobeCanvas";
 import TechSphere3D from "../components/TechSphere3D";
 import ServiceIso3D from "../components/ServiceIso3D";
 import PortfolioButton from "../components/PortfolioButton";
 import PortfolioButtonDock from "../components/PortfolioButtonDock";
+
+const TerminalDrawer = lazy(() => import("../components/TerminalDrawer"));
+const ProjectModal = lazy(() => import("../components/ProjectModal"));
+const ReviewModal = lazy(() =>
+  import("../components/ReviewModal").then((m) => ({ default: m.ReviewModal }))
+);
+const EarthGlobeCanvas = lazy(() => import("../components/EarthGlobeCanvas"));
 import { toggleThemeMode, getSavedMode, type ThemeMode } from "../utils/theme";
 import { sounds } from "../utils/soundEffects";
 import {
@@ -772,7 +777,9 @@ const Portfolio: React.FC = () => {
           </div>
 
           <div className="contact-hero-split">
-            <EarthGlobeCanvas accentColor={accentColor} lowPower={isLowPower} />
+            <Suspense fallback={<div className="earth-globe-wrapper" aria-hidden="true" />}>
+              <EarthGlobeCanvas accentColor={accentColor} lowPower={isLowPower} />
+            </Suspense>
             <div className="video-contact-right">
               <ContactForm />
               <div className="video-hud-quick-bar">
@@ -985,14 +992,22 @@ const Portfolio: React.FC = () => {
         </section>
       </main>
 
-      <ProjectModal project={selectedProject} onClose={() => setSelectedProject(null)} />
-      <ReviewModal
-        isOpen={isReviewModalOpen}
-        onClose={() => setIsReviewModalOpen(false)}
-        onSubmitReview={handleNewReview}
-        availableProjects={availableProjectTitles}
-      />
-      <TerminalDrawer isOpen={isTerminalOpen} onClose={() => setIsTerminalOpen(false)} />
+      <Suspense fallback={null}>
+        {selectedProject && (
+          <ProjectModal project={selectedProject} onClose={() => setSelectedProject(null)} />
+        )}
+        {isReviewModalOpen && (
+          <ReviewModal
+            isOpen={isReviewModalOpen}
+            onClose={() => setIsReviewModalOpen(false)}
+            onSubmitReview={handleNewReview}
+            availableProjects={availableProjectTitles}
+          />
+        )}
+        {isTerminalOpen && (
+          <TerminalDrawer isOpen={isTerminalOpen} onClose={() => setIsTerminalOpen(false)} />
+        )}
+      </Suspense>
 
       {/* ── GLASS GALLERY POP-UP MODAL ── */}
       {activeGalleryModal && (
