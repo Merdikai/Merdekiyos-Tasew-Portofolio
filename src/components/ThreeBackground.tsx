@@ -123,17 +123,17 @@ const NebulaScene: React.FC<{
       themeMode === "light"
         ? "#64748b"
         : isMono
-        ? "#ffffff"
-        : isGold
-        ? "#f3dfb9"
-        : "#cbd5e1"
+          ? "#ffffff"
+          : isGold
+            ? "#f3dfb9"
+            : "#cbd5e1"
     );
     const cSlate = new THREE.Color(
       themeMode === "light"
         ? "#94a3b8"
         : isMono
-        ? "#71717a"
-        : "#64748b"
+          ? "#71717a"
+          : "#64748b"
     );
 
     for (let i = 0; i < farCount; i++) {
