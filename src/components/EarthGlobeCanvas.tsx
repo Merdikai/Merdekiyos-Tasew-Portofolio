@@ -248,12 +248,11 @@ export const EarthGlobeCanvas: React.FC<EarthGlobeProps> = ({
 }) => {
   const wrapperRef = useRef<HTMLDivElement>(null);
   const pinRef = useRef<HTMLDivElement>(null);
-  const [isVisible, setIsVisible] = useState(false);
+  const [isVisible, setIsVisible] = useState(() => typeof IntersectionObserver === "undefined");
 
   useEffect(() => {
     const el = wrapperRef.current;
     if (!el || typeof IntersectionObserver === "undefined") {
-      setIsVisible(true);
       return;
     }
     const observer = new IntersectionObserver(
