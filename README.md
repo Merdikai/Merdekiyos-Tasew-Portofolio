@@ -29,11 +29,32 @@
 
 ## Visual Showcase
 
-<div align="center">
-  <strong>Midnight Gold &amp; Editorial Hero Architecture (Default Experience)</strong><br />
-  <sub>Layered condensed <code>MERDEKIYOS / TASEW</code> wordmark, transparent portrait cutout, borderless header with live <code>EAT</code> clock, Signature Theme switcher, and Low-Power 3D Engine HUD</sub><br /><br />
-  <img src="public/images/previews/hero-midnight-gold.jpg" alt="Merdekiyos Tasew Current Portfolio Hero — Midnight Gold" width="100%" />
-</div>
+<table>
+  <tr>
+    <td width="50%" align="center">
+      <strong>Midnight Gold (Default Experience)</strong><br />
+      <sub>Layered editorial wordmark, full-color portrait cutout, borderless header with live EAT clock, and Cosmic Nebula backdrop</sub><br /><br />
+      <img src="public/images/previews/hero-midnight-gold.png" alt="Midnight Gold Hero Preview" width="100%" />
+    </td>
+    <td width="50%" align="center">
+      <strong>Pure Black Mono</strong><br />
+      <sub>High-contrast monochrome palette with grayscale portrait treatment and crisp white accents</sub><br /><br />
+      <img src="public/images/previews/hero-pure-black.png" alt="Pure Black Mono Hero Preview" width="100%" />
+    </td>
+  </tr>
+  <tr>
+    <td width="50%" align="center">
+      <strong>Technical Stack &amp; Theme-Synced Meters</strong><br />
+      <sub>Proficiency percentages and animated bars integrated directly inside each stack card</sub><br /><br />
+      <img src="public/images/previews/technical-stack.png" alt="Technical Stack Preview" width="100%" />
+    </td>
+    <td width="50%" align="center">
+      <strong>Selected Projects Showcase</strong><br />
+      <sub>Filterable 3&times;2 production project grid with live demos, GitHub links, and architecture specs</sub><br /><br />
+      <img src="public/images/previews/selected-projects.png" alt="Selected Projects Grid Preview" width="100%" />
+    </td>
+  </tr>
+</table>
 
 ---
 
