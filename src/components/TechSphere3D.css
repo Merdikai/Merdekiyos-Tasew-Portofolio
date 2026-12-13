@@ -39,20 +39,92 @@
   box-shadow: 0 12px 32px rgba(0, 0, 0, 0.75), inset 0 1px 0 rgba(255, 255, 255, 0.08);
 }
 
+.stack-col-header {
+  margin-bottom: 14px;
+  padding-bottom: 12px;
+  border-bottom: 1px solid rgba(15, 23, 42, 0.08);
+}
+
+[data-theme="dark"] .stack-col-header {
+  border-bottom-color: rgba(255, 255, 255, 0.1);
+}
+
+.stack-col-title-row {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 10px;
+  margin-bottom: 9px;
+}
+
 .stack-col-title {
   font-family: var(--font-display);
   font-size: 0.9rem;
   font-weight: 700;
   color: #0f172a;
-  margin-bottom: 14px;
-  padding-bottom: 10px;
-  border-bottom: 1px solid rgba(15, 23, 42, 0.08);
+  margin: 0;
   line-height: 1.3;
 }
 
 [data-theme="dark"] .stack-col-title {
   color: #ffffff;
-  border-bottom-color: rgba(255, 255, 255, 0.1);
+}
+
+.stack-col-pct {
+  font-family: var(--font-mono);
+  font-size: 0.82rem;
+  font-weight: 700;
+  color: var(--gold, #4f46e5);
+  flex-shrink: 0;
+  line-height: 1.3;
+}
+
+[data-theme="dark"] .stack-col-pct {
+  color: var(--gold-bright, #a5b4fc);
+}
+
+[data-theme="dark"][data-accent="mono"] .stack-col-pct {
+  color: #ffffff;
+}
+
+[data-theme="dark"][data-accent="midnight-gold"] .stack-col-pct {
+  color: #ecd3a5;
+}
+
+.stack-meter-track {
+  width: 100%;
+  height: 6px;
+  border-radius: 999px;
+  background: rgba(15, 23, 42, 0.08);
+  overflow: hidden;
+}
+
+[data-theme="dark"] .stack-meter-track {
+  background: rgba(255, 255, 255, 0.08);
+}
+
+.stack-meter-fill {
+  height: 100%;
+  border-radius: 999px;
+  background: linear-gradient(90deg, var(--gold, #4f46e5), var(--gold-bright, #818cf8));
+  box-shadow: 0 0 10px rgba(var(--accent-rgb, 79, 70, 229), 0.35);
+  transition: width 1.15s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+[data-theme="dark"][data-accent="mono"] .stack-meter-fill {
+  background: linear-gradient(90deg, #a1a1aa, #ffffff);
+  box-shadow: 0 0 10px rgba(255, 255, 255, 0.38);
+}
+
+[data-theme="dark"][data-accent="midnight-gold"] .stack-meter-fill {
+  background: linear-gradient(90deg, #b89658, #f3dfb9);
+  box-shadow: 0 0 10px rgba(223, 193, 140, 0.42);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .stack-meter-fill {
+    transition: none;
+  }
 }
 
 .stack-pills-list {

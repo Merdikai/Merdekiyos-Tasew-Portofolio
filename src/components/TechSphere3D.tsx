@@ -1,9 +1,17 @@
 import React from "react";
 import "./TechSphere3D.css";
 
+export interface SkillMetric {
+  category: string;
+  percentage: number;
+  color?: string;
+}
+
 interface TechSphere3DProps {
   accentColor?: string;
   lowPower?: boolean;
+  skills?: SkillMetric[];
+  animateSkills?: boolean;
 }
 
 const TECH_COLUMNS = [
@@ -132,22 +140,58 @@ const renderTechIcon = (id: string) => {
   }
 };
 
-export const TechSphere3D: React.FC<TechSphere3DProps> = () => {
+export const TechSphere3D: React.FC<TechSphere3DProps> = ({
+  skills = [],
+  animateSkills = true,
+}) => {
   return (
     <div className="stack-columns-4">
-      {TECH_COLUMNS.map((col) => (
-        <div key={col.title} className="stack-column-card">
-          <h3 className="stack-col-title">{col.title}</h3>
-          <div className="stack-pills-list">
-            {col.items.map((item) => (
-              <div key={item.id} className="stack-tech-pill">
-                <span className="stack-pill-icon">{renderTechIcon(item.id)}</span>
-                <span className="stack-pill-label">{item.label}</span>
+      {TECH_COLUMNS.map((col, i) => {
+        const matchedSkill = skills.find(
+          (s) => s.category.toLowerCase() === col.title.toLowerCase()
+        );
+        const pct = matchedSkill?.percentage;
+
+        return (
+          <div key={col.title} className="stack-column-card">
+            <div className="stack-col-header">
+              <div className="stack-col-title-row">
+                <h3 className="stack-col-title">{col.title}</h3>
+                {typeof pct === "number" && (
+                  <span className="stack-col-pct">{pct}%</span>
+                )}
               </div>
-            ))}
+              {typeof pct === "number" && (
+                <div
+                  className="stack-meter-track"
+                  role="progressbar"
+                  aria-valuenow={pct}
+                  aria-valuemin={0}
+                  aria-valuemax={100}
+                  aria-label={`${col.title} proficiency`}
+                >
+                  <div
+                    className="stack-meter-fill"
+                    style={{
+                      width: animateSkills ? `${pct}%` : "0%",
+                      transitionDelay: `${i * 0.12}s`,
+                    }}
+                  />
+                </div>
+              )}
+            </div>
+
+            <div className="stack-pills-list">
+              {col.items.map((item) => (
+                <div key={item.id} className="stack-tech-pill">
+                  <span className="stack-pill-icon">{renderTechIcon(item.id)}</span>
+                  <span className="stack-pill-label">{item.label}</span>
+                </div>
+              ))}
+            </div>
           </div>
-        </div>
-      ))}
+        );
+      })}
     </div>
   );
 };
