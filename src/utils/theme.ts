@@ -112,8 +112,8 @@ export const themes: ThemeOption[] = [
 ];
 
 export const getSavedTheme = (): string => {
-  const saved = localStorage.getItem("merdi_theme") || "mono";
-  return themes.some((t) => t.id === saved) ? saved : "mono";
+  const saved = localStorage.getItem("merdi_theme") || "midnight-gold";
+  return themes.some((t) => t.id === saved) ? saved : "midnight-gold";
 };
 
 export const getSavedMode = (): ThemeMode => {
@@ -182,7 +182,7 @@ export const toggleThemeMode = (): ThemeMode => {
   const currentMode =
     (localStorage.getItem("merdi_mode") as ThemeMode) || "dark";
   const newMode: ThemeMode = currentMode === "dark" ? "light" : "dark";
-  const currentTheme = localStorage.getItem("merdi_theme") || "mono";
+  const currentTheme = localStorage.getItem("merdi_theme") || "midnight-gold";
   applyTheme(currentTheme, newMode);
   return newMode;
 };

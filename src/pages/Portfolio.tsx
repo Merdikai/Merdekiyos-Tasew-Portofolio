@@ -47,10 +47,12 @@ const Portfolio: React.FC = () => {
   const [currentMode, setCurrentMode] = useState<ThemeMode>(getSavedMode);
   const [isLowPower] = useState<boolean>(() => {
     try {
-      return localStorage.getItem("merdi_low_power") === "true";
+      const saved = localStorage.getItem("merdi_low_power");
+      if (saved !== null) return saved === "true";
     } catch {
-      return false;
+      // ignore
     }
+    return true;
   });
 
   useEffect(() => {

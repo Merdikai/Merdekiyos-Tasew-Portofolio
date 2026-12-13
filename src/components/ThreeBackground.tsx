@@ -343,11 +343,10 @@ export const ThreeBackground: React.FC<ThreeBackgroundProps> = ({
     try {
       const saved = localStorage.getItem("merdi_low_power");
       if (saved !== null) return saved === "true";
-      if (typeof window !== "undefined" && window.innerWidth < 768) return true;
     } catch {
       // ignore
     }
-    return false;
+    return true;
   });
   const [isControlsOpen, setIsControlsOpen] = useState<boolean>(false);
   const [accentColor, setAccentColor] = useState<string>(getActiveAccentColor);
