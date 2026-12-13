@@ -39,6 +39,19 @@ const CvDownloadSvg = () => (
   </svg>
 );
 
+const getEatTimeString = (): string => {
+  try {
+    return new Intl.DateTimeFormat("en-GB", {
+      timeZone: "Africa/Addis_Ababa",
+      hour: "2-digit",
+      minute: "2-digit",
+      hour12: false,
+    }).format(new Date());
+  } catch {
+    return "--:--";
+  }
+};
+
 const Header: React.FC<HeaderProps> = ({
   logoText = "MT",
   onOpenTerminal,
@@ -49,6 +62,7 @@ const Header: React.FC<HeaderProps> = ({
   const [scrolled, setScrolled] = useState(false);
   const [activeSection, setActiveSection] = useState("home");
   const [progress, setProgress] = useState(0);
+  const [eatTime, setEatTime] = useState<string>(getEatTimeString);
   const [isSoundOn, setIsSoundOn] = useState(sounds.isEnabled());
   const [currentMode, setCurrentMode] = useState<ThemeMode>(getSavedMode);
   const certsWrapRef = useRef<HTMLLIElement>(null);
@@ -59,6 +73,13 @@ const Header: React.FC<HeaderProps> = ({
     location.pathname === "/credentials" || location.pathname === "/certificates";
 
   const totalCertCount = certificates.length + externalNonCodingCertificates.length;
+
+  useEffect(() => {
+    const timer = window.setInterval(() => {
+      setEatTime(getEatTimeString());
+    }, 15000);
+    return () => window.clearInterval(timer);
+  }, []);
 
   useEffect(() => {
     const handleSync = (e: Event) => {
@@ -347,7 +368,9 @@ const Header: React.FC<HeaderProps> = ({
                   <li key={item.id} className="nav-item">
                     <a
                       href={`/#${item.id}`}
-                      className={`nav-link ${isActive ? "active" : ""}`}
+                      className={`nav-link ${item.id === "contact" ? "nav-link--contact" : ""} ${
+                        isActive ? "active" : ""
+                      }`}
                       aria-current={isActive ? "location" : undefined}
                       onClick={(e) => handleNavClick(e, item.id)}
                     >
@@ -360,6 +383,15 @@ const Header: React.FC<HeaderProps> = ({
           </nav>
 
           <div className="nav-extra-actions">
+            <div
+              className="nav-eat-clock"
+              title="East Africa Time (Addis Ababa, EAT)"
+              aria-label={`Local time ${eatTime} EAT`}
+            >
+              <span className="nav-eat-dot" aria-hidden="true" />
+              <span className="nav-eat-text">{eatTime} EAT</span>
+            </div>
+
             <div className="header-dock-desktop">
               <PortfolioButtonDock
                 items={socialAndUtilityDock}
