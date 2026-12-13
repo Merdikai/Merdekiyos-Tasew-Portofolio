@@ -383,12 +383,14 @@
 }
 
 .mt-dock--header {
-  gap: 0.32rem;
-  padding: 0.28rem 0.36rem;
-  border-radius: 0.82rem;
-  background: rgba(255, 255, 255, 0.04);
-  border-color: rgba(255, 255, 255, 0.12);
-  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.08);
+  gap: 0.34rem;
+  padding: 0;
+  border-radius: 0;
+  background: transparent;
+  border: none;
+  box-shadow: none;
+  backdrop-filter: none;
+  -webkit-backdrop-filter: none;
 }
 
 .mt-dock-btn {
@@ -446,8 +448,8 @@
 }
 
 [data-theme="light"] .mt-dock--header {
-  background: rgba(15, 23, 42, 0.04);
-  border-color: rgba(15, 23, 42, 0.1);
+  background: transparent;
+  border: none;
   box-shadow: none;
 }
 

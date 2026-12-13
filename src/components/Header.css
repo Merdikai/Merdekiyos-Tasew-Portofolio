@@ -559,7 +559,12 @@
   }
 }
 
-@media (max-width: 1380px) {
+.header-dock-desktop .mt-dock-btn--icon-only {
+  width: 28px;
+  height: 28px;
+}
+
+@media (max-width: 1220px) {
   .header-dock-desktop .mt-dock-btn--icon-only {
     display: none;
   }
