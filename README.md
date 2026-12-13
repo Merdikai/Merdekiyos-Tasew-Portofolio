@@ -29,32 +29,11 @@
 
 ## Visual Showcase
 
-<table>
-  <tr>
-    <td width="50%" align="center">
-      <strong>Midnight Gold &amp; Dark Mode</strong><br />
-      <sub>Layered editorial wordmark, full-color portrait cutout, live EAT clock, and 3D starfield</sub><br /><br />
-      <img src="public/images/previews/landing-preview-dark.png" alt="Portfolio Dark Mode Preview" width="100%" />
-    </td>
-    <td width="50%" align="center">
-      <strong>Light Mode Architecture</strong><br />
-      <sub>High-contrast architectural surfaces synced across all 5 accent presets</sub><br /><br />
-      <img src="public/images/previews/landing-preview-light.png" alt="Portfolio Light Mode Preview" width="100%" />
-    </td>
-  </tr>
-  <tr>
-    <td width="50%" align="center">
-      <strong>Engineering Overview &amp; Technical Stack</strong><br />
-      <sub>Theme-synced proficiency meters integrated directly inside category cards</sub><br /><br />
-      <img src="public/images/previews/portfolio-preview-dark.png" alt="Main Portfolio Overview" width="100%" />
-    </td>
-    <td width="50%" align="center">
-      <strong>Interactive Project Inspection</strong><br />
-      <sub>Live hover previews, multi-screenshot lightbox, and architecture specs modal</sub><br /><br />
-      <img src="public/images/previews/project-hover-preview.png" alt="Project Photo Hover Preview" width="100%" />
-    </td>
-  </tr>
-</table>
+<div align="center">
+  <strong>Midnight Gold &amp; Editorial Hero Architecture (Default Experience)</strong><br />
+  <sub>Layered condensed <code>MERDEKIYOS / TASEW</code> wordmark, transparent portrait cutout, borderless header with live <code>EAT</code> clock, Signature Theme switcher, and Low-Power 3D Engine HUD</sub><br /><br />
+  <img src="public/images/previews/hero-midnight-gold.jpg" alt="Merdekiyos Tasew Current Portfolio Hero — Midnight Gold" width="100%" />
+</div>
 
 ---
 
