@@ -130,13 +130,226 @@ section[id] {
   flex: 1;
 }
 
-/* ── Open Hero Section ── */
+/* ── Open Hero Section (Editorial Wordmark + Layered Portrait) ── */
 .hero-section {
   min-height: calc(100vh - 80px);
   display: flex;
   align-items: center;
   padding-top: 32px !important;
   padding-bottom: 56px !important;
+}
+
+.hero-editorial {
+  flex-direction: column;
+  justify-content: space-between;
+  align-items: stretch;
+  min-height: calc(100vh - 74px);
+  padding-top: 14px !important;
+  padding-bottom: 34px !important;
+  gap: 16px;
+}
+
+.hero-editorial-stage {
+  position: relative;
+  width: 100%;
+  min-height: clamp(350px, 44vw, 500px);
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+}
+
+.hero-editorial-title {
+  margin: 0;
+  display: contents;
+}
+
+.hero-wordmark-first,
+.hero-wordmark-last {
+  font-family: var(--font-hero-wordmark, 'Anton', Impact, sans-serif);
+  font-size: clamp(3.4rem, 11.2vw, 9.4rem);
+  font-weight: 400;
+  line-height: 0.88;
+  letter-spacing: -0.02em;
+  text-transform: uppercase;
+  user-select: none;
+  pointer-events: none;
+  background: linear-gradient(180deg, #faf3e6 0%, #eadbc0 42%, #8d96a6 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+.hero-wordmark-first {
+  position: relative;
+  z-index: 1;
+  align-self: flex-start;
+}
+
+.hero-wordmark-last {
+  position: relative;
+  z-index: 3;
+  align-self: flex-end;
+  text-align: right;
+  margin-top: auto;
+}
+
+[data-theme="dark"][data-accent="mono"] .hero-wordmark-first,
+[data-theme="dark"][data-accent="mono"] .hero-wordmark-last {
+  background: linear-gradient(180deg, #ffffff 0%, #e4e4e7 48%, #71717a 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+[data-theme="light"] .hero-wordmark-first,
+[data-theme="light"] .hero-wordmark-last {
+  background: linear-gradient(180deg, #0f172a 0%, #1e293b 52%, #64748b 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+.hero-editorial-portrait {
+  position: absolute;
+  left: 51%;
+  bottom: -10px;
+  transform: translateX(-50%);
+  z-index: 2;
+  width: min(440px, 42vw);
+  pointer-events: auto;
+}
+
+.hero-editorial-portrait .portrait-stage-lg {
+  width: 100%;
+  height: clamp(300px, 40vw, 445px);
+}
+
+.hero-editorial-bottom {
+  position: relative;
+  z-index: 4;
+  display: grid;
+  grid-template-columns: minmax(0, 1.15fr) minmax(0, 0.85fr);
+  gap: 36px;
+  align-items: end;
+  padding-top: 8px;
+}
+
+.hero-editorial-bio {
+  font-size: clamp(0.98rem, 1.42vw, 1.22rem);
+  line-height: 1.5;
+  font-weight: 400;
+  color: #d4d4d8;
+  margin: 0 0 20px;
+  max-width: 560px;
+}
+
+.hero-editorial-bio strong {
+  color: #ffffff;
+  font-weight: 600;
+}
+
+[data-theme="light"] .hero-editorial-bio {
+  color: #334155;
+}
+
+[data-theme="light"] .hero-editorial-bio strong {
+  color: #0f172a;
+}
+
+.hero-editorial-meta {
+  margin: 0;
+  display: flex;
+  flex-direction: column;
+  width: 100%;
+}
+
+.hero-meta-row {
+  display: grid;
+  grid-template-columns: 104px 1fr;
+  gap: 14px;
+  align-items: center;
+  padding: 9px 0;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+  font-size: 0.82rem;
+}
+
+.hero-meta-row:last-child {
+  border-bottom: none;
+}
+
+.hero-meta-row dt {
+  color: #71717a;
+  font-weight: 500;
+  margin: 0;
+}
+
+.hero-meta-row dd {
+  color: #e4e4e7;
+  font-weight: 500;
+  margin: 0;
+}
+
+.hero-meta-status {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.hero-meta-status .hero-badge-dot {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  flex-shrink: 0;
+}
+
+[data-theme="light"] .hero-meta-row {
+  border-bottom-color: rgba(15, 23, 42, 0.1);
+}
+
+[data-theme="light"] .hero-meta-row dt {
+  color: #64748b;
+}
+
+[data-theme="light"] .hero-meta-row dd {
+  color: #0f172a;
+}
+
+@media (max-width: 900px) {
+  .hero-editorial {
+    min-height: auto;
+    padding-top: 20px !important;
+    gap: 24px;
+  }
+
+  .hero-editorial-stage {
+    min-height: auto;
+    align-items: center;
+  }
+
+  .hero-wordmark-first,
+  .hero-wordmark-last {
+    font-size: clamp(2.8rem, 13.5vw, 5.4rem);
+    align-self: center;
+    text-align: center;
+  }
+
+  .hero-editorial-portrait {
+    position: relative;
+    left: auto;
+    bottom: auto;
+    transform: none;
+    width: min(320px, 78vw);
+    margin: -22px auto -24px;
+  }
+
+  .hero-editorial-portrait .portrait-stage-lg {
+    height: 310px;
+  }
+
+  .hero-editorial-bottom {
+    grid-template-columns: 1fr;
+    gap: 22px;
+  }
 }
 
 .hero-eyebrow-pill {
