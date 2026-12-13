@@ -57,15 +57,15 @@ function createStarTexture(): THREE.CanvasTexture {
 /* ── Scroll-linked Camera + Pointer Parallax Rig ── */
 const CameraChoreographer: React.FC<{
   pointerRef: React.MutableRefObject<{ x: number; y: number }>;
+  scrollProgressRef: React.MutableRefObject<number>;
   isPlaying: boolean;
-}> = ({ pointerRef, isPlaying }) => {
+}> = ({ pointerRef, scrollProgressRef, isPlaying }) => {
   const smoothedScroll = useRef(0);
   const smoothedPointer = useRef({ x: 0, y: 0 });
 
   useFrame((state, delta) => {
     const dt = Math.min(delta, 0.05);
-    const maxScroll = Math.max(1, document.documentElement.scrollHeight - window.innerHeight);
-    const targetScroll = Math.min(1, Math.max(0, window.scrollY / maxScroll));
+    const targetScroll = scrollProgressRef.current;
     smoothedScroll.current = THREE.MathUtils.lerp(smoothedScroll.current, targetScroll, dt * 3.5);
 
     smoothedPointer.current.x = THREE.MathUtils.lerp(
@@ -353,7 +353,33 @@ export const ThreeBackground: React.FC<ThreeBackgroundProps> = ({
   const [accentId, setAccentId] = useState<string>(getActiveAccentId);
   const [themeMode, setThemeMode] = useState<"light" | "dark">(getActiveMode);
   const pointerRef = useRef({ x: 0, y: 0 });
+  const scrollProgressRef = useRef(0);
+  const [isTabVisible, setIsTabVisible] = useState<boolean>(() =>
+    typeof document === "undefined" ? true : document.visibilityState === "visible"
+  );
   const starTex = useMemo(() => createStarTexture(), []);
+
+  useEffect(() => {
+    const updateScrollProgress = () => {
+      const maxScroll = Math.max(1, document.documentElement.scrollHeight - window.innerHeight);
+      scrollProgressRef.current = Math.min(1, Math.max(0, window.scrollY / maxScroll));
+    };
+    updateScrollProgress();
+    window.addEventListener("scroll", updateScrollProgress, { passive: true });
+    window.addEventListener("resize", updateScrollProgress, { passive: true });
+    return () => {
+      window.removeEventListener("scroll", updateScrollProgress);
+      window.removeEventListener("resize", updateScrollProgress);
+    };
+  }, []);
+
+  useEffect(() => {
+    const onVisibilityChange = () => {
+      setIsTabVisible(document.visibilityState === "visible");
+    };
+    document.addEventListener("visibilitychange", onVisibilityChange);
+    return () => document.removeEventListener("visibilitychange", onVisibilityChange);
+  }, []);
 
   useEffect(() => {
     const handleThemeChange = () => {
@@ -402,8 +428,9 @@ export const ThreeBackground: React.FC<ThreeBackgroundProps> = ({
     <>
       <div className="three-bg-container" aria-hidden="true">
         <Canvas
+          frameloop={isPlaying && isTabVisible ? "always" : "demand"}
           camera={{ position: [0, 0, 16], fov: 50 }}
-          dpr={lowPower ? [1, 1] : [1, 1.75]}
+          dpr={lowPower ? [1, 1] : [1, 1.5]}
           gl={{
             alpha: true,
             antialias: !lowPower,
@@ -411,7 +438,11 @@ export const ThreeBackground: React.FC<ThreeBackgroundProps> = ({
           }}
           className="three-canvas"
         >
-          <CameraChoreographer pointerRef={pointerRef} isPlaying={isPlaying} />
+          <CameraChoreographer
+            pointerRef={pointerRef}
+            scrollProgressRef={scrollProgressRef}
+            isPlaying={isPlaying}
+          />
 
           {mode === "nebula" && (
             <NebulaScene

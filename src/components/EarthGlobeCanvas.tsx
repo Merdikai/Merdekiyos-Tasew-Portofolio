@@ -1,4 +1,4 @@
-import React, { useMemo, useRef } from "react";
+import React, { useEffect, useMemo, useRef, useState } from "react";
 import { Canvas, useFrame } from "@react-three/fiber";
 import { OrbitControls, Line } from "@react-three/drei";
 import * as THREE from "three";
@@ -246,7 +246,25 @@ export const EarthGlobeCanvas: React.FC<EarthGlobeProps> = ({
   accentColor,
   lowPower = false,
 }) => {
+  const wrapperRef = useRef<HTMLDivElement>(null);
   const pinRef = useRef<HTMLDivElement>(null);
+  const [isVisible, setIsVisible] = useState(false);
+
+  useEffect(() => {
+    const el = wrapperRef.current;
+    if (!el || typeof IntersectionObserver === "undefined") {
+      setIsVisible(true);
+      return;
+    }
+    const observer = new IntersectionObserver(
+      (entries) => {
+        setIsVisible(entries[0]?.isIntersecting ?? false);
+      },
+      { rootMargin: "240px 0px" }
+    );
+    observer.observe(el);
+    return () => observer.disconnect();
+  }, []);
 
   const handlePinUpdate = (x: number, y: number, visible: boolean) => {
     const el = pinRef.current;
@@ -257,13 +275,15 @@ export const EarthGlobeCanvas: React.FC<EarthGlobeProps> = ({
 
   return (
     <div
+      ref={wrapperRef}
       className="earth-globe-wrapper"
       aria-label="Interactive 3D wireframe Earth globe centered on Addis Ababa, Ethiopia"
     >
       <Canvas
+        frameloop={isVisible ? "always" : "never"}
         camera={{ position: [0, 0.2, 4.5], fov: 42 }}
-        dpr={lowPower ? [1, 1] : [1, 1.75]}
-        gl={{ antialias: !lowPower, alpha: true, powerPreference: "high-performance" }}
+        dpr={lowPower ? [1, 1] : [1, 1.5]}
+        gl={{ antialias: !lowPower, alpha: true, powerPreference: lowPower ? "low-power" : "high-performance" }}
       >
         <ambientLight intensity={0.75} />
         <pointLight position={[5, 4, 5]} intensity={1.2} color={accentColor} />

@@ -1,4 +1,4 @@
-import React, { useRef, useState, useCallback } from "react";
+import React, { useRef, useCallback, useEffect } from "react";
 import "./TiltCard.css";
 import { sounds } from "../utils/soundEffects";
 
@@ -12,6 +12,8 @@ interface TiltCardProps {
   style?: React.CSSProperties;
 }
 
+const DEFAULT_TRANSFORM = "perspective(1000px) rotateX(0deg) rotateY(0deg) scale3d(1, 1, 1)";
+
 export const TiltCard: React.FC<TiltCardProps> = ({
   children,
   className = "",
@@ -22,42 +24,45 @@ export const TiltCard: React.FC<TiltCardProps> = ({
   style = {},
 }) => {
   const cardRef = useRef<HTMLDivElement>(null);
-  const [transform, setTransform] = useState<string>("");
-  const [glareStyle, setGlareStyle] = useState<React.CSSProperties>({ opacity: 0 });
+  const glareRef = useRef<HTMLDivElement>(null);
+  const rafRef = useRef<number | null>(null);
+
+  useEffect(() => {
+    return () => {
+      if (rafRef.current !== null) cancelAnimationFrame(rafRef.current);
+    };
+  }, []);
 
   const handleMouseMove = useCallback(
     (e: React.MouseEvent<HTMLDivElement>) => {
       const card = cardRef.current;
       if (!card) return;
+      const clientX = e.clientX;
+      const clientY = e.clientY;
 
-      const rect = card.getBoundingClientRect();
-      const width = rect.width;
-      const height = rect.height;
+      if (rafRef.current !== null) cancelAnimationFrame(rafRef.current);
+      rafRef.current = requestAnimationFrame(() => {
+        const rect = card.getBoundingClientRect();
+        if (!rect.width || !rect.height) return;
 
-      // Mouse position relative to center of the card (-1 to 1)
-      const mouseX = e.clientX - rect.left;
-      const mouseY = e.clientY - rect.top;
+        const mouseX = clientX - rect.left;
+        const mouseY = clientY - rect.top;
+        const pctX = (mouseX / rect.width) * 2 - 1;
+        const pctY = (mouseY / rect.height) * 2 - 1;
 
-      const pctX = (mouseX / width) * 2 - 1;
-      const pctY = (mouseY / height) * 2 - 1;
+        const rotateX = -pctY * maxTilt;
+        const rotateY = pctX * maxTilt;
 
-      // Rotation angles (inverted Y for natural tilt)
-      const rotateX = -pctY * maxTilt;
-      const rotateY = pctX * maxTilt;
+        card.style.transform = `perspective(1000px) rotateX(${rotateX.toFixed(2)}deg) rotateY(${rotateY.toFixed(2)}deg) scale3d(${scale}, ${scale}, ${scale})`;
 
-      setTransform(
-        `perspective(1000px) rotateX(${rotateX.toFixed(2)}deg) rotateY(${rotateY.toFixed(2)}deg) scale3d(${scale}, ${scale}, ${scale})`
-      );
-
-      if (glare) {
-        // Holographic glare angle & intensity for clean light mode
-        const glareX = (mouseX / width) * 100;
-        const glareY = (mouseY / height) * 100;
-        setGlareStyle({
-          opacity: 0.45,
-          background: `radial-gradient(circle at ${glareX}% ${glareY}%, rgba(255, 255, 255, 0.8) 0%, rgba(99, 102, 241, 0.12) 40%, transparent 80%)`,
-        });
-      }
+        if (glare && glareRef.current) {
+          const glareX = (mouseX / rect.width) * 100;
+          const glareY = (mouseY / rect.height) * 100;
+          glareRef.current.style.opacity = "0.45";
+          glareRef.current.style.transition = "none";
+          glareRef.current.style.background = `radial-gradient(circle at ${glareX.toFixed(1)}% ${glareY.toFixed(1)}%, rgba(255, 255, 255, 0.8) 0%, rgba(99, 102, 241, 0.12) 40%, transparent 80%)`;
+        }
+      });
     },
     [maxTilt, scale, glare]
   );
@@ -67,8 +72,17 @@ export const TiltCard: React.FC<TiltCardProps> = ({
   }, []);
 
   const handleMouseLeave = useCallback(() => {
-    setTransform("perspective(1000px) rotateX(0deg) rotateY(0deg) scale3d(1, 1, 1)");
-    setGlareStyle({ opacity: 0, transition: "opacity 0.5s ease" });
+    if (rafRef.current !== null) {
+      cancelAnimationFrame(rafRef.current);
+      rafRef.current = null;
+    }
+    if (cardRef.current) {
+      cardRef.current.style.transform = DEFAULT_TRANSFORM;
+    }
+    if (glareRef.current) {
+      glareRef.current.style.opacity = "0";
+      glareRef.current.style.transition = "opacity 0.5s ease";
+    }
   }, []);
 
   return (
@@ -81,11 +95,11 @@ export const TiltCard: React.FC<TiltCardProps> = ({
       onClick={onClick}
       style={{
         ...style,
-        transform: transform || "perspective(1000px) rotateX(0deg) rotateY(0deg) scale3d(1, 1, 1)",
+        transform: DEFAULT_TRANSFORM,
       }}
     >
       <div className="tilt-card-content">{children}</div>
-      {glare && <div className="tilt-card-glare" style={glareStyle} />}
+      {glare && <div ref={glareRef} className="tilt-card-glare" style={{ opacity: 0 }} />}
     </div>
   );
 };
