@@ -227,46 +227,52 @@ const Portfolio: React.FC = () => {
 
       <main className="main-content">
         {/* ── HERO SECTION ── */}
-        <section id="home" className="hero-section reveal in-view">
-          <div className="hero-split-grid">
+        <section id="home" className="hero-section hero-editorial reveal in-view">
+          <div className="hero-editorial-stage">
+            <h1 className="hero-editorial-title" aria-label="Merdekiyos Tasew — Full-Stack & Software Engineer">
+              <motion.span
+                className="hero-wordmark-first"
+                initial={shouldReduceMotion ? false : { opacity: 0, y: 18 }}
+                animate={{ opacity: 1, y: 0 }}
+                transition={{ duration: 0.55, ease: [0.22, 1, 0.36, 1] }}
+              >
+                MERDEKIYOS
+              </motion.span>
+              <motion.span
+                className="hero-wordmark-last"
+                initial={shouldReduceMotion ? false : { opacity: 0, y: 22 }}
+                animate={{ opacity: 1, y: 0 }}
+                transition={{ duration: 0.6, delay: 0.1, ease: [0.22, 1, 0.36, 1] }}
+              >
+                TASEW
+              </motion.span>
+            </h1>
+
             <motion.div
-              className="hero-inner"
-              initial={shouldReduceMotion ? false : { opacity: 0, y: 16 }}
-              animate={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.55, ease: [0.22, 1, 0.36, 1] }}
+              className="hero-editorial-portrait"
+              initial={shouldReduceMotion ? false : { opacity: 0, scale: 0.96, y: 12 }}
+              animate={{ opacity: 1, scale: 1, y: 0 }}
+              transition={{ duration: 0.65, delay: 0.06, ease: [0.22, 1, 0.36, 1] }}
             >
-              <div className="hero-badge">
-                <span className="hero-badge-dot" aria-hidden="true" />
-                <span>Open to Software Engineering</span>
-              </div>
+              <HoloPortraitFrame
+                src="/merdi-cutout.png"
+                alt="Merdekiyos Tasew — Full-Stack & Software Engineer"
+                size="lg"
+              />
+            </motion.div>
+          </div>
 
-              <h1 className="hero-name">
-                Merdekiyos<br />
-                <span className="hero-name-em">Tasew</span>
-              </h1>
-
-              <div className="hero-subtitle-row">
-                <span className="hero-subtitle">Full-Stack &amp; Software Engineer</span>
-              </div>
-
-              <div className="hero-stats">
-                <div className="hero-stat-box">
-                  <span className="hero-stat-num">2</span>
-                  <span className="hero-stat-label">Years Exp.</span>
-                </div>
-                <div className="hero-stat-box">
-                  <span className="hero-stat-num">7+</span>
-                  <span className="hero-stat-label">Production Apps</span>
-                </div>
-                <div className="hero-stat-box">
-                  <span className="hero-stat-num">5+</span>
-                  <span className="hero-stat-label">Certifications</span>
-                </div>
-              </div>
-
-              <p className="hero-description">
-                Building secure, maintainable web applications, multi-tenant SaaS platforms,
-                and SQL-backed REST APIs with modern TypeScript, React, and ASP.NET Core.
+          <motion.div
+            className="hero-editorial-bottom"
+            initial={shouldReduceMotion ? false : { opacity: 0, y: 16 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.55, delay: 0.14, ease: [0.22, 1, 0.36, 1] }}
+          >
+            <div className="hero-editorial-left">
+              <p className="hero-editorial-bio">
+                <strong>Full-Stack &amp; Software Engineer</strong> building secure, maintainable web
+                applications, multi-tenant SaaS platforms, and SQL-backed REST APIs that hold up in
+                production.
               </p>
 
               <div className="hero-actions">
@@ -312,21 +318,30 @@ const Portfolio: React.FC = () => {
                   ]}
                 />
               </div>
-            </motion.div>
+            </div>
 
-            <motion.div
-              className="hero-portrait-col"
-              initial={shouldReduceMotion ? false : { opacity: 0, scale: 0.95 }}
-              animate={{ opacity: 1, scale: 1 }}
-              transition={{ duration: 0.65, delay: 0.08, ease: [0.22, 1, 0.36, 1] }}
-            >
-              <HoloPortraitFrame
-                src="/merdi.jpg"
-                alt="Merdekiyos Tasew — Full-Stack & Software Engineer"
-                size="lg"
-              />
-            </motion.div>
-          </div>
+            <dl className="hero-editorial-meta" aria-label="Engineer Summary">
+              <div className="hero-meta-row">
+                <dt>Status</dt>
+                <dd className="hero-meta-status">
+                  <span className="hero-badge-dot" aria-hidden="true" />
+                  <span>Open to Software Engineering</span>
+                </dd>
+              </div>
+              <div className="hero-meta-row">
+                <dt>Based in</dt>
+                <dd>Addis Ababa, Ethiopia</dd>
+              </div>
+              <div className="hero-meta-row">
+                <dt>Day to day</dt>
+                <dd>React, TypeScript, ASP.NET Core, PostgreSQL</dd>
+              </div>
+              <div className="hero-meta-row">
+                <dt>Track record</dt>
+                <dd>2 Years Exp. &middot; 7+ Production Apps &middot; 5+ Certifications</dd>
+              </div>
+            </dl>
+          </motion.div>
         </section>
 
         {/* ── PROFILE SECTION ── */}
