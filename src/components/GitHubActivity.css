@@ -500,3 +500,57 @@
   clip: rect(0, 0, 0, 0);
   border: 0;
 }
+
+.gh-error-box {
+  padding: 18px;
+  border-radius: 12px;
+  background: rgba(239, 68, 68, 0.08);
+  border: 1px solid rgba(239, 68, 68, 0.25);
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.gh-error-text {
+  margin: 0;
+  font-size: 0.84rem;
+  color: #fca5a5;
+}
+
+[data-theme="light"] .gh-error-text {
+  color: #b91c1c;
+}
+
+.gh-error-actions {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.gh-retry-btn,
+.gh-error-link {
+  padding: 6px 12px;
+  border-radius: 8px;
+  font-size: 0.78rem;
+  font-weight: 600;
+  text-decoration: none;
+  cursor: pointer;
+}
+
+.gh-retry-btn {
+  background: var(--gold, #4f46e5);
+  color: var(--accent-on, #ffffff);
+  border: none;
+}
+
+.gh-error-link {
+  color: #e4e4e7;
+  border: 1px solid rgba(255, 255, 255, 0.16);
+}
+
+[data-theme="light"] .gh-error-link {
+  color: #0f172a;
+  border-color: rgba(15, 23, 42, 0.16);
+}
