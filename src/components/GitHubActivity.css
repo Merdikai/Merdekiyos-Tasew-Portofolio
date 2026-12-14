@@ -564,3 +564,25 @@
     grid-template-columns: repeat(2, minmax(0, 1fr));
   }
 }
+
+@media (prefers-reduced-motion: reduce) {
+  .gh-cell,
+  .gh-refresh-btn,
+  .gh-profile-link {
+    transition: none;
+  }
+
+  .gh-refresh-btn.is-spinning svg,
+  .gh-skeleton-cell {
+    animation: none;
+  }
+}
+
+@media (forced-colors: active) {
+  .gh-cell,
+  .gh-stat-pill,
+  .gh-refresh-btn,
+  .gh-profile-link {
+    border: 1px solid ButtonText;
+  }
+}
