@@ -24,3 +24,70 @@
   border: 1px solid rgba(15, 23, 42, 0.1);
   box-shadow: 0 12px 30px rgba(15, 23, 42, 0.06), inset 0 1px 0 rgba(255, 255, 255, 0.88);
 }
+
+.gh-card-header {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 14px;
+  margin-bottom: 18px;
+}
+
+.gh-eyebrow {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  font-family: var(--font-mono);
+  font-size: 0.7rem;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: #a1a1aa;
+  margin-bottom: 4px;
+}
+
+[data-theme="light"] .gh-eyebrow {
+  color: #64748b;
+}
+
+.gh-live-dot {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: #22c55e;
+  box-shadow: 0 0 8px rgba(34, 197, 94, 0.7);
+}
+
+[data-theme="dark"][data-accent="mono"] .gh-live-dot {
+  background: #ffffff;
+  box-shadow: 0 0 8px rgba(255, 255, 255, 0.65);
+}
+
+.gh-card-title {
+  margin: 0;
+  font-family: var(--font-display);
+  font-size: 1.15rem;
+  font-weight: 700;
+  color: #ffffff;
+}
+
+[data-theme="light"] .gh-card-title {
+  color: #0f172a;
+}
+
+.gh-handle-link {
+  color: var(--gold-bright, var(--gold, #4f46e5));
+  text-decoration: none;
+}
+
+[data-theme="dark"][data-accent="midnight-gold"] .gh-handle-link {
+  color: #dfc18c;
+}
+
+[data-theme="dark"][data-accent="mono"] .gh-handle-link {
+  color: #ffffff;
+}
+
+.gh-handle-link:hover {
+  text-decoration: underline;
+}
