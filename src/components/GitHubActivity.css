@@ -156,3 +156,47 @@
   border-color: rgba(15, 23, 42, 0.12);
   color: #1e293b;
 }
+
+.gh-stats-row {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 10px;
+  margin-bottom: 18px;
+}
+
+.gh-stat-pill {
+  padding: 10px 14px;
+  border-radius: 12px;
+  background: rgba(255, 255, 255, 0.04);
+  border: 1px solid rgba(255, 255, 255, 0.09);
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.gh-stat-value {
+  font-family: var(--font-display);
+  font-size: 1.15rem;
+  font-weight: 800;
+  color: #ffffff;
+  line-height: 1.1;
+}
+
+.gh-stat-label {
+  font-family: var(--font-mono);
+  font-size: 0.68rem;
+  color: #a1a1aa;
+}
+
+[data-theme="light"] .gh-stat-pill {
+  background: rgba(15, 23, 42, 0.035);
+  border-color: rgba(15, 23, 42, 0.08);
+}
+
+[data-theme="light"] .gh-stat-value {
+  color: #0f172a;
+}
+
+[data-theme="light"] .gh-stat-label {
+  color: #64748b;
+}
