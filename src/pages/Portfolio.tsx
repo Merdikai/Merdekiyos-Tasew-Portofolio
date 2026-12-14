@@ -19,6 +19,7 @@ const ReviewModal = lazy(() =>
   import("../components/ReviewModal").then((m) => ({ default: m.ReviewModal }))
 );
 const EarthGlobeCanvas = lazy(() => import("../components/EarthGlobeCanvas"));
+const GitHubActivity = lazy(() => import("../components/GitHubActivity"));
 import { toggleThemeMode, getSavedMode, type ThemeMode } from "../utils/theme";
 import { sounds } from "../utils/soundEffects";
 import {
@@ -538,6 +539,10 @@ const Portfolio: React.FC = () => {
               );
             })}
           </div>
+
+          <Suspense fallback={null}>
+            <GitHubActivity username="Merdikai" />
+          </Suspense>
         </section>
 
         {/* ── PROFESSIONAL EXPERIENCE (Clean Full-Width Timeline with Org Logos) ── */}
