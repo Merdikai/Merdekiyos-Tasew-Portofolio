@@ -200,3 +200,90 @@
 [data-theme="light"] .gh-stat-label {
   color: #64748b;
 }
+
+.gh-grid-shell {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.gh-tooltip-bar {
+  font-family: var(--font-mono);
+  font-size: 0.74rem;
+  color: #d4d4d8;
+  min-height: 20px;
+}
+
+[data-theme="light"] .gh-tooltip-bar {
+  color: #475569;
+}
+
+.gh-scroll-area {
+  overflow-x: auto;
+  padding-bottom: 4px;
+}
+
+.gh-matrix-layout {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  min-width: 440px;
+}
+
+.gh-weekday-col {
+  display: grid;
+  grid-template-rows: 18px repeat(7, 1fr);
+  gap: 4px;
+  align-items: center;
+  flex-shrink: 0;
+}
+
+.gh-month-spacer {
+  height: 18px;
+}
+
+.gh-weekday-label {
+  font-family: var(--font-mono);
+  font-size: 0.65rem;
+  color: #71717a;
+  height: 15px;
+  line-height: 15px;
+}
+
+.gh-weeks-area {
+  flex: 1;
+  min-width: 0;
+}
+
+.gh-months-row {
+  display: grid;
+  gap: 4px;
+  margin-bottom: 4px;
+  height: 18px;
+  align-items: center;
+}
+
+.gh-month-cell {
+  font-family: var(--font-mono);
+  font-size: 0.66rem;
+  color: #a1a1aa;
+  white-space: nowrap;
+}
+
+[data-theme="light"] .gh-month-cell,
+[data-theme="light"] .gh-weekday-label {
+  color: #64748b;
+}
+
+.gh-weeks-grid {
+  display: grid;
+  grid-auto-flow: column;
+  grid-auto-columns: minmax(13px, 1fr);
+  gap: 4px;
+}
+
+.gh-week-col {
+  display: grid;
+  grid-template-rows: repeat(7, 1fr);
+  gap: 4px;
+}
