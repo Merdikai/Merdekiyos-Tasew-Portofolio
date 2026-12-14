@@ -80,6 +80,7 @@ export const TerminalDrawer: React.FC<TerminalDrawerProps> = ({
               <div><strong>whoami</strong> - Short professional bio</div>
               <div><strong>skills</strong> - Technical proficiency breakdown</div>
               <div><strong>projects</strong> - Selected engineering projects</div>
+              <div><strong>github</strong> - Open live 3-month GitHub contribution graph</div>
               <div><strong>experience</strong> - Career timeline & companies</div>
               <div><strong>certs</strong> - View CS & external certificates</div>
               <div><strong>contact</strong> - Reach out via Email or Telegram</div>
@@ -89,6 +90,25 @@ export const TerminalDrawer: React.FC<TerminalDrawerProps> = ({
               <div><strong>matrix</strong> - Run cyber digital cascade</div>
               <div><strong>clear</strong> - Clear console output</div>
               <div><strong>exit</strong> - Close interactive terminal</div>
+            </div>
+          ),
+        });
+        break;
+
+      case "github":
+      case "contrib":
+        newLogs.push({
+          id: String(Date.now() + 1),
+          type: "output",
+          text: (
+            <div>
+              <p>
+                <strong>GitHub Profile:</strong>{" "}
+                <a href="https://github.com/Merdikai" target="_blank" rel="noreferrer">
+                  https://github.com/Merdikai
+                </a>
+              </p>
+              <p>Live 3-month contribution graph &amp; streak metrics are displayed under Selected Projects.</p>
             </div>
           ),
         });
