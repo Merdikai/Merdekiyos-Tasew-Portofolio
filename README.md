@@ -215,6 +215,7 @@ npx tsc --noEmit && npm run lint && npm run build
 │   │   ├── EarthGlobeCanvas.tsx # Lazy-paused 3D wireframe Earth globe
 │   │   ├── TiltCard.tsx       # rAF-driven zero-rerender 3D tilt container
 │   │   ├── ProjectModal.tsx   # Lazy-loaded architecture & gallery modal
+│   │   ├── GitHubActivity.tsx # Live 3-month GitHub contribution graph
 │   │   ├── ReviewModal.tsx    # Lazy-loaded client review submission modal
 │   │   ├── TerminalDrawer.tsx # Lazy-loaded MERDI-OS interactive CLI
 │   │   └── ContactForm.tsx    # Direct contact form
