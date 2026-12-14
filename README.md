@@ -63,6 +63,7 @@
 - **Editorial Hero & Portrait Integration:** Giant condensed `MERDEKIYOS / TASEW` display typography layered with an interactive 3D-tilting transparent portrait cutout (`HoloPortraitFrame`) and live `EAT` (`Africa/Addis_Ababa`) clock in the sticky borderless header.
 - **Signature Themes + 5 Dynamic Accents:** Ships with **Midnight Gold** (default) and **Pure Black Mono** signature themes, **Light/Dark** mode switching, and 5 accent presets (*Electric Indigo*, *Ocean Azure*, *Royal Violet*, *Clean Emerald*, *Imperial Amber*) with automatic contrast calculation (`--accent-on`).
 - **Interactive 3D Engine (`ThreeBackground` & `EarthGlobeCanvas`):** Scroll-choreographed WebGL backdrop supporting **Cosmic Nebula**, **Cyber Matrix**, and **Warp Drive** scenes, plus an interactive 3D wireframe Earth globe pinned to Addis Ababa, Ethiopia.
+- **Live 3-Month GitHub Contribution Graph (`@Merdikai`):** Real-time 13-week heatmap with theme-synced intensity palettes, streak/peak-day stats, session caching, and keyboard-accessible day inspection.
 - **Performance-First Architecture:**
   - `Low-Power Mode` enabled by default for smooth 60fps rendering across laptops and mobile GPUs.
   - Offscreen `IntersectionObserver` pause (`frameloop="never"`) on the 3D globe and `visibilitychange` pausing on the background canvas.
