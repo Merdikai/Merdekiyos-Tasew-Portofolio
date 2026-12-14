@@ -366,3 +366,39 @@
   background: var(--gold, #4f46e5);
   box-shadow: none;
 }
+
+/* ── Midnight Gold Signature Heatmap Palette ── */
+[data-theme="dark"][data-accent="midnight-gold"] .gh-level-0 {
+  background: rgba(223, 193, 140, 0.06);
+}
+[data-theme="dark"][data-accent="midnight-gold"] .gh-level-1 {
+  background: rgba(223, 193, 140, 0.24);
+}
+[data-theme="dark"][data-accent="midnight-gold"] .gh-level-2 {
+  background: rgba(223, 193, 140, 0.48);
+}
+[data-theme="dark"][data-accent="midnight-gold"] .gh-level-3 {
+  background: #cfa767;
+}
+[data-theme="dark"][data-accent="midnight-gold"] .gh-level-4 {
+  background: #f3dfb9;
+  box-shadow: 0 0 8px rgba(223, 193, 140, 0.45);
+}
+
+/* ── Pure Black Mono Signature Heatmap Palette ── */
+[data-theme="dark"][data-accent="mono"] .gh-level-0 {
+  background: rgba(255, 255, 255, 0.06);
+}
+[data-theme="dark"][data-accent="mono"] .gh-level-1 {
+  background: rgba(255, 255, 255, 0.22);
+}
+[data-theme="dark"][data-accent="mono"] .gh-level-2 {
+  background: rgba(255, 255, 255, 0.46);
+}
+[data-theme="dark"][data-accent="mono"] .gh-level-3 {
+  background: rgba(255, 255, 255, 0.74);
+}
+[data-theme="dark"][data-accent="mono"] .gh-level-4 {
+  background: #ffffff;
+  box-shadow: 0 0 8px rgba(255, 255, 255, 0.4);
+}
