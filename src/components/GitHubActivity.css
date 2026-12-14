@@ -554,3 +554,13 @@
   color: #0f172a;
   border-color: rgba(15, 23, 42, 0.16);
 }
+
+@media (max-width: 720px) {
+  .gh-activity-card {
+    padding: 18px 16px;
+  }
+
+  .gh-stats-row {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
