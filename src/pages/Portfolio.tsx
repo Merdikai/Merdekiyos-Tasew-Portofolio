@@ -539,10 +539,37 @@ const Portfolio: React.FC = () => {
               );
             })}
           </div>
+        </section>
 
-          <Suspense fallback={null}>
-            <GitHubActivity username="Merdikai" />
-          </Suspense>
+        {/* ── ACADEMIC EDUCATION SECTION (Before Professional Experience) ── */}
+        <section id="education" className="section reveal">
+          <div className="section-header-row clean-header">
+            <div>
+              <h2 className="section-title">Academic <em>Education</em></h2>
+            </div>
+          </div>
+
+          <div className="education-grid">
+            {educationData.map((edu, idx) => (
+              <div key={idx} className="education-card clean-edu-card">
+                <div className="education-icon-box">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5" width="24" height="24" aria-hidden="true">
+                    <path d="M22 10v6M2 10l10-5 10 5-10 5z" />
+                    <path d="M6 12v5c0 2 3 3 6 3s6-1 6-3v-5" />
+                  </svg>
+                </div>
+                <div>
+                  <h3 className="education-degree">{edu.degree}</h3>
+                  <p className="education-school">{edu.school}</p>
+                  <div className="education-meta">
+                    <span>{edu.period}</span>
+                    <span>{edu.location}</span>
+                  </div>
+                  <p className="education-note">{edu.note}</p>
+                </div>
+              </div>
+            ))}
+          </div>
         </section>
 
         {/* ── PROFESSIONAL EXPERIENCE (Clean Full-Width Timeline with Org Logos) ── */}
@@ -715,38 +742,14 @@ const Portfolio: React.FC = () => {
           </div>
         </section>
 
-        {/* ── ACADEMIC EDUCATION SECTION ── */}
-        <section id="education" className="section reveal">
-          <div className="section-header-row clean-header">
-            <div>
-              <h2 className="section-title">Academic <em>Education</em></h2>
-            </div>
-          </div>
-
-          <div className="education-grid">
-            {educationData.map((edu, idx) => (
-              <div key={idx} className="education-card clean-edu-card">
-                <div className="education-icon-box">
-                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5" width="24" height="24" aria-hidden="true">
-                    <path d="M22 10v6M2 10l10-5 10 5-10 5z" />
-                    <path d="M6 12v5c0 2 3 3 6 3s6-1 6-3v-5" />
-                  </svg>
-                </div>
-                <div>
-                  <h3 className="education-degree">{edu.degree}</h3>
-                  <p className="education-school">{edu.school}</p>
-                  <div className="education-meta">
-                    <span>{edu.period}</span>
-                    <span>{edu.location}</span>
-                  </div>
-                  <p className="education-note">{edu.note}</p>
-                </div>
-              </div>
-            ))}
-          </div>
+        {/* ── LIVE 3-MONTH GITHUB ACTIVITY (Placed before Core Services) ── */}
+        <section id="github" className="section reveal">
+          <Suspense fallback={null}>
+            <GitHubActivity username="Merdikai" />
+          </Suspense>
         </section>
 
-        {/* ── CORE SERVICES SECTION (Placed after Academic Education) ── */}
+        {/* ── CORE SERVICES SECTION ── */}
         <section id="services" className="section reveal">
           <div className="section-header-row clean-header">
             <div>
