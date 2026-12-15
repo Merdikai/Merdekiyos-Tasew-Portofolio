@@ -4,7 +4,7 @@
    .dark-theme is present on <html>.
    =================================================== */
 
-[data-theme="dark"] {
+html[data-theme="dark"] {
   color-scheme: dark;
   /* Core Dark Palette — True Pure Black + Neutral Glass */
   --bg-deep:        #000000;

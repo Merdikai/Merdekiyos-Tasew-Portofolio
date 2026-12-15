@@ -2406,6 +2406,14 @@ section[id]:not(#home) {
   margin: 0;
 }
 
+[data-theme="dark"] .external-creds-copy h3 {
+  color: #ffffff;
+}
+
+[data-theme="dark"] .external-creds-copy p {
+  color: #d4d4d8;
+}
+
 .btn-external-creds {
   display: inline-flex;
   align-items: center;
