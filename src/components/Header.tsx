@@ -169,14 +169,14 @@ const Header: React.FC<HeaderProps> = ({
   };
 
   // Ordered strictly to match vertical flow:
-  // Hero (#home) -> Skills -> Projects -> Experience -> Certificates -> Education -> Services -> Contact
+  // Hero (#home) -> Skills -> Projects -> Education -> Experience -> Certificates -> Services -> Contact
   const navItems = [
     { id: "home", label: "Home" },
     { id: "skills", label: "Skills" },
     { id: "projects", label: "Projects" },
+    { id: "education", label: "Education" },
     { id: "experience", label: "Experience" },
     { id: "certificates", label: "Certificates", hasDropdown: true },
-    { id: "education", label: "Education" },
     { id: "services", label: "Services" },
     { id: "contact", label: "Contact" },
   ];
