@@ -1,5 +1,3 @@
-import type { ContributionDay, ContributionLevel } from "../types/github";
-
 /** Computes the [startIso, endIso] 3-month (~90 day) inclusive date window. */
 export function getThreeMonthWindow(referenceDate: Date = new Date()): {
   startIso: string;
